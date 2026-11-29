@@ -1742,39 +1742,6 @@
         "driver_modules": [
           "nvme"
         ]
-      },
-      {
-        "index": 50,
-        "attached_to": 0,
-        "class_list": [
-          "disk",
-          "block_device"
-        ],
-        "base_class": {
-          "hex": "0106",
-          "name": "Mass Storage Device",
-          "value": 262
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "Disk",
-          "value": 0
-        },
-        "model": "Disk",
-        "sysfs_id": "/class/block/zram0",
-        "unix_device_names": [
-          "/dev/disk/by-label/zram0",
-          "/dev/disk/by-uuid/68fbf4d2-cf96-4ed5-a4a3-e3f79460b84a",
-          "/dev/zram0"
-        ],
-        "resources": [
-          {
-            "type": "size",
-            "unit": "sectors",
-            "value_1": 2930432,
-            "value_2": 4096
-          }
-        ]
       }
     ],
     "graphics_card": [

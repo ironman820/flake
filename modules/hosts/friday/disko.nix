@@ -23,7 +23,7 @@
                 size = "26G";
                 content = {
                   type = "swap";
-                  resumeDevice = true;
+                  # resumeDevice = true;
                 };
               };
               root = {

@@ -56,6 +56,7 @@
                   value = 10;
                 };
                 order = "alphabetic";
+                paused = true;
               };
               "/home/${name}/Deck Sync" = {
                 id = "oz0sn-2p90q";
@@ -97,15 +98,6 @@
                 ];
                 label = "Money";
               };
-              "/home/${name}/Music" = {
-                id = "6znxz-uhdps";
-                devices = [
-                  "nas"
-                  "storage"
-                ];
-                label = "Music";
-                type = "receiveonly";
-              };
               "/home/${name}/Notes" = {
                 id = "q6twd-r4s4f";
                 devices = [
@@ -121,15 +113,6 @@
                   "nas"
                 ];
                 label = "Pictures";
-              };
-              "/home/${name}/player-sync" = {
-                id = "3gxrk-yv2vv";
-                devices = [
-                  "M500_MIKU"
-                  "storage"
-                  "wednesday"
-                ];
-                label = "Player Sync";
               };
               "/home/${name}/Work/Documents" = {
                 id = "kuriw-survq";

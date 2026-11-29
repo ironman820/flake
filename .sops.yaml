@@ -24,7 +24,7 @@ keys:
   - &server_work_rcm2 age1dgfxsejray5n08d9mlg65k4w0wl2kay36mfy473ha56j3v9zja4q4u2j5x
   - &server_work_rdp age1pykkxy5rm47g5rc2acngkahr6tg77yq49d9ew4a9ecs37d6kcelq23uvus
   - &server_work_traefik age1crchh6h2xt6ry7p0j5pke6xcfyyfnah096dzyg7t7s48zl0hp4zqnncwd6
-  - &system_friday age13exnaeq7ftcskap67kml5jgv7vxxdgjjf22f9ugypxh3jesm9ars0l9jeh
+  - &system_friday age1qa4krynn2zmkpmygznmk5hllvn7g00n8lsnjjhfys09exa7sysxq7tflaw
   - &system_wednesday age13xc4axyyg8wdwvtvx54cxdcfnlcwxrjcns4dfsrpe0vs0dcn8enqv8fuhz
 creation_rules:
   - path: "*"

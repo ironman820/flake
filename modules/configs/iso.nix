@@ -1,7 +1,7 @@
 {
   flake.nixosModules.iso = { modulesPath, pkgs, ... }: {
     imports = [
-      (modulesPath + "/profiles/installation-device.nix")
+      (modulesPath + "/installer/cd-dvd/installation-cd-minimal-combined.nix")
     ];
     ironman = {
       grub = false;

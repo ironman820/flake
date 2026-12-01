@@ -1,0 +1,105 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+nixpkgs = "nixpkgs"
+flake-parts = "flake-parts"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.bonafides-themes]
+url = "github:l4ki/bonafides-plasma-themes"
+type = "fetch"
+group = "themes"
+
+[inputs.copyparty]
+url = "github:9001/copyparty"
+group = "applications"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+group = "applications"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.nix-flatpak]
+url = "github:gmodena/nix-flatpak/?ref=latest"
+
+[inputs.nix-topology]
+url = "github:oddlama/nix-topology"
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.nixpkgs-openssh]
+url = "github:nixos/nixpkgs/0858160"
+
+[inputs.nixpkgs-php]
+url = "github:nixos/nixpkgs/53951c0"
+
+[inputs.nixpkgs-stable]
+url = "github:nixos/nixpkgs/nixos-26.05"
+
+[inputs.nixvim]
+url = "github:nix-community/nixvim"
+exclude_follow = ["nixpkgs"]
+group = "applications"
+
+[inputs.plasma-manager]
+url = "github:nix-community/plasma-manager"
+
+[inputs.plasma-tokyo-night]
+url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6"
+type = "fetch"
+group = "themes"
+
+[inputs.qtile]
+url = "github:qtile/qtile"
+
+[inputs.qtile-extras]
+url = "github:elparaguayo/qtile-extras"
+type = "fetch"
+
+[inputs.sops-nix]
+url = "github:mic92/sops-nix"
+
+[inputs.tack]
+url = "github:manic-systems/tack"
+group = "applications"
+
+[inputs.tokyonight]
+url = "github:mrjones2014/tokyonight.nix"
+group = "themes"
+
+[inputs.zen-browser]
+url = "github:youwen5/zen-browser-flake"
+group = "applications"

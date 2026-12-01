@@ -84,7 +84,6 @@
               };
               "/shares/data/music" = {
                 devices = [
-                  "friday"
                   "nas"
                   "wednesday"
                 ];
@@ -95,7 +94,6 @@
               "/shares/data/player-sync" = {
                 id = "3gxrk-yv2vv";
                 devices = [
-                  "friday"
                   "M500_MIKU"
                   "wednesday"
                 ];

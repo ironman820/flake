@@ -43,6 +43,7 @@ in
             description = "Port number exposed by the service";
             type = int;
           };
+          secure = mkEnableOption "Connect with HTTPS?";
         };
       };
     };

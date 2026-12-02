@@ -70,7 +70,10 @@
         };
         printing = {
           enable = true;
-          cups-pdf.enable = true;
+          cups-pdf = {
+            enable = true;
+            instances.pdf.settings.Out = "\${HOME}/PDF";
+          };
           drivers = with pkgs; [
             gutenprint
             hplip

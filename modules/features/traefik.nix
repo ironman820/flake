@@ -57,7 +57,10 @@
                   stsSeconds = 15552000;
                   customRequestHeaders.X-Forwarded-Proto = "https";
                 };
-                large-files.buffering.maxRequestBodyBytes = 53687091200;
+                large-files.buffering = {
+                  disableResponseBuffer = true;
+                  maxRequestBodyBytes = 53687091200;
+                };
                 private-whitelist.ipAllowList.sourceRange = [
                   "192.168.0.0/16"
                   "172.16.0.0/12"

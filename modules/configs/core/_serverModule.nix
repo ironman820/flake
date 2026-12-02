@@ -34,7 +34,7 @@ in
           name = mkOption {
             default =
               config.hostName
-              + (if !config.publicFacing then (if config.workServer then ".work" else ".home") else "");
+              + (if !config.publicFacing then (if config.workServer then ".desk" else ".home") else "");
             description = "The service name";
             type = str;
           };

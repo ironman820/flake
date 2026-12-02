@@ -10,7 +10,7 @@
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.radarr
       proxmox
-      # radarr
+      radarr
       server
       smbShares
       staticIP

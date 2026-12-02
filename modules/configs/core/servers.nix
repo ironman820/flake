@@ -74,6 +74,14 @@
             port = config.services.radarr.settings.server.port;
           };
         };
+        rcm = {
+          inherit user;
+          ip = "192.168.248.121";
+          service = {
+            enable = true;
+            port = 443;
+          };
+        };
         slsk = {
           inherit user;
           ip = "192.168.248.125";

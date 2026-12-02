@@ -15,8 +15,6 @@
     }:
     let
       inherit (config.ironman) rcm;
-      inherit (lib) mkEnableOption mkIf mkOption;
-      inherit (lib.types) nullOr str;
       phpPackage = phpPkgs.php74.buildEnv {
         extensions =
           {
@@ -38,24 +36,18 @@
     in
     {
       options.ironman.rcm = {
-        enable = mkEnableOption "Enable RCM installation";
-        domain = mkOption {
-          default = "home";
-          description = "Subdomain where server sits";
-          type = str;
-        };
-        ip = mkOption {
-          default = null;
-          description = "IP address of the RCM server";
-          type = nullOr str;
+        domainName = lib.mkOption {
+          description = "Hostname for the RCM server";
+          type = lib.types.str;
         };
       };
       config = {
-        environment = mkIf rcm.enable {
+        environment = {
           systemPackages = with phpPkgs; [
             phpPackage
             pkgs.phpactor
             pkgs.pretty-php
+            pkgs.sonar-scanner-cli
             unixODBC
             (unixODBCDrivers.msodbcsql17.override { openssl = phpPkgs.openssl_1_1; })
           ];
@@ -67,10 +59,10 @@
           };
         };
         services = {
-          nginx = mkIf rcm.enable {
+          nginx = {
             inherit user;
             enable = true;
-            virtualHosts."rcm.desk.niceastman.com" = {
+            virtualHosts."${rcm.domainName}" = {
               default = true;
               listen = [
                 {
@@ -94,7 +86,7 @@
               sslCertificateKey = sps.rcm_key.path;
             };
           };
-          phpfpm = mkIf rcm.enable {
+          phpfpm = {
             pools.rcm = {
               inherit phpPackage user;
               phpOptions = ''
@@ -121,26 +113,8 @@
               date.timezone = "America/Chicago"
             '';
           };
-          traefik.dynamicConfigOptions.http = {
-            routers.rcm = {
-              entryPoints = "https";
-              middlewares = "secured";
-              rule = "Host(`rcm.${rcm.domain}.niceastman.com`)";
-              service = "rcm";
-              tls = { };
-            };
-            services.rcm.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "https://${rcm.ip}:443";
-                }
-              ];
-              serversTransport = "insecure";
-            };
-          };
         };
-        sops.secrets = mkIf rcm.enable (
+        sops.secrets =
           let
             format = "binary";
             mode = "0400";
@@ -155,9 +129,8 @@
               inherit format mode owner;
               sopsFile = "${self.outPath}/.secrets/rcm-key.pem";
             };
-          }
-        );
-        users.users.${user} = mkIf rcm.enable {
+          };
+        users.users.${user} = {
           extraGroups = [
             config.services.nginx.group
           ];

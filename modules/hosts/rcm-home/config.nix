@@ -4,24 +4,21 @@
 }:
 {
   flake.nixosModules.rcmHomeConfig =
-    { config, pkgs, ... }:
+    { config, ... }:
     let
+      cfg = srv.rcm;
+      srv = config.ironman.servers;
       userName = config.ironman.user.name;
     in
     {
-      environment.systemPackages = with pkgs; [
-        sonar-scanner-cli
-      ];
       hardware.facter.reportPath = ./facter.json;
       ironman = {
-        rcm.enable = true;
+        rcm.domainName = cfg.service.name;
         server.unattended = false;
+        staticIP.address = cfg.ip;
       };
       networking = {
-        hostName = "rcm";
-        nameservers = [
-          "192.168.248.2"
-        ];
+        inherit (cfg) hostName;
       };
       sops.secrets."sonar-project.properties" = {
         sopsFile = "${self.outPath}/.secrets/rcm.yaml";

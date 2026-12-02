@@ -3,10 +3,6 @@
     hardware.facter.reportPath = ./facter.json;
     ironman = {
       guacamole.ip = "192.168.20.103";
-      rcm = {
-        domain = "desk";
-        ip = "192.168.20.102";
-      };
       rcm2 = {
         domain = "desk";
         ip = "192.168.20.104";

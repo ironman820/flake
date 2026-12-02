@@ -418,11 +418,6 @@
               KexAlgorithms = [ "+diffie-hellman-group-exchange-sha1" ];
               HostKeyAlgorithms = "+ssh-rsa";
             };
-            "rcm.desk" = {
-              hostname = "192.168.20.102";
-              user = "ironman";
-            }
-            // deployIdentity;
             "rcm2" = {
               hostname = "rcm2.royell.org";
               user = "royell";

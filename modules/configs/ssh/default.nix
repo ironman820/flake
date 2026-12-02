@@ -412,11 +412,6 @@
               user = "ironman";
             }
             // deployIdentity;
-            "radarr" = {
-              hostname = "192.168.248.123";
-              user = "ironman";
-            }
-            // deployIdentity;
             "radius" = {
               hostname = "radius.royell.org";
               user = "root";

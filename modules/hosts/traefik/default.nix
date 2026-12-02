@@ -10,7 +10,6 @@
       lidarr
       proxmox
       proxmoxLXC
-      radarr
       rcm
       server
       sonobarr

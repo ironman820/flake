@@ -2,31 +2,30 @@
   flake.nixosModules.rcmWorkConfig =
     {
       config,
-      pkgs,
       ...
     }:
+    let
+      cfg = srv.rcm-work;
+      srv = config.ironman.servers;
+      userName = config.ironman.user.name;
+    in
     {
       hardware.facter.reportPath = ./facter.json;
-      imports = [
-        self.nixosModules.rcm
-      ];
       ironman = {
-        rcm.enable = true;
+        rcm.domainName = cfg.service.name;
         server.unattended = false;
+        staticIP = {
+          address = cfg.ip;
+          defaultGateway = "192.168.20.1";
+        };
       };
-      environment.systemPackages = [
-        pkgs.sonar-scanner-cli
-      ];
       networking = {
-        hostName = "rcm-work";
-        nameservers = [
-          "192.168.20.2"
-        ];
+        inherit (cfg) hostName;
       };
       sops.secrets."sonar-project.properties" = {
         sopsFile = "${self.outPath}/.secrets/rcm.yaml";
-        owner = config.ironman.user.name;
-        group = config.ironman.user.name;
+        owner = userName;
+        group = userName;
         path = "/data/rcm/sonar-project.properties";
       };
       topology = {

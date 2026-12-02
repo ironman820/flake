@@ -83,6 +83,17 @@
             secure = true;
           };
         };
+        rcm-work = {
+          inherit user;
+          hostName = "rcm";
+          ip = "192.168.20.102";
+          service = {
+            enable = true;
+            port = 443;
+            secure = true;
+          };
+          workServer = true;
+        };
         slsk = {
           inherit user;
           ip = "192.168.248.125";

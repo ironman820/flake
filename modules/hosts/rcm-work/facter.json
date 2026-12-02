@@ -1,7 +1,7 @@
 {
   "version": 1,
   "system": "x86_64-linux",
-  "virtualisation": "lxc",
+  "virtualisation": "kvm",
   "uefi": {
     "supported": true,
     "platform_size": 64
@@ -23,11 +23,11 @@
       "pnp_id": 0,
       "lba_support": false,
       "low_memory_size": 0,
-      "smbios_version": 0
+      "smbios_version": 520
     },
     "bridge": [
       {
-        "index": 8,
+        "index": 9,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -48,6 +48,57 @@
           "value": 6
         },
         "sub_class": {
+          "hex": "0004",
+          "name": "PCI bridge",
+          "value": 4
+        },
+        "pci_interface": {
+          "hex": "0000",
+          "name": "Normal decode",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "1b36",
+          "value": 6966
+        },
+        "device": {
+          "hex": "0001",
+          "value": 1
+        },
+        "model": "PCI bridge",
+        "sysfs_id": "/devices/pci0000:00/0000:00:1f.0",
+        "sysfs_bus_id": "0000:00:1f.0",
+        "detail": {
+          "function": 0,
+          "command": 7,
+          "header_type": 1,
+          "secondary_bus": 3,
+          "prog_if": 0
+        },
+        "module_alias": "pci:v00001B36d00000001sv00000000sd00000000bc06sc04i00"
+      },
+      {
+        "index": 10,
+        "attached_to": 0,
+        "class_list": [
+          "pci",
+          "bridge"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 0,
+          "number": 1
+        },
+        "base_class": {
+          "hex": "0006",
+          "name": "Bridge",
+          "value": 6
+        },
+        "sub_class": {
           "hex": "0001",
           "name": "ISA bridge",
           "value": 1
@@ -58,29 +109,28 @@
           "value": 32902
         },
         "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1af4",
+          "value": 6900
         },
         "device": {
-          "hex": "a2c6",
-          "value": 41670
+          "hex": "7000",
+          "value": 28672
         },
         "sub_device": {
-          "hex": "07a1",
-          "value": 1953
+          "hex": "1100",
+          "value": 4352
         },
         "model": "Intel ISA bridge",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.0",
-        "sysfs_bus_id": "0000:00:1f.0",
-        "sysfs_iommu_group_id": 7,
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.0",
+        "sysfs_bus_id": "0000:00:01.0",
         "detail": {
           "function": 0,
-          "command": 263,
+          "command": 7,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 0
         },
-        "module_alias": "pci:v00008086d0000A2C6sv00001028sd000007A1bc06sc01i00"
+        "module_alias": "pci:v00008086d00007000sv00001AF4sd00001100bc06sc01i00"
       },
       {
         "index": 11,
@@ -96,7 +146,7 @@
         },
         "slot": {
           "bus": 0,
-          "number": 27
+          "number": 30
         },
         "base_class": {
           "hex": "0006",
@@ -114,49 +164,27 @@
           "value": 0
         },
         "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1b36",
+          "value": 6966
         },
         "device": {
-          "hex": "a2e7",
-          "value": 41703
+          "hex": "0001",
+          "value": 1
         },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "revision": {
-          "hex": "00f0",
-          "value": 240
-        },
-        "model": "Intel PCI bridge",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1b.0",
-        "sysfs_bus_id": "0000:00:1b.0",
-        "sysfs_iommu_group_id": 6,
+        "model": "PCI bridge",
+        "sysfs_id": "/devices/pci0000:00/0000:00:1e.0",
+        "sysfs_bus_id": "0000:00:1e.0",
         "detail": {
           "function": 0,
-          "command": 1287,
+          "command": 7,
           "header_type": 1,
-          "secondary_bus": 1,
+          "secondary_bus": 2,
           "prog_if": 0
         },
-        "driver": "pcieport",
-        "driver_module": "pcieportdrv",
-        "drivers": [
-          "pcieport"
-        ],
-        "driver_modules": [
-          "pcieportdrv"
-        ],
-        "module_alias": "pci:v00008086d0000A2E7sv00001028sd000007A1bc06sc04i00"
+        "module_alias": "pci:v00001B36d00000001sv00000000sd00000000bc06sc04i00"
       },
       {
-        "index": 13,
+        "index": 12,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -187,54 +215,236 @@
           "value": 32902
         },
         "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1af4",
+          "value": 6900
         },
         "device": {
-          "hex": "591f",
-          "value": 22815
+          "hex": "1237",
+          "value": 4663
         },
         "sub_device": {
-          "hex": "07a1",
-          "value": 1953
+          "hex": "1100",
+          "value": 4352
         },
         "revision": {
-          "hex": "0005",
-          "value": 5
+          "hex": "0002",
+          "value": 2
         },
         "model": "Intel Host bridge",
         "sysfs_id": "/devices/pci0000:00/0000:00:00.0",
         "sysfs_bus_id": "0000:00:00.0",
-        "sysfs_iommu_group_id": 1,
         "detail": {
           "function": 0,
-          "command": 262,
+          "command": 7,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 0
         },
-        "driver": "skl_uncore",
-        "driver_module": "intel_uncore",
+        "module_alias": "pci:v00008086d00001237sv00001AF4sd00001100bc06sc00i00"
+      },
+      {
+        "index": 13,
+        "attached_to": 0,
+        "class_list": [
+          "pci",
+          "bridge"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 0,
+          "number": 1
+        },
+        "base_class": {
+          "hex": "0006",
+          "name": "Bridge",
+          "value": 6
+        },
+        "sub_class": {
+          "hex": "0080",
+          "name": "Bridge",
+          "value": 128
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "1af4",
+          "value": 6900
+        },
+        "device": {
+          "hex": "7113",
+          "value": 28947
+        },
+        "sub_device": {
+          "hex": "1100",
+          "value": 4352
+        },
+        "revision": {
+          "hex": "0003",
+          "value": 3
+        },
+        "model": "Intel Bridge",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.3",
+        "sysfs_bus_id": "0000:00:01.3",
+        "detail": {
+          "function": 3,
+          "command": 7,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 0
+        },
+        "driver": "piix4_smbus",
+        "driver_module": "i2c_piix4",
         "drivers": [
-          "skl_uncore"
+          "piix4_smbus"
         ],
         "driver_modules": [
-          "intel_uncore"
+          "i2c_piix4"
         ],
-        "module_alias": "pci:v00008086d0000591Fsv00001028sd000007A1bc06sc00i00"
+        "module_alias": "pci:v00008086d00007113sv00001AF4sd00001100bc06sc80i00"
+      },
+      {
+        "index": 16,
+        "attached_to": 0,
+        "class_list": [
+          "pci",
+          "bridge"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 0,
+          "number": 5
+        },
+        "base_class": {
+          "hex": "0006",
+          "name": "Bridge",
+          "value": 6
+        },
+        "sub_class": {
+          "hex": "0004",
+          "name": "PCI bridge",
+          "value": 4
+        },
+        "pci_interface": {
+          "hex": "0000",
+          "name": "Normal decode",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "1b36",
+          "value": 6966
+        },
+        "device": {
+          "hex": "0001",
+          "value": 1
+        },
+        "model": "PCI bridge",
+        "sysfs_id": "/devices/pci0000:00/0000:00:05.0",
+        "sysfs_bus_id": "0000:00:05.0",
+        "detail": {
+          "function": 0,
+          "command": 7,
+          "header_type": 1,
+          "secondary_bus": 1,
+          "prog_if": 0
+        },
+        "module_alias": "pci:v00001B36d00000001sv00000000sd00000000bc06sc04i00"
+      }
+    ],
+    "cdrom": [
+      {
+        "index": 21,
+        "attached_to": 15,
+        "class_list": [
+          "cdrom",
+          "scsi",
+          "block_device"
+        ],
+        "bus_type": {
+          "hex": "0084",
+          "name": "SCSI",
+          "value": 132
+        },
+        "slot": {
+          "bus": 2,
+          "number": 0
+        },
+        "base_class": {
+          "hex": "0106",
+          "name": "Mass Storage Device",
+          "value": 262
+        },
+        "sub_class": {
+          "hex": "0002",
+          "name": "CD-ROM",
+          "value": 2
+        },
+        "pci_interface": {
+          "hex": "0003",
+          "name": "DVD",
+          "value": 3
+        },
+        "vendor": {
+          "hex": "0000",
+          "name": "QEMU",
+          "value": 0
+        },
+        "device": {
+          "hex": "0000",
+          "name": "QEMU DVD-ROM",
+          "value": 0
+        },
+        "revision": {
+          "hex": "0000",
+          "name": "2.5+",
+          "value": 0
+        },
+        "model": "QEMU DVD-ROM",
+        "sysfs_id": "/class/block/sr0",
+        "sysfs_bus_id": "2:0:0:0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:01.1/ata2/host2/target2:0:0/2:0:0:0",
+        "unix_device_names": [
+          "/dev/cdrom",
+          "/dev/disk/by-id/ata-QEMU_DVD-ROM_QM00003",
+          "/dev/disk/by-label/nixos-minimal-27.05-x86_64",
+          "/dev/disk/by-path/pci-0000:00:01.1-ata-2",
+          "/dev/disk/by-path/pci-0000:00:01.1-ata-2.0",
+          "/dev/disk/by-uuid/1980-01-01-00-00-00-00",
+          "/dev/sr0"
+        ],
+        "unix_device_name2": "/dev/sg1",
+        "driver": "ata_piix",
+        "driver_module": "ata_piix",
+        "drivers": [
+          "ata_piix",
+          "sr"
+        ],
+        "driver_modules": [
+          "ata_piix",
+          "sr_mod"
+        ]
       }
     ],
     "cpu": [
       {
         "architecture": "x86_64",
         "vendor_name": "GenuineIntel",
-        "model_name": "Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz",
-        "family": 6,
-        "model": 158,
-        "stepping": 9,
+        "model_name": "QEMU Virtual CPU version 2.5+",
+        "family": 15,
+        "model": 107,
+        "stepping": 1,
         "features": [
           "fpu",
-          "vme",
           "de",
           "pse",
           "tsc",
@@ -251,106 +461,31 @@
           "pat",
           "pse36",
           "clflush",
-          "dts",
-          "acpi",
           "mmx",
           "fxsr",
           "sse",
           "sse2",
-          "ss",
           "ht",
-          "tm",
-          "pbe",
           "syscall",
           "nx",
-          "pdpe1gb",
-          "rdtscp",
           "lm",
-          "constant_tsc",
-          "art",
-          "arch_perfmon",
-          "pebs",
-          "bts",
           "rep_good",
           "nopl",
           "xtopology",
-          "nonstop_tsc",
           "cpuid",
-          "aperfmperf",
+          "tsc_known_freq",
           "pni",
-          "pclmulqdq",
-          "dtes64",
-          "monitor",
-          "ds_cpl",
-          "vmx",
-          "smx",
-          "est",
-          "tm2",
           "ssse3",
-          "sdbg",
-          "fma",
           "cx16",
-          "xtpr",
-          "pdcm",
-          "pcid",
           "sse4_1",
           "sse4_2",
           "x2apic",
-          "movbe",
           "popcnt",
-          "tsc_deadline_timer",
           "aes",
-          "xsave",
-          "avx",
-          "f16c",
-          "rdrand",
+          "hypervisor",
           "lahf_lm",
-          "abm",
-          "3dnowprefetch",
           "cpuid_fault",
-          "epb",
-          "pti",
-          "ssbd",
-          "ibrs",
-          "ibpb",
-          "stibp",
-          "tpr_shadow",
-          "flexpriority",
-          "ept",
-          "vpid",
-          "ept_ad",
-          "fsgsbase",
-          "tsc_adjust",
-          "sgx",
-          "bmi1",
-          "avx2",
-          "smep",
-          "bmi2",
-          "erms",
-          "invpcid",
-          "mpx",
-          "rdseed",
-          "adx",
-          "smap",
-          "clflushopt",
-          "intel_pt",
-          "xsaveopt",
-          "xsavec",
-          "xgetbv1",
-          "xsaves",
-          "dtherm",
-          "ida",
-          "arat",
-          "pln",
-          "pts",
-          "hwp",
-          "hwp_notify",
-          "hwp_act_window",
-          "hwp_epp",
-          "vnmi",
-          "md_clear",
-          "flush_l1d",
-          "arch_capabilities"
+          "pti"
         ],
         "bugs": [
           "cpu_meltdown",
@@ -360,111 +495,47 @@
           "l1tf",
           "mds",
           "swapgs",
-          "taa",
           "itlb_multihit",
-          "srbds",
-          "mmio_stale_data",
-          "retbleed",
-          "gds",
+          "bhi",
           "spectre_v2_user",
-          "vmscape"
+          "its"
         ],
         "power_management": [
           ""
         ],
-        "bogo": 5399,
-        "cache": 6144,
-        "units": 16,
+        "bogo": 5423,
+        "cache": 16384,
+        "units": 2,
         "page_size": 4096,
         "physical_id": 0,
-        "siblings": 4,
-        "cores": 4,
+        "siblings": 2,
+        "cores": 2,
         "fpu": false,
         "fpu_exception": false,
-        "cpuid_level": 22,
+        "cpuid_level": 13,
         "write_protect": false,
+        "tlb_size": 965,
         "clflush_size": 64,
-        "cache_alignment": 64,
+        "cache_alignment": 128,
         "address_sizes": {
-          "physical": "0x27",
+          "physical": "0x28",
           "virtual": "0x30"
         }
       }
     ],
     "disk": [
       {
-        "index": 21,
-        "attached_to": 10,
-        "class_list": [
-          "disk",
-          "block_device",
-          "nvme"
-        ],
-        "bus_type": {
-          "hex": "0096",
-          "name": "NVME",
-          "value": 150
-        },
-        "slot": {
-          "bus": 0,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "0106",
-          "name": "Mass Storage Device",
-          "value": 262
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "Disk",
-          "value": 0
-        },
-        "vendor": {
-          "hex": "1179",
-          "value": 4473
-        },
-        "sub_vendor": {
-          "hex": "1179",
-          "value": 4473
-        },
-        "device": {
-          "hex": "0116",
-          "name": "KXG50ZNV512G TOSHIBA",
-          "value": 278
-        },
-        "sub_device": {
-          "hex": "0001",
-          "value": 1
-        },
-        "serial": "38NS11TATP7T",
-        "model": "KXG50ZNV512G TOSHIBA",
-        "sysfs_id": "/class/block/nvme0n1",
-        "sysfs_bus_id": "nvme0",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:1b.0/0000:01:00.0/nvme/nvme0",
-        "unix_device_names": [
-          "/dev/nvme0n1"
-        ],
-        "driver": "nvme",
-        "driver_module": "nvme",
-        "drivers": [
-          "nvme"
-        ],
-        "driver_modules": [
-          "nvme"
-        ]
-      },
-      {
         "index": 22,
-        "attached_to": 6,
+        "attached_to": 18,
         "class_list": [
           "disk",
-          "ide",
+          "scsi",
           "block_device"
         ],
         "bus_type": {
-          "hex": "0085",
-          "name": "IDE",
-          "value": 133
+          "hex": "0084",
+          "name": "SCSI",
+          "value": 132
         },
         "slot": {
           "bus": 0,
@@ -482,125 +553,62 @@
         },
         "vendor": {
           "hex": "0000",
-          "name": "WDC",
+          "name": "QEMU",
           "value": 0
         },
         "device": {
           "hex": "0000",
-          "name": "WDS100T1R0A",
+          "name": "QEMU HARDDISK",
           "value": 0
         },
         "revision": {
           "hex": "0000",
-          "name": "00WR",
+          "name": "2.5+",
           "value": 0
         },
-        "model": "WDC WDS100T1R0A",
+        "model": "QEMU HARDDISK",
         "sysfs_id": "/class/block/sda",
         "sysfs_bus_id": "0:0:0:0",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:17.0/ata1/host0/target0:0:0/0:0:0:0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:05.0/0000:01:01.0/virtio2/host0/target0:0:0/0:0:0:0",
         "unix_device_names": [
+          "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi0",
+          "/dev/disk/by-path/pci-0000:01:01.0-scsi-0:0:0:0",
           "/dev/sda"
         ],
-        "driver": "ahci",
-        "driver_module": "ahci",
-        "drivers": [
-          "ahci",
-          "sd"
-        ],
-        "driver_modules": [
-          "ahci"
-        ]
-      }
-    ],
-    "graphics_card": [
-      {
-        "index": 18,
-        "attached_to": 0,
-        "class_list": [
-          "graphics_card",
-          "pci"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 2
-        },
-        "base_class": {
-          "hex": "0003",
-          "name": "Display controller",
-          "value": 3
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "VGA compatible controller",
-          "value": 0
-        },
-        "pci_interface": {
-          "hex": "0000",
-          "name": "VGA",
-          "value": 0
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "5912",
-          "value": 22802
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "revision": {
-          "hex": "0004",
-          "value": 4
-        },
-        "model": "Intel VGA compatible controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:02.0",
-        "sysfs_bus_id": "0000:00:02.0",
-        "sysfs_iommu_group_id": 0,
+        "unix_device_name2": "/dev/sg0",
+        "rom_id": "0x80",
         "resources": [
           {
-            "type": "io",
-            "base": 61440,
-            "range": 64,
-            "enabled": true,
-            "access": "read_write"
+            "type": "disk_geo",
+            "cylinders": 16709,
+            "heads": 255,
+            "sectors": 63,
+            "size": "0x0",
+            "geo_type": "logical"
+          },
+          {
+            "type": "size",
+            "unit": "sectors",
+            "value_1": 268435456,
+            "value_2": 512
           }
         ],
-        "detail": {
-          "function": 0,
-          "command": 1031,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "driver": "i915",
-        "driver_module": "i915",
+        "driver": "virtio_scsi",
+        "driver_module": "virtio_scsi",
         "drivers": [
-          "i915"
+          "sd",
+          "virtio_scsi"
         ],
         "driver_modules": [
-          "i915"
-        ],
-        "module_alias": "pci:v00008086d00005912sv00001028sd000007A1bc03sc00i00"
+          "sd_mod",
+          "virtio_scsi"
+        ]
       }
     ],
     "hub": [
       {
         "index": 23,
-        "attached_to": 19,
+        "attached_to": 8,
         "class_list": [
           "usb",
           "hub"
@@ -621,27 +629,27 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.0.14-14-pve xhci-hcd",
+          "name": "Linux 6.18.65 uhci_hcd",
           "value": 7531
         },
         "device": {
-          "hex": "0002",
-          "name": "xHCI Host Controller",
-          "value": 2
+          "hex": "0001",
+          "name": "UHCI Host Controller",
+          "value": 1
         },
         "revision": {
           "hex": "0000",
-          "name": "7.00",
+          "name": "6.18",
           "value": 0
         },
-        "serial": "0000:00:14.0",
-        "model": "Linux 7.0.14-14-pve xhci-hcd xHCI Host Controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb1/1-0:1.0",
+        "serial": "0000:00:01.2",
+        "model": "Linux 6.18.65 uhci_hcd UHCI Host Controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.2/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
           {
             "type": "baud",
-            "speed": 480000000,
+            "speed": 12000000,
             "bits": 0,
             "stop_bits": 0,
             "parity": 0,
@@ -659,7 +667,7 @@
             "name": "per_interface",
             "value": 0
           },
-          "device_protocol": 1,
+          "device_protocol": 0,
           "interface_class": {
             "hex": "0009",
             "name": "hub",
@@ -683,84 +691,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0002d0700dc09dsc00dp01ic09isc00ip00in00"
-      },
-      {
-        "index": 24,
-        "attached_to": 19,
-        "class_list": [
-          "usb",
-          "hub"
-        ],
-        "bus_type": {
-          "hex": "0086",
-          "name": "USB",
-          "value": 134
-        },
-        "slot": {
-          "bus": 0,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "010a",
-          "name": "Hub",
-          "value": 266
-        },
-        "vendor": {
-          "hex": "1d6b",
-          "name": "Linux 7.0.14-14-pve xhci-hcd",
-          "value": 7531
-        },
-        "device": {
-          "hex": "0003",
-          "name": "xHCI Host Controller",
-          "value": 3
-        },
-        "revision": {
-          "hex": "0000",
-          "name": "7.00",
-          "value": 0
-        },
-        "serial": "0000:00:14.0",
-        "model": "Linux 7.0.14-14-pve xhci-hcd xHCI Host Controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-0:1.0",
-        "sysfs_bus_id": "2-0:1.0",
-        "detail": {
-          "device_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "device_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "device_protocol": 3,
-          "interface_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "interface_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "interface_protocol": 0,
-          "interface_number": 0,
-          "interface_alternate_setting": 0
-        },
-        "hotplug": "usb",
-        "driver": "hub",
-        "driver_module": "usbcore",
-        "drivers": [
-          "hub"
-        ],
-        "driver_modules": [
-          "usbcore"
-        ],
-        "module_alias": "usb:v1D6Bp0003d0700dc09dsc00dp03ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0001d0618dc09dsc00dp00ic09isc00ip00in00"
       }
     ],
     "memory": [
@@ -784,7 +715,7 @@
         "resources": [
           {
             "type": "phys_mem",
-            "range": 4294967296
+            "range": 4026531840
           }
         ]
       }
@@ -792,19 +723,18 @@
     "network_controller": [
       {
         "index": 17,
-        "attached_to": 0,
+        "attached_to": 14,
         "class_list": [
-          "network_controller",
-          "pci"
+          "network_controller"
         ],
         "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
+          "hex": "008f",
+          "name": "Virtio",
+          "value": 143
         },
         "slot": {
           "bus": 0,
-          "number": 31
+          "number": 0
         },
         "base_class": {
           "hex": "0002",
@@ -816,48 +746,38 @@
           "name": "Ethernet controller",
           "value": 0
         },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "15e3",
-          "value": 5603
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Ethernet controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.6",
-        "sysfs_bus_id": "0000:00:1f.6",
-        "sysfs_iommu_group_id": 7,
-        "detail": {
-          "function": 6,
-          "command": 1286,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "driver": "e1000e",
-        "driver_module": "e1000e",
+        "vendor": "Virtio",
+        "device": "Ethernet Card 0",
+        "model": "Virtio Ethernet Card 0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:12.0/virtio1",
+        "sysfs_bus_id": "virtio1",
+        "unix_device_names": [
+          "ens18"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 98
+          },
+          {
+            "type": "phwaddr",
+            "address": 98
+          }
+        ],
+        "driver": "virtio_net",
+        "driver_module": "virtio_net",
         "drivers": [
-          "e1000e"
+          "virtio_net"
         ],
         "driver_modules": [
-          "e1000e"
+          "virtio_net"
         ],
-        "module_alias": "pci:v00008086d000015E3sv00001028sd000007A1bc02sc00i00"
+        "module_alias": "virtio:d00000001v00001AF4"
       }
     ],
     "network_interface": [
       {
-        "index": 26,
+        "index": 24,
         "attached_to": 0,
         "class_list": [
           "network_interface"
@@ -877,6 +797,47 @@
         "unix_device_names": [
           "lo"
         ]
+      },
+      {
+        "index": 25,
+        "attached_to": 17,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0001",
+          "name": "Ethernet",
+          "value": 1
+        },
+        "model": "Ethernet network interface",
+        "sysfs_id": "/class/net/ens18",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:12.0/virtio1",
+        "unix_device_names": [
+          "ens18"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 98
+          },
+          {
+            "type": "phwaddr",
+            "address": 98
+          }
+        ],
+        "driver": "virtio_net",
+        "driver_module": "virtio_net",
+        "drivers": [
+          "virtio_net"
+        ],
+        "driver_modules": [
+          "virtio_net"
+        ]
       }
     ],
     "pci": [
@@ -894,63 +855,7 @@
         },
         "slot": {
           "bus": 0,
-          "number": 31
-        },
-        "base_class": {
-          "hex": "0005",
-          "name": "Memory controller",
-          "value": 5
-        },
-        "sub_class": {
-          "hex": "0080",
-          "name": "Memory controller",
-          "value": 128
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "a2a1",
-          "value": 41633
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Memory controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.2",
-        "sysfs_bus_id": "0000:00:1f.2",
-        "sysfs_iommu_group_id": 7,
-        "detail": {
-          "function": 2,
-          "command": 0,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "module_alias": "pci:v00008086d0000A2A1sv00001028sd000007A1bc05sc80i00"
-      },
-      {
-        "index": 9,
-        "attached_to": 0,
-        "class_list": [
-          "pci",
-          "unknown"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 22
+          "number": 8
         },
         "base_class": {
           "hex": "0007",
@@ -963,42 +868,49 @@
           "value": 128
         },
         "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
+          "hex": "1af4",
+          "value": 6900
         },
         "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1af4",
+          "value": 6900
         },
         "device": {
-          "hex": "a2ba",
-          "value": 41658
+          "hex": "1003",
+          "value": 4099
         },
         "sub_device": {
-          "hex": "07a1",
-          "value": 1953
+          "hex": "0003",
+          "value": 3
         },
-        "model": "Intel Communication controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:16.0",
-        "sysfs_bus_id": "0000:00:16.0",
-        "sysfs_iommu_group_id": 4,
+        "model": "Communication controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.0",
+        "sysfs_bus_id": "0000:00:08.0",
+        "resources": [
+          {
+            "type": "io",
+            "base": 53312,
+            "range": 64,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
         "detail": {
           "function": 0,
-          "command": 1030,
+          "command": 1031,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 0
         },
-        "driver": "mei_me",
-        "driver_module": "mei_me",
+        "driver": "virtio-pci",
+        "driver_module": "virtio_pci",
         "drivers": [
-          "mei_me"
+          "virtio-pci"
         ],
         "driver_modules": [
-          "mei_me"
+          "virtio_pci"
         ],
-        "module_alias": "pci:v00008086d0000A2BAsv00001028sd000007A1bc07sc80i00"
+        "module_alias": "pci:v00001AF4d00001003sv00001AF4sd00000003bc07sc80i00"
       },
       {
         "index": 14,
@@ -1014,62 +926,142 @@
         },
         "slot": {
           "bus": 0,
-          "number": 21
+          "number": 18
         },
         "base_class": {
-          "hex": "0011",
-          "name": "Signal processing controller",
-          "value": 17
+          "hex": "0002",
+          "name": "Network controller",
+          "value": 2
         },
         "sub_class": {
-          "hex": "0080",
-          "name": "Signal processing controller",
-          "value": 128
+          "hex": "0000",
+          "name": "Ethernet controller",
+          "value": 0
         },
         "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
+          "hex": "1af4",
+          "value": 6900
         },
         "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1af4",
+          "value": 6900
         },
         "device": {
-          "hex": "a2e0",
-          "value": 41696
+          "hex": "1000",
+          "value": 4096
         },
         "sub_device": {
-          "hex": "07a1",
-          "value": 1953
+          "hex": "0001",
+          "value": 1
         },
-        "model": "Intel Signal processing controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:15.0",
-        "sysfs_bus_id": "0000:00:15.0",
-        "sysfs_iommu_group_id": 3,
+        "model": "Ethernet controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:12.0",
+        "sysfs_bus_id": "0000:00:12.0",
+        "resources": [
+          {
+            "type": "io",
+            "base": 53248,
+            "range": 64,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
         "detail": {
           "function": 0,
-          "command": 262,
+          "command": 1031,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 0
         },
-        "driver": "intel-lpss",
-        "driver_module": "intel_lpss_pci",
+        "driver": "virtio-pci",
+        "driver_module": "virtio_pci",
         "drivers": [
-          "intel-lpss"
+          "virtio-pci"
         ],
         "driver_modules": [
-          "intel_lpss_pci"
+          "virtio_pci"
         ],
-        "module_alias": "pci:v00008086d0000A2E0sv00001028sd000007A1bc11sc80i00"
+        "module_alias": "pci:v00001AF4d00001000sv00001AF4sd00000001bc02sc00i00"
+      }
+    ],
+    "storage_controller": [
+      {
+        "index": 6,
+        "attached_to": 16,
+        "class_list": [
+          "storage_controller",
+          "pci"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 1,
+          "number": 1
+        },
+        "base_class": {
+          "hex": "0001",
+          "name": "Mass storage controller",
+          "value": 1
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "SCSI storage controller",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "1af4",
+          "value": 6900
+        },
+        "sub_vendor": {
+          "hex": "1af4",
+          "value": 6900
+        },
+        "device": {
+          "hex": "1004",
+          "value": 4100
+        },
+        "sub_device": {
+          "hex": "0008",
+          "value": 8
+        },
+        "model": "SCSI storage controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:05.0/0000:01:01.0",
+        "sysfs_bus_id": "0000:01:01.0",
+        "resources": [
+          {
+            "type": "io",
+            "base": 49152,
+            "range": 64,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
+        "detail": {
+          "function": 0,
+          "command": 1031,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 0
+        },
+        "driver": "virtio-pci",
+        "driver_module": "virtio_pci",
+        "drivers": [
+          "virtio-pci"
+        ],
+        "driver_modules": [
+          "virtio_pci"
+        ],
+        "module_alias": "pci:v00001AF4d00001004sv00001AF4sd00000008bc01sc00i00"
       },
       {
         "index": 15,
         "attached_to": 0,
         "class_list": [
-          "pci",
-          "unknown"
+          "storage_controller",
+          "pci"
         ],
         "bus_type": {
           "hex": "0004",
@@ -1078,8 +1070,169 @@
         },
         "slot": {
           "bus": 0,
-          "number": 22
+          "number": 1
         },
+        "base_class": {
+          "hex": "0001",
+          "name": "Mass storage controller",
+          "value": 1
+        },
+        "sub_class": {
+          "hex": "0001",
+          "name": "IDE interface",
+          "value": 1
+        },
+        "pci_interface": {
+          "hex": "0080",
+          "value": 128
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "1af4",
+          "value": 6900
+        },
+        "device": {
+          "hex": "7010",
+          "value": 28688
+        },
+        "sub_device": {
+          "hex": "1100",
+          "value": 4352
+        },
+        "model": "Intel IDE interface",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.1",
+        "sysfs_bus_id": "0000:00:01.1",
+        "resources": [
+          {
+            "type": "io",
+            "base": 1014,
+            "range": 1,
+            "enabled": true,
+            "access": "read_write"
+          },
+          {
+            "type": "io",
+            "base": 368,
+            "range": 8,
+            "enabled": true,
+            "access": "read_write"
+          },
+          {
+            "type": "io",
+            "base": 496,
+            "range": 8,
+            "enabled": true,
+            "access": "read_write"
+          },
+          {
+            "type": "io",
+            "base": 53408,
+            "range": 16,
+            "enabled": true,
+            "access": "read_write"
+          },
+          {
+            "type": "io",
+            "base": 886,
+            "range": 1,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
+        "detail": {
+          "function": 1,
+          "command": 7,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 128
+        },
+        "driver": "ata_piix",
+        "driver_module": "ata_piix",
+        "drivers": [
+          "ata_piix"
+        ],
+        "driver_modules": [
+          "ata_piix"
+        ],
+        "module_alias": "pci:v00008086d00007010sv00001AF4sd00001100bc01sc01i80"
+      }
+    ],
+    "system": {
+      "form_factor": "desktop"
+    },
+    "unknown": [
+      {
+        "index": 18,
+        "attached_to": 6,
+        "class_list": [
+          "unknown"
+        ],
+        "base_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "vendor": "Virtio",
+        "device": "",
+        "model": "Virtio Unclassified device",
+        "sysfs_id": "/devices/pci0000:00/0000:00:05.0/0000:01:01.0/virtio2",
+        "sysfs_bus_id": "virtio2",
+        "driver": "virtio_scsi",
+        "driver_module": "virtio_scsi",
+        "drivers": [
+          "virtio_scsi"
+        ],
+        "driver_modules": [
+          "virtio_scsi"
+        ],
+        "module_alias": "virtio:d00000008v00001AF4"
+      },
+      {
+        "index": 19,
+        "attached_to": 7,
+        "class_list": [
+          "unknown"
+        ],
+        "base_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "vendor": "Virtio",
+        "device": "",
+        "model": "Virtio Unclassified device",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.0/virtio0",
+        "sysfs_bus_id": "virtio0",
+        "driver": "virtio_console",
+        "driver_module": "virtio_console",
+        "drivers": [
+          "virtio_console"
+        ],
+        "driver_modules": [
+          "virtio_console"
+        ],
+        "module_alias": "virtio:d00000003v00001AF4"
+      },
+      {
+        "index": 20,
+        "attached_to": 0,
+        "class_list": [
+          "unknown"
+        ],
         "base_class": {
           "hex": "0007",
           "name": "Communication controller",
@@ -1095,412 +1248,29 @@
           "name": "16550",
           "value": 2
         },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
         "device": {
-          "hex": "a2bd",
-          "value": 41661
+          "hex": "0000",
+          "name": "16550A",
+          "value": 0
         },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Serial controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:16.3",
-        "sysfs_bus_id": "0000:00:16.3",
-        "sysfs_iommu_group_id": 4,
+        "model": "16550A",
+        "unix_device_names": [
+          "/dev/ttyS0"
+        ],
         "resources": [
           {
             "type": "io",
-            "base": 61600,
-            "range": 8,
+            "base": 1016,
+            "range": 0,
             "enabled": true,
             "access": "read_write"
           }
-        ],
-        "detail": {
-          "function": 3,
-          "command": 3,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 2
-        },
-        "driver": "serial",
-        "driver_module": "8250_pci",
-        "drivers": [
-          "serial"
-        ],
-        "driver_modules": [
-          "8250_pci"
-        ],
-        "module_alias": "pci:v00008086d0000A2BDsv00001028sd000007A1bc07sc00i02"
-      },
-      {
-        "index": 16,
-        "attached_to": 0,
-        "class_list": [
-          "pci",
-          "unknown"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 20
-        },
-        "base_class": {
-          "hex": "0011",
-          "name": "Signal processing controller",
-          "value": 17
-        },
-        "sub_class": {
-          "hex": "0080",
-          "name": "Signal processing controller",
-          "value": 128
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "a2b1",
-          "value": 41649
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Signal processing controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.2",
-        "sysfs_bus_id": "0000:00:14.2",
-        "sysfs_iommu_group_id": 2,
-        "detail": {
-          "function": 2,
-          "command": 258,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "module_alias": "pci:v00008086d0000A2B1sv00001028sd000007A1bc11sc80i00"
-      },
-      {
-        "index": 20,
-        "attached_to": 0,
-        "class_list": [
-          "pci",
-          "unknown"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 31
-        },
-        "base_class": {
-          "hex": "000c",
-          "name": "Serial bus controller",
-          "value": 12
-        },
-        "sub_class": {
-          "hex": "0005",
-          "name": "SMBus",
-          "value": 5
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "a2a3",
-          "value": 41635
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel SMBus",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.4",
-        "sysfs_bus_id": "0000:00:1f.4",
-        "sysfs_iommu_group_id": 7,
-        "resources": [
-          {
-            "type": "io",
-            "base": 61504,
-            "range": 32,
-            "enabled": true,
-            "access": "read_write"
-          }
-        ],
-        "detail": {
-          "function": 4,
-          "command": 259,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "driver": "i801_smbus",
-        "driver_module": "i2c_i801",
-        "drivers": [
-          "i801_smbus"
-        ],
-        "driver_modules": [
-          "i2c_i801"
-        ],
-        "module_alias": "pci:v00008086d0000A2A3sv00001028sd000007A1bc0Csc05i00"
+        ]
       }
     ],
-    "sound": [
-      {
-        "index": 12,
-        "attached_to": 0,
-        "class_list": [
-          "sound",
-          "pci"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 31
-        },
-        "base_class": {
-          "hex": "0004",
-          "name": "Multimedia controller",
-          "value": 4
-        },
-        "sub_class": {
-          "hex": "0003",
-          "value": 3
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "a2f0",
-          "value": 41712
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Multimedia controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.3",
-        "sysfs_bus_id": "0000:00:1f.3",
-        "sysfs_iommu_group_id": 7,
-        "detail": {
-          "function": 3,
-          "command": 1286,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 0
-        },
-        "driver": "snd_hda_intel",
-        "driver_module": "snd_hda_intel",
-        "drivers": [
-          "snd_hda_intel"
-        ],
-        "driver_modules": [
-          "snd_hda_intel"
-        ],
-        "module_alias": "pci:v00008086d0000A2F0sv00001028sd000007A1bc04sc03i00"
-      }
-    ],
-    "storage_controller": [
-      {
-        "index": 6,
-        "attached_to": 0,
-        "class_list": [
-          "storage_controller",
-          "pci"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 0,
-          "number": 23
-        },
-        "base_class": {
-          "hex": "0001",
-          "name": "Mass storage controller",
-          "value": 1
-        },
-        "sub_class": {
-          "hex": "0006",
-          "value": 6
-        },
-        "pci_interface": {
-          "hex": "0001",
-          "value": 1
-        },
-        "vendor": {
-          "hex": "8086",
-          "name": "Intel Corporation",
-          "value": 32902
-        },
-        "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
-        },
-        "device": {
-          "hex": "a282",
-          "value": 41602
-        },
-        "sub_device": {
-          "hex": "07a1",
-          "value": 1953
-        },
-        "model": "Intel Mass storage controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:17.0",
-        "sysfs_bus_id": "0000:00:17.0",
-        "sysfs_iommu_group_id": 5,
-        "resources": [
-          {
-            "type": "io",
-            "base": 61536,
-            "range": 32,
-            "enabled": true,
-            "access": "read_write"
-          },
-          {
-            "type": "io",
-            "base": 61568,
-            "range": 4,
-            "enabled": true,
-            "access": "read_write"
-          },
-          {
-            "type": "io",
-            "base": 61584,
-            "range": 8,
-            "enabled": true,
-            "access": "read_write"
-          }
-        ],
-        "detail": {
-          "function": 0,
-          "command": 1287,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 1
-        },
-        "driver": "ahci",
-        "driver_module": "ahci",
-        "drivers": [
-          "ahci"
-        ],
-        "driver_modules": [
-          "ahci"
-        ],
-        "module_alias": "pci:v00008086d0000A282sv00001028sd000007A1bc01sc06i01"
-      },
-      {
-        "index": 10,
-        "attached_to": 11,
-        "class_list": [
-          "storage_controller",
-          "pci"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 1,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "0001",
-          "name": "Mass storage controller",
-          "value": 1
-        },
-        "sub_class": {
-          "hex": "0008",
-          "value": 8
-        },
-        "pci_interface": {
-          "hex": "0002",
-          "value": 2
-        },
-        "vendor": {
-          "hex": "1179",
-          "value": 4473
-        },
-        "sub_vendor": {
-          "hex": "1179",
-          "value": 4473
-        },
-        "device": {
-          "hex": "0116",
-          "value": 278
-        },
-        "sub_device": {
-          "hex": "0001",
-          "value": 1
-        },
-        "model": "Mass storage controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1b.0/0000:01:00.0",
-        "sysfs_bus_id": "0000:01:00.0",
-        "sysfs_iommu_group_id": 8,
-        "detail": {
-          "function": 0,
-          "command": 1286,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 2
-        },
-        "driver": "nvme",
-        "driver_module": "nvme",
-        "drivers": [
-          "nvme"
-        ],
-        "driver_modules": [
-          "nvme"
-        ],
-        "module_alias": "pci:v00001179d00000116sv00001179sd00000001bc01sc08i02"
-      }
-    ],
-    "system": {
-      "form_factor": "desktop"
-    },
     "usb_controller": [
       {
-        "index": 19,
+        "index": 8,
         "attached_to": 0,
         "class_list": [
           "usb_controller",
@@ -1513,7 +1283,7 @@
         },
         "slot": {
           "bus": 0,
-          "number": 20
+          "number": 1
         },
         "base_class": {
           "hex": "000c",
@@ -1526,8 +1296,9 @@
           "value": 3
         },
         "pci_interface": {
-          "hex": "0030",
-          "value": 48
+          "hex": "0000",
+          "name": "UHCI",
+          "value": 0
         },
         "vendor": {
           "hex": "8086",
@@ -1535,39 +1306,224 @@
           "value": 32902
         },
         "sub_vendor": {
-          "hex": "1028",
-          "value": 4136
+          "hex": "1af4",
+          "value": 6900
         },
         "device": {
-          "hex": "a2af",
-          "value": 41647
+          "hex": "7020",
+          "value": 28704
         },
         "sub_device": {
-          "hex": "07a1",
-          "value": 1953
+          "hex": "1100",
+          "value": 4352
+        },
+        "revision": {
+          "hex": "0001",
+          "value": 1
         },
         "model": "Intel USB Controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0",
-        "sysfs_bus_id": "0000:00:14.0",
-        "sysfs_iommu_group_id": 2,
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.2",
+        "sysfs_bus_id": "0000:00:01.2",
+        "resources": [
+          {
+            "type": "io",
+            "base": 53376,
+            "range": 32,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
         "detail": {
-          "function": 0,
-          "command": 1286,
+          "function": 2,
+          "command": 7,
           "header_type": 0,
           "secondary_bus": 0,
-          "prog_if": 48
+          "prog_if": 0
         },
-        "driver": "xhci_hcd",
-        "driver_module": "xhci_pci",
+        "driver": "uhci_hcd",
+        "driver_module": "uhci_hcd",
         "drivers": [
-          "xhci_hcd"
+          "uhci_hcd"
         ],
         "driver_modules": [
-          "xhci_pci"
+          "uhci_hcd"
         ],
-        "module_alias": "pci:v00008086d0000A2AFsv00001028sd000007A1bc0Csc03i30"
+        "driver_info": {
+          "type": "module",
+          "db_entry_0": [
+            "uhci-hcd"
+          ],
+          "active": true,
+          "modprobe": true,
+          "names": [
+            "uhci-hcd"
+          ],
+          "module_args": [
+            ""
+          ],
+          "conf": ""
+        },
+        "module_alias": "pci:v00008086d00007020sv00001AF4sd00001100bc0Csc03i00"
       }
     ]
   },
-  "smbios": {}
+  "smbios": {
+    "bios": {
+      "handle": 0,
+      "vendor": "Proxmox distribution of EDK II",
+      "version": "4.2025.05-3",
+      "date": "08/03/2026",
+      "features": null,
+      "start_address": "0xe8000",
+      "rom_size": 65536
+    },
+    "chassis": [
+      {
+        "handle": 768,
+        "manufacturer": "QEMU",
+        "version": "pc-i440fx-11.0",
+        "chassis_type": {
+          "hex": "0001",
+          "name": "Other",
+          "value": 1
+        },
+        "lock_present": false,
+        "bootup_state": {
+          "hex": "0003",
+          "name": "Safe",
+          "value": 3
+        },
+        "power_state": {
+          "hex": "0003",
+          "name": "Safe",
+          "value": 3
+        },
+        "thermal_state": {
+          "hex": "0003",
+          "name": "Safe",
+          "value": 3
+        },
+        "security_state": {
+          "hex": "0002",
+          "name": "Unknown",
+          "value": 2
+        },
+        "oem": "0x0"
+      }
+    ],
+    "memory_array": [
+      {
+        "handle": 4096,
+        "location": {
+          "hex": "0001",
+          "name": "Other",
+          "value": 1
+        },
+        "usage": {
+          "hex": "0003",
+          "name": "System memory",
+          "value": 3
+        },
+        "ecc": {
+          "hex": "0006",
+          "name": "Multi-bit",
+          "value": 6
+        },
+        "max_size": "0x400000",
+        "error_handle": 65534,
+        "slots": 1
+      }
+    ],
+    "memory_array_mapped_address": [
+      {
+        "handle": 4864,
+        "array_handle": 4096,
+        "start_address": "0x0",
+        "end_address": "0xc0000000",
+        "part_width": 1
+      },
+      {
+        "handle": 4865,
+        "array_handle": 4096,
+        "start_address": "0x100000000",
+        "end_address": "0x140000000",
+        "part_width": 1
+      }
+    ],
+    "memory_device": [
+      {
+        "handle": 4352,
+        "location": "DIMM 0",
+        "bank_location": "",
+        "manufacturer": "QEMU",
+        "part_number": "",
+        "array_handle": 4096,
+        "error_handle": 65534,
+        "width": 0,
+        "ecc_bits": 0,
+        "size": 4194304,
+        "form_factor": {
+          "hex": "0009",
+          "name": "DIMM",
+          "value": 9
+        },
+        "set": 0,
+        "memory_type": {
+          "hex": "0007",
+          "name": "RAM",
+          "value": 7
+        },
+        "memory_type_details": [
+          "Other"
+        ],
+        "speed": 0
+      }
+    ],
+    "processor": [
+      {
+        "handle": 1024,
+        "socket": "CPU 0",
+        "socket_type": {
+          "hex": "0001",
+          "name": "Other",
+          "value": 1
+        },
+        "socket_populated": true,
+        "manufacturer": "QEMU",
+        "version": "pc-i440fx-11.0",
+        "part": "",
+        "processor_type": {
+          "hex": "0003",
+          "name": "CPU",
+          "value": 3
+        },
+        "processor_family": {
+          "hex": "00fe",
+          "name": "Other",
+          "value": 254
+        },
+        "processor_status": {
+          "hex": "0001",
+          "name": "Enabled",
+          "value": 1
+        },
+        "clock_ext": 0,
+        "clock_max": 2000,
+        "cache_handle_l1": 0,
+        "cache_handle_l2": 0,
+        "cache_handle_l3": 0
+      }
+    ],
+    "system": {
+      "handle": 256,
+      "manufacturer": "QEMU",
+      "product": "Standard PC (i440FX + PIIX, 1996)",
+      "version": "pc-i440fx-11.0",
+      "wake_up": {
+        "hex": "0006",
+        "name": "Power Switch",
+        "value": 6
+      }
+    }
+  }
 }

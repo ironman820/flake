@@ -66,6 +66,14 @@
             port = config.services.navidrome.settings.Port;
           };
         };
+        radarr = {
+          inherit user;
+          ip = "192.168.248.123";
+          service = {
+            enable = true;
+            port = config.services.radarr.settings.server.port;
+          };
+        };
         slsk = {
           inherit user;
           ip = "192.168.248.125";

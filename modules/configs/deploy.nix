@@ -160,7 +160,7 @@ in
       };
       sshUser = "ironman";
     };
-    rcm-home = {
+    rcm = {
       hostname = "rcm.home";
       profiles.system = {
         user = "root";

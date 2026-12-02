@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, ... }:
 let
   entryPoints = "https";
   tls = { };
@@ -6,7 +6,6 @@ in
 {
   ironman = {
     lidarr.ip = "192.168.248.113";
-    rcm.ip = "192.168.248.121";
     sonarqube.ip = "192.168.248.107";
     sonobarr.ip = "192.168.248.117";
   };

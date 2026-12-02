@@ -132,7 +132,6 @@ in
                   url = "http://192.168.248.2:5380";
                 }
               ];
-              serversTransport = "insecure";
             };
             huntarr.loadBalancer = {
               passHostHeader = true;
@@ -141,7 +140,6 @@ in
                   url = "http://192.168.248.116:9705";
                 }
               ];
-              serversTransport = "insecure";
             };
             jellyfin.loadBalancer = {
               passHostHeader = true;
@@ -150,7 +148,6 @@ in
                   url = "http://192.168.248.111:8096";
                 }
               ];
-              serversTransport = "insecure";
             };
             nas.loadBalancer = {
               passHostHeader = true;
@@ -176,7 +173,6 @@ in
                   url = "http://192.168.248.112:9696";
                 }
               ];
-              serversTransport = "insecure";
             };
             pve.loadBalancer = {
               passhostheader = true;
@@ -185,7 +181,7 @@ in
                   url = "https://192.168.248.11:8006";
                 }
               ];
-              serverstransport = "insecure";
+              serversTransport = "insecure";
             };
             pve2.loadBalancer = {
               passhostheader = true;
@@ -194,7 +190,7 @@ in
                   url = "https://192.168.248.12:8006";
                 }
               ];
-              serverstransport = "insecure";
+              serversTransport = "insecure";
             };
             qbittorrent.loadBalancer = {
               passHostHeader = true;
@@ -203,7 +199,6 @@ in
                   url = "http://192.168.248.104:8080";
                 }
               ];
-              serversTransport = "insecure";
             };
             qbittorrent2.loadBalancer = {
               passHostHeader = true;
@@ -212,7 +207,6 @@ in
                   url = "http://192.168.248.104:8081";
                 }
               ];
-              serversTransport = "insecure";
             };
             rcm2.loadBalancer = {
               passHostHeader = true;
@@ -221,7 +215,6 @@ in
                   url = "http://192.168.248.118:8000";
                 }
               ];
-              serversTransport = "insecure";
             };
             sonarr.loadBalancer = {
               passHostHeader = true;
@@ -246,7 +239,6 @@ in
                   url = "http://192.168.248.13:8384";
                 }
               ];
-              serversTransport = "insecure";
             };
             vaultwarden.loadBalancer = {
               passHostHeader = true;
@@ -255,7 +247,6 @@ in
                   url = "http://192.168.248.108:8000";
                 }
               ];
-              serversTransport = "insecure";
             };
             zipline.loadBalancer = {
               passHostHeader = true;
@@ -264,7 +255,6 @@ in
                   url = "http://192.168.248.103:3000";
                 }
               ];
-              serversTransport = "insecure";
             };
           };
           serversTransports.insecure.insecureSkipVerify = true;
@@ -306,6 +296,7 @@ in
               "192.168.0.0/16"
               "172.16.0.0/12"
             ];
+            transport.respondingTimeouts.readTimeout = "2m";
           };
           spice.address = ":3128";
           ssh.address = ":22";

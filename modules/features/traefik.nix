@@ -122,10 +122,10 @@
                       passHostHeader = true;
                       servers = [
                         {
-                          url = "http://${value.ip}:${toString value.service.port}";
+                          url = "http${if value.service.secure then "s" else ""}://${value.ip}:${toString value.service.port}";
                         }
                       ];
-                      serversTransport = "insecure";
+                      serversTransport = mkIf value.service.secure "insecure";
                     };
                   }
                 )

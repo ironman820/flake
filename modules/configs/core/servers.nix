@@ -80,6 +80,7 @@
           service = {
             enable = true;
             port = 443;
+            secure = true;
           };
         };
         slsk = {

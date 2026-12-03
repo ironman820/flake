@@ -82,13 +82,6 @@ url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6"
 type = "fetch"
 group = "themes"
 
-[inputs.qtile]
-url = "github:qtile/qtile"
-
-[inputs.qtile-extras]
-url = "github:elparaguayo/qtile-extras"
-type = "fetch"
-
 [inputs.sops-nix]
 url = "github:mic92/sops-nix"
 

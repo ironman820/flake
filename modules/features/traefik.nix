@@ -86,17 +86,24 @@
                 traefik = {
                   entryPoints = "https";
                   middlewares = "secured";
-                  rule = "Host(`proxy.home.niceastman.com`)";
+                  rule = "Host(`proxy.${if cfg.workServer then "desk" else "home"}.niceastman.com`)";
                   service = "api@internal";
                   tls = {
                     certResolver = "cloudflare";
                     domains = [
                       {
                         main = cfg.baseDomain;
-                        sans = [
-                          "*.${cfg.baseDomain}"
-                          "*.home.${cfg.baseDomain}"
-                        ];
+                        sans = (
+                          if cfg.workServer then
+                            [
+                              "*.desk.${cfg.baseDomain}"
+                            ]
+                          else
+                            [
+                              "*.${cfg.baseDomain}"
+                              "*.home.${cfg.baseDomain}"
+                            ]
+                        );
                       }
                     ];
                   };
@@ -122,7 +129,9 @@
                       passHostHeader = true;
                       servers = [
                         {
-                          url = "http${if value.service.secure then "s" else ""}://${value.ip}:${toString value.service.port}";
+                          url = "http${
+                            if value.service.secure then "s" else ""
+                          }://${value.ip}:${toString value.service.port}";
                         }
                       ];
                       serversTransport = mkIf value.service.secure "insecure";

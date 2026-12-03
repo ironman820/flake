@@ -7,6 +7,7 @@
         domain = "desk";
         ip = "192.168.20.104";
       };
+      traefik.workServer = true;
     };
     networking.hostName = "traefik-work";
     services.traefik = {

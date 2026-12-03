@@ -17,7 +17,6 @@
           ghostty
           gpg
           guiApps
-          # hopmatrix
           networkManager
           networkProfiles
           plasma
@@ -59,7 +58,6 @@
         settings.auto-optimise-store = true;
       };
       programs = {
-        # hopmatrix.enable = true;
         system-config-printer.enable = true;
       };
       services = {

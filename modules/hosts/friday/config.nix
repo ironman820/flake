@@ -147,7 +147,6 @@
       networking.hostName = "friday";
       nix.settings.cores = 5;
       programs = {
-        # hopmatrix.enable = true;
         steam = {
           enable = true;
           protontricks.enable = true;

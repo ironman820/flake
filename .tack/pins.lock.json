@@ -130,22 +130,6 @@
     "narHash": "sha256-lt7hjym2Pg5xGf9ecDpU11hMmWTtmXBwbiwou93nA3A=",
     "lastModified": 1794038543
   },
-  "qtile": {
-    "type": "github",
-    "owner": "qtile",
-    "repo": "qtile",
-    "rev": "6c8a9cba67dcd67b2de7dfef21ed2b60dc049732",
-    "narHash": "sha256-Z5VirYbMxrlAGWVJmgQvP/WwYgYGrGMQGfWbZLIjjp4=",
-    "lastModified": 1795956561
-  },
-  "qtile-extras": {
-    "type": "github",
-    "owner": "elparaguayo",
-    "repo": "qtile-extras",
-    "rev": "c23659d981de80906c8afafa939e2c79db775cc7",
-    "narHash": "sha256-50lrkQe9h4Jv93AU2epi1hvet3IzT2qONfmujozBVEU=",
-    "lastModified": 1789966211
-  },
   "sops-nix": {
     "type": "github",
     "owner": "mic92",

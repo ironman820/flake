@@ -83,7 +83,7 @@
         settings.Manager = {
           DefaultTimeoutStopSec = "10s";
         };
-        tmpfiles.settings."10-hibernation"."/sys/power/image_size".w.argument = "0";
+        # tmpfiles.settings."10-hibernation"."/sys/power/image_size".w.argument = "0";
       };
       zramSwap.enable = lib.mkDefault true;
     }

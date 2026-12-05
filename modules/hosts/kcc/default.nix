@@ -9,8 +9,8 @@
       ./_config.nix
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.kcc
+      bindery
       docker
-      kcc
       proxmox
       server
       smbShares

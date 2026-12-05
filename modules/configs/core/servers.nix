@@ -41,7 +41,7 @@
           ip = "192.168.248.124";
           service = {
             enable = true;
-            port = 8654;
+            port = 5000;
           };
         };
         musicsync = {

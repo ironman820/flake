@@ -39,7 +39,7 @@ in
       sshUser = "ironman";
     };
     kcc = {
-      hostname = "kcc";
+      hostname = "kcc.home";
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.kcc;

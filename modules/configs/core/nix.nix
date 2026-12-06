@@ -26,10 +26,6 @@
         nixpkgs = {
           config = {
             allowUnfree = true;
-            # Needed to use the tack program declaration
-            disabledModules = [
-              "programs/tack.nix"
-            ];
             permittedInsecurePackages = [
               "googleearth-pro-7.3.7.1155"
               "ilmbase-2.5.10"
@@ -37,10 +33,7 @@
             ];
           };
         };
-        programs = {
-          nix-ld.enable = true;
-          tack.enable = true;
-        };
+        programs.nix-ld.enable = true;
       };
     homeModules.nix = { config, pkgs, ... }: {
       home = {

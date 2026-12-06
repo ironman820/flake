@@ -27,6 +27,7 @@
             description = "Default browser to open with launchers";
             type = package;
           };
+          irc = mkEnableOption "Install an IRC client";
           kineticwe = mkEnableOption "Using Kinetic Window Environment";
           laptop = mkOption {
             default = false;
@@ -132,6 +133,7 @@
       let
         inherit (lib) mkIf mkOption types;
         inherit (osConfig.ironman)
+          irc
           laptop
           netbook
           sync
@@ -142,6 +144,14 @@
         imports = [
           self.homeModules.core
         ]
+        ++ (
+          if irc then
+            [
+              self.homeModules.halloy
+            ]
+          else
+            [ ]
+        )
         ++ (
           if laptop then
             (with self.homeModules; [

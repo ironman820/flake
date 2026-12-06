@@ -7,6 +7,9 @@
       pkgs,
       ...
     }:
+    let
+      inherit (config.ironman.user) name;
+    in
     {
       environment.systemPackages = with pkgs; [
         self'.packages.calibre
@@ -22,6 +25,11 @@
       ];
       hardware.facter.reportPath = ./facter.json;
       ironman = {
+        halloy = {
+          alt_nicks = [ "${name}82084" ];
+          downloads = true;
+          nickname = "${name}820";
+        };
         network-profiles.work = true;
         shares.personal = true;
         sync = true;
@@ -36,14 +44,6 @@
               inherit (config.ironman.user) name;
             in
             {
-              "/home/${name}/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer" = {
-                id = "eubqq-hp2qx";
-                devices = [
-                  "nas"
-                  "wednesday"
-                ];
-                label = "OrcaSlicer";
-              };
               "/home/${name}/Adult" = {
                 id = "duytj-tdzw3";
                 devices = [

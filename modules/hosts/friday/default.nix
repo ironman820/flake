@@ -8,6 +8,7 @@
     modules = with self.nixosModules; [
       arduino
       fridayConfig
+      halloy
       laptop
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.friday

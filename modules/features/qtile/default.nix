@@ -1,17 +1,31 @@
-{ self, ... }: {
+{
+  inputs,
+  moduleWithSystem,
+  self,
+  ...
+}:
+{
   flake = {
-    nixosModules.qtile =
+    nixosModules.qtile = moduleWithSystem (
+      perSystem@{ inputs', ... }:
       { pkgs, ... }:
+      let
+        qtile-extras = pkgs.python314Packages.qtile-extras.overridePythonAttrs {
+          src = inputs.qtile-extras.outPath;
+          doCheck = false;
+          patches = [ ];
+        };
+      in
       {
         imports = [
           self.nixosModules.lightdm
         ];
         services.xserver.windowManager.qtile = {
           enable = true;
-          extraPackages =
-            p: with p; [
-              qtile-extras
-            ];
+          extraPackages = p: [
+            qtile-extras
+          ];
+          package = inputs'.qtile.packages.default;
         };
         # xdg.portal = {
         #   config.common.default = "*";
@@ -20,7 +34,8 @@
         #     xdg-desktop-portal-wlr
         #   ];
         # };
-      };
+      }
+    );
     homeModules.qtile = {
       # home.sessionVariables = {
       #   WLR_NO_HARDWARE_CURSORS = 1;

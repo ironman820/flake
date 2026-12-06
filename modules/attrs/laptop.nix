@@ -19,7 +19,7 @@
           guiApps
           networkManager
           networkProfiles
-          plasma
+          # plasma
           sound
           syncthing
           virtualHost

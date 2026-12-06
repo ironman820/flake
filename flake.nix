@@ -1,21 +1,107 @@
 {
   description = "Description for the project";
 
-  # inputs moved to tack
-
-  nixConfig = {
-    extra-substituters = [
-      # Noctalia shell
-      # "https://noctalia.cachix.org"
-      # Tack
-      "https://cache.manic.systems"
-    ];
-    extra-trusted-public-keys = [
-      # Noctalia shell
-      # "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      # Tack
-      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
-    ];
+  inputs = {
+    bonafides-themes = {
+      flake = false;
+      url = "github:l4ki/bonafides-plasma-themes";
+    };
+    copyparty = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:9001/copyparty";
+    };
+    # cosmic-manager = {
+    #   url = "github:HeitorAugustoLN/cosmic-manager";
+    #   inputs = {
+    #     flake-parts.follows = "flake-parts";
+    #     home-manager.follows = "home-manager";
+    #     nixpkgs.follows = "nixpkgs";
+    #   };
+    # };
+    deploy-rs = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:serokell/deploy-rs";
+    };
+    disko = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/disko";
+    };
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    import-tree.url = "github:vic/import-tree";
+    # kineticwe = {
+    #   url = "gitlab:theblackdon/kineticwe";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs";
+    #     noctalia.follows = "noctalia";
+    #   };
+    # };
+    # niri = {
+    #   url = "github:epireyn/niri-flake";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs";
+    #     nixpkgs-stable.follows = "nixpkgs-stable";
+    #   };
+    # };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-topology = {
+      url = "github:oddlama/nix-topology";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # openssh v9
+    nixpkgs-openssh.url = "github:nixos/nixpkgs/0858160";
+    # PHP 7.2.29
+    nixpkgs-php.url = "github:nixos/nixpkgs/53951c0";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.flake-parts.follows = "flake-parts";
+    };
+    # Keep Noctalia using it's own nixpkgs. This allows cache usage.
+    # noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    # noctalia-greeter = {
+    #   url = "github:noctalia-dev/noctalia-greeter";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    plasma-manager = {
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+      url = "github:nix-community/plasma-manager";
+    };
+    plasma-tokyo-night = {
+      flake = false;
+      url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6";
+    };
+    # qtile = {
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   url = "github:qtile/qtile";
+    # };
+    # qtile-extras = {
+    #   url = "github:elparaguayo/qtile-extras";
+    #   flake = false;
+    # };
+    # snowfall-flake = {
+    #   url = "github:snowfallorg/flake";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    sops-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:mic92/sops-nix";
+    };
+    tokyonight.url = "github:mrjones2014/tokyonight.nix";
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

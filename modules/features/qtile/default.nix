@@ -17,15 +17,22 @@
         };
       in
       {
-        imports = [
-          self.nixosModules.lightdm
-        ];
-        services.xserver.windowManager.qtile = {
-          enable = true;
-          extraPackages = p: [
-            qtile-extras
-          ];
-          package = inputs'.qtile.packages.default;
+        # imports = [
+        #   self.nixosModules.lightdm
+        # ];
+        ironman.qtile = true;
+        services = {
+          displayManager.ly.enable = true;
+          xserver = {
+            enable = true;
+            windowManager.qtile = {
+              enable = true;
+              extraPackages = p: [
+                qtile-extras
+              ];
+              package = inputs'.qtile.packages.default;
+            };
+          };
         };
         # xdg.portal = {
         #   config.common.default = "*";
@@ -45,7 +52,7 @@
       #   ELECTRON_OZONE_PLATFORM_HINT = "auto";
       #   SDL_VIDEODRIVER = "wayland,x11";
       # };
-      # xdg.configFile."qtile/config.py".source = ./config.py;
+      xdg.configFile."qtile/config.py".source = ./config.py;
     };
   };
 }

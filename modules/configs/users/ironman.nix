@@ -33,6 +33,7 @@
           laptop = mkEnableOption "Is this system a laptop?";
           netbook = mkEnableOption "Is this system a netbook";
           plasma = mkEnableOption "Use the plasma DE";
+          qtile = mkEnableOption "Enable qTile home module";
           server = {
             lxc = mkEnableOption "This server is an LXC container";
             unattended = mkEnableOption "This server is an unattended server";
@@ -120,6 +121,7 @@
           irc
           netbook
           plasma
+          qtile
           sync
           workstation
           workWorkstation
@@ -179,6 +181,14 @@
           if sync then
             [
               self.homeModules.syncthing
+            ]
+          else
+            [ ]
+        )
+        ++ (
+          if qtile then
+            [
+              self.homeModules.qtile
             ]
           else
             [ ]

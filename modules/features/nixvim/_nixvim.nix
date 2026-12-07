@@ -12,6 +12,7 @@ let
       false;
 in
 {
+  nixpkgs.config.allowUnfree = true;
   autoCmd = [
     {
       event = "FileType";
@@ -977,11 +978,15 @@ in
           {
             name = "buffer";
           }
+          {
+            name = "emoji";
+          }
         ];
       };
     };
     cmp-buffer.enable = true;
     cmp-cmdline.enable = true;
+    cmp-emoji.enable = true;
     cmp-nvim-lsp.enable = true;
     cmp-omni.enable = true;
     cmp-path.enable = true;

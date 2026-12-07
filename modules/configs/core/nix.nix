@@ -65,7 +65,7 @@
     {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
-        config.allowUnfree = true;
+        nixpkgs.config.allowUnfree = true;
         overlays = with inputs; [
           copyparty.overlays.default
           # kineticwe.overlays.default

@@ -52,7 +52,10 @@
       #   ELECTRON_OZONE_PLATFORM_HINT = "auto";
       #   SDL_VIDEODRIVER = "wayland,x11";
       # };
-      xdg.configFile."qtile/config.py".source = ./config.py;
+      xdg.configFile."qtile" = {
+        source = ./config;
+        recursive = true;
+      };
     };
   };
 }

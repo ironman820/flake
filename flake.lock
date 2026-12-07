@@ -359,6 +359,42 @@
         "type": "github"
       }
     },
+    "qtile": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796510864,
+        "narHash": "sha256-e+2STiFdDQecOu3Bs5STKNFj4DXdnyc2PWqTHZ8RNvY=",
+        "owner": "qtile",
+        "repo": "qtile",
+        "rev": "bb27ca3b63fb9f4b7413e007f2e34c6e11f49db9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "qtile",
+        "repo": "qtile",
+        "type": "github"
+      }
+    },
+    "qtile-extras": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789966211,
+        "narHash": "sha256-50lrkQe9h4Jv93AU2epi1hvet3IzT2qONfmujozBVEU=",
+        "owner": "elparaguayo",
+        "repo": "qtile-extras",
+        "rev": "c23659d981de80906c8afafa939e2c79db775cc7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "elparaguayo",
+        "repo": "qtile-extras",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bonafides-themes": "bonafides-themes",
@@ -377,6 +413,8 @@
         "nixvim": "nixvim",
         "plasma-manager": "plasma-manager",
         "plasma-tokyo-night": "plasma-tokyo-night",
+        "qtile": "qtile",
+        "qtile-extras": "qtile-extras",
         "sops-nix": "sops-nix",
         "tokyonight": "tokyonight",
         "zen-browser": "zen-browser"

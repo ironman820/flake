@@ -40,6 +40,7 @@
             description = "Is this system a netbook";
             type = bool;
           };
+          qtile = mkEnableOption "Enable qTile home module";
           server = {
             lxc = mkOption {
               default = false;
@@ -138,6 +139,7 @@
           irc
           laptop
           netbook
+          qtile
           sync
           workWorkstation
           ;
@@ -190,6 +192,14 @@
           if sync then
             [
               self.homeModules.syncthing
+            ]
+          else
+            [ ]
+        )
+        ++ (
+          if qtile then
+            [
+              self.homeModules.qtile
             ]
           else
             [ ]

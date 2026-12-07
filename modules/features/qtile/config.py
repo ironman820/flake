@@ -3,7 +3,6 @@ from collections.abc import Callable
 
 import libqtile.resources
 from libqtile import bar, layout, qtile, widget
-from libqtile.backend.wayland import InputConfig;
 from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen
 from libqtile.lazy import lazy
 from libqtile.utils import guess_terminal
@@ -72,8 +71,17 @@ for vt in range(1, 8):
         )
     )
 
+groups = []
+group_names = [i for i in "12345"]
+# group_labels = [ "" ]
 
-groups = [Group(i) for i in "12345"]
+for i in range(len(group_names)):
+    groups.append(
+        Group(
+            name=group_names[i],
+            layout="monadtall",
+        )
+    )
 
 for i in groups:
     keys.extend(
@@ -106,7 +114,7 @@ layouts = [
     # layout.Stack(num_stacks=2),
     # layout.Bsp(),
     # layout.Matrix(),
-    # layout.MonadTall(),
+    layout.MonadTall(),
     # layout.MonadWide(),
     # layout.RatioTile(),
     # layout.Tile(),
@@ -115,47 +123,259 @@ layouts = [
     # layout.Zoomy(),
 ]
 
+#---------------------- Widgets ----------------------#
 widget_defaults = dict(
-    font="sans",
-    fontsize=12,
-    padding=3,
+    font="GeistMonoNerdFontPropo Bold",
+    fontsize=14,
+    padding=0,
+    background="#1A1B26",
 )
+
 extension_defaults = widget_defaults.copy()
+
+def init_widgets_list():
+    widgets_list = [
+        widget.Spacer(
+            length=15,
+            background='#1A1B26',
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/launcher_icon.png',
+            margin = 2,
+            background='#1A1B26',
+            mouse_callbacks={'Button1': lambda: qtile.cmd_spawn('pmenu')},
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/curve_right.png',
+        ),
+        widget.GroupBox(
+            font="Symbols Nerd Font",
+            fontsize=24,
+            borderwidth=3,
+            highlight_method='block',
+            active='#FF9E64',
+            block_highlight_text_color="#BB9AF7",
+            highlight_color='#7AA2F7',
+            inactive='#1A1B26',
+            foreground='#C0CAF5',
+            background='#292E42',
+            this_current_screen_border='#292E42',
+            this_screen_border='#292E42',
+            other_current_screen_border='#292E42',
+            other_screen_border='#292E42',
+            urgent_border='#292E42',
+            rounded=True,
+            disable_drag=True,
+        ),
+        widget.Spacer(
+            length=8,
+            background='#292E42',
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/slant_right.png',
+        ),
+        widget.CurrentLayout(
+            mode = 'icon',
+            custom_icon_paths=["~/.config/qtile/assets/layout"],
+            background='#292E42',
+            scale=0.50,
+        ),
+        widget.Spacer(
+            length=4,
+            background='#292E42',
+        ),
+        widget.CurrentLayout(
+            mode='text',
+            fontsize = 14,
+            background='#292E42',
+            foreground='#9D7CD8',
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/curve_left.png',
+        ),
+        widget.TextBox(
+            text=" ",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#1A1B26',
+            foreground='#1ABC9C',
+            # mouse_callbacks={'Button1': lambda: qtile.cmd_spawn(myLauncher)},
+        ),
+        widget.TextBox(
+            fmt='Search',
+            background='#1A1B26',
+            font="GeistMono Nerd Font Propo Bold",
+            fontsize=14,
+            foreground='#1ABC9C',
+            # mouse_callbacks={'Button1': lambda: qtile.cmd_spawn(myLauncher)},
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/right_half_circle.png',
+        ),
+        widget.WindowName(
+            font="GeistMono Nerd Font Propo Bold",
+            fontsize=14,
+            empty_group_string="Desktop",
+            max_chars=130,
+            background='#292E42',
+            foreground='#7DCFFF',
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/left_half_circle.png',
+        ),
+        widget.Systray(
+            background='#1A1B26',
+            fontsize=2,
+        ),
+        widget.TextBox(
+            text=' ',
+            background='#1A1B26',
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/curve_right.png',
+            background='#292E42',
+        ),
+        widget.TextBox(
+            text="󰛀 ",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#292E42',
+            foreground='#FF9E64',
+            # mouse_callbacks = {
+            #     'Button1': lazy.function(run_paru_and_refresh)
+            # },
+        ),
+        widget.GenPollText(
+            name = 'updates',
+            # func = lambda: subprocess.check_output(['pacupdates']).decode('utf-8').strip(),
+            update_interval = 3600,
+            background='#292E42',
+            foreground='#7AA2F7',
+            padding = 2,
+            # mouse_callbacks = {
+            #     'Button1': lazy.function(run_paru_and_refresh)
+            # },
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/slant_left.png',
+        ),
+        widget.TextBox(
+            text="󰘚",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#292E42',
+            foreground='#FF9E64',
+        ),
+        widget.Memory(
+            background='#292E42',
+            format='{MemUsed: .0f}{mm}',
+            foreground='#7AA2F7',
+            font="GeistMono Nerd Font Propo Bold",
+            fontsize=14,
+            update_interval=5,
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/slant_left.png',
+        ),
+        widget.Spacer(
+            length=8,
+            background='#292E42',
+        ),
+        widget.TextBox(
+            text="󰁹",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#292E42',
+            foreground='#FF9E64',
+        ),
+        widget.Battery(
+            font="GeistMono Nerd Font Propo Bold",
+            format='{percent: 2.0%} {char}',
+            discharge_char='',
+            empty_char='󰈿',
+            charge_char='',
+            full_char='󰉁',
+            not_charging_char='',
+            fontsize=14,
+            background='#292E42',
+            foreground='#7AA2F7',
+            charging_foreground='#73DACA',
+            low_foreground='#DB4B4B',
+            notify_below=17,
+            notification_timeout=0
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/slant_left.png',
+        ),
+        widget.Spacer(
+            length=8,
+            background='#292E42',
+        ),
+        widget.TextBox(
+            text="",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#292E42',
+            foreground='#FF9E64',
+        ),
+        widget.Volume(
+            font="GeistMono Nerd Font Propo Bold",
+            fontsize=14,
+            background='#292E42',
+            foreground='#7AA2F7',
+            unmute_format=" {volume}%",
+            mute_format="M",
+        ),
+        widget.Image(
+            filename='~/.config/qtile/assets/slant_left.png',
+            background='#292E42',
+        ),
+        widget.TextBox(
+            text=" ",
+            font="Symbols Nerd Font",
+            fontsize=20,
+            background='#292E42',
+            foreground='#FF9E64',
+            mouse_callbacks = {
+                'Button1': lambda: qtile.cmd_spawn('notify-date')
+            },
+        ),
+        widget.Clock(
+            format='%I:%M %p',
+            background='#292E42',
+            foreground='#7AA2F7',
+            font="GeistMono Nerd Font Propo Bold",
+            fontsize=14,
+            mouse_callbacks = {
+                'Button1': lambda: qtile.cmd_spawn('notify-date')
+            },
+        ),
+        widget.Spacer(
+            length=18,
+            background='#292E42',
+        ),
+    ]
+    return widgets_list
+
+def init_widgets_screen():
+    widgets_screen1 = init_widgets_list()
+    return widgets_screen1
 
 logo = os.path.join(os.path.dirname(libqtile.resources.__file__), "logo.png")
 screens = [
     Screen(
-        bottom=bar.Bar(
-            [
-                widget.CurrentLayout(),
-                widget.GroupBox(),
-                widget.Prompt(),
-                widget.WindowName(),
-                widget.Chord(
-                    chords_colors={
-                        "launch": ("#ff0000", "#ffffff"),
-                    },
-                    name_transform=lambda name: name.upper(),
-                ),
-                widget.TextBox("default config", name="default"),
-                widget.TextBox("Press &lt;M-r&gt; to spawn", foreground="#d75f5f"),
-                # NB Systray is incompatible with Wayland, consider using StatusNotifier instead
-                # widget.StatusNotifier(),
-                widget.Systray(),
-                widget.Clock(format="%Y-%m-%d %a %I:%M %p"),
-                widget.QuickExit(),
-            ],
-            24,
-            # border_width=[2, 0, 2, 0],  # Draw top and bottom borders
-            # border_color=["ff00ff", "000000", "ff00ff", "000000"]  # Borders are magenta
+        top=bar.Bar(
+            init_widgets_screen(),
+            margin=[8, 12, 0, 12],
+            size=24,
         ),
         background="#000000",
         wallpaper=logo,
         wallpaper_mode="center",
-        # You can uncomment this variable if you see that floating resize/moving is laggy
-        # On X11, by default, we handle these events delayed to already improve performance, however your system might still be struggling
+        # You can uncomment this variable if you see that on X11 floating resize/moving is laggy
+        # By default we handle these events delayed to already improve performance, however your system might still be struggling
         # This variable is set to None (no cap) by default, but you can set it to 60 to indicate that you limit it to 60 events per second
-        # drag_polling_rate = 60,
+        # x11_drag_polling_rate = 60,
     ),
 ]
 
@@ -207,13 +427,8 @@ screen_change_debounce_timeout = 1
 # focus, should we respect this or not?
 auto_minimize = True
 
-# Keep the PRIMARY and CLIPBOARD selections in sync, like autocutsel (X11 only).
-x11_sync_selections = False
-
 # When using the Wayland backend, this can be used to configure input devices.
-wl_input_rules = {
-    "type:touchpad": InputConfig(tap=True, tap_button_map="lrm")
-}
+wl_input_rules = None
 
 # xcursor theme (string or None) and size (integer) for Wayland backend
 wl_xcursor_theme = None

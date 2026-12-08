@@ -37,13 +37,13 @@
             };
           };
         };
-        # xdg.portal = {
-        #   config.common.default = "*";
+        xdg.portal = {
+          config.common.default = "*";
         #   extraPortals = with pkgs; [
         #     xdg-desktop-portal-gtk
         #     xdg-desktop-portal-wlr
-        #   ];
-        # };
+          # ];
+        };
       }
     );
     homeModules.qtile = {

@@ -97,63 +97,57 @@
               label = "Wallpapers";
             };
           };
-      };
-      user = {
-        name = "niceastman";
-        email = {
-          bob = "nic.eastman";
-          site = "royell.org";
         };
+        workWorkstation = true;
       };
-      workWorkstation = true;
+      networking = {
+        firewall.allowedTCPPorts = [
+          24800
+        ];
+        hostName = "wednesday";
+      };
+      nix.settings.cores = 4;
+      services.displayManager.ly.enable = lib.mkForce false;
+      sops.secrets =
+        let
+          group = config.ironman.user.name;
+          mode = "0440";
+          owner = config.ironman.user.name;
+          sopsFile = "${self.outPath}/.secrets/syncthing.yaml";
+        in
+        {
+          syncthing-wednesday-cert = {
+            inherit
+              group
+              mode
+              owner
+              sopsFile
+              ;
+          };
+          syncthing-wednesday-key = {
+            inherit
+              group
+              mode
+              owner
+              sopsFile
+              ;
+          };
+        };
+      topology.self = {
+        deviceType = "nixos";
+        hardware.info = "Framework Laptop 13 (AMD Ryzen AI 300 Series)";
+        icon = "devices.laptop";
+        interfaces = {
+          enp195s0f0u2 = {
+            network = "work";
+            renderer.hidePhysicalConnections = true;
+            sharesNetworkWith = [
+              (wlp192s0: true)
+            ];
+          };
+          wlp192s0.renderer.hidePhysicalConnections = true;
+        };
+        name = "Wednesday";
+      };
     };
-    networking = {
-      firewall.allowedTCPPorts = [
-        24800
-      ];
-      hostName = "wednesday";
-    };
-    nix.settings.cores = 4;
-    sops.secrets =
-      let
-        group = config.ironman.user.name;
-        mode = "0440";
-        owner = config.ironman.user.name;
-        sopsFile = "${self.outPath}/.secrets/syncthing.yaml";
-      in
-      {
-        syncthing-wednesday-cert = {
-          inherit
-            group
-            mode
-            owner
-            sopsFile
-            ;
-        };
-        syncthing-wednesday-key = {
-          inherit
-            group
-            mode
-            owner
-            sopsFile
-            ;
-        };
-      };
-    topology.self = {
-      deviceType = "nixos";
-      hardware.info = "Framework Laptop 13 (AMD Ryzen AI 300 Series)";
-      icon = "devices.laptop";
-      interfaces = {
-        enp195s0f0u2 = {
-          network = "work";
-          renderer.hidePhysicalConnections = true;
-          sharesNetworkWith = [
-            (wlp192s0: true)
-          ];
-        };
-        wlp192s0.renderer.hidePhysicalConnections = true;
-      };
-      name = "Wednesday";
-    };
-  };
 }

@@ -2,17 +2,68 @@ import os
 from collections.abc import Callable
 
 import libqtile.resources
-from libqtile import bar, layout, qtile, widget
+from libqtile import bar, hook, layout, qtile, widget
 from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen
 from libqtile.lazy import lazy
-from libqtile.utils import guess_terminal
 
 mod = "mod4"
-terminal = guess_terminal()
+terminal = "ghostty"
+browser = "zen"
+editor = "ghostty -e nvim"
+launcher = "rofi -show drun"
+
+# A function for toggling between MAX and MONADTALL layouts
+@lazy.function
+def maximize_by_switching_layout(qtile):
+    current_layout_name = qtile.current_group.layout.name
+    if current_layout_name == 'monadtall':
+        qtile.current_group.layout = 'max'
+    elif current_layout_name == 'max':
+        qtile.current_group.layout = 'monadtall'
+
+# ------------- Sticky Windows --------------------
+sticky_windows = []
+
+@lazy.function
+def toggle_sticky_windows(qtile, window=None):
+    if window is None:
+        window = qtile.current_screen.group.current_window
+    if window in sticky_windows:
+        sticky_windows.remove(window)
+    else:
+        sticky_windows.append(window)
+    return window
+
+@hook.subscribe.setgroup
+def move_sticky_windows():
+    for window in sticky_windows:
+        window.togroup()
+    return
+
+@hook.subscribe.client_killed
+def remove_sticky_windows(window):
+    if window in sticky_windows:
+        sticky_windows.remove(window)
+
+@hook.subscribe.client_managed
+def auto_sticky_windows(window):
+    info = window.info()
+    if (info['wm_class'] == ['Toolkit', 'zen'] and info['name'] == 'Picture-in-Picture'):
+        window.keep_above()
+        sticky_windows.append(window)
+
+@lazy.function
+def float_to_front(qtile):
+    for group in qtile.groups:
+        for window in group.windows:
+            if window.floating:
+                window.bring_to_front()
 
 keys = [
     # A list of available commands that can be bound to keys can be found
     # at https://docs.qtile.org/en/latest/manual/config/lazy.html
+
+    # Movement
     # Switch between windows
     Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
     Key([mod], "l", lazy.layout.right(), desc="Move focus to right"),
@@ -42,9 +93,14 @@ keys = [
         lazy.layout.toggle_split(),
         desc="Toggle between split and unsplit sides of stack",
     ),
+    Key([mod], "m", maximize_by_switching_layout(), desc="Maximixe the current window"),
+
+    # Applications
     Key([mod], "Return", lazy.spawn(terminal), desc="Launch terminal"),
+    Key([mod], "w", lazy.spawn(browser), desc="Launch browser"),
+
     # Toggle between different layouts as defined below
-    Key([mod], "Tab", lazy.next_layout(), desc="Toggle between layouts"),
+    Key([mod], "backslash", lazy.next_layout(), desc="Toggle between layouts"),
     Key([mod], "q", lazy.window.kill(), desc="Kill focused window"),
     Key(
         [mod],
@@ -52,10 +108,20 @@ keys = [
         lazy.window.toggle_fullscreen(),
         desc="Toggle fullscreen on the focused window",
     ),
+    Key([mod], "s", toggle_sticky_windows(), desc="Toggle current window sticky"),
     Key([mod], "t", lazy.window.toggle_floating(), desc="Toggle floating on the focused window"),
     Key([mod, "control"], "r", lazy.reload_config(), desc="Reload the config"),
     Key([mod, "control"], "q", lazy.shutdown(), desc="Shutdown Qtile"),
-    Key([mod], "r", lazy.spawncmd(), desc="Spawn a command using a prompt widget"),
+    Key([mod], "r", lazy.spawn(launcher), desc="Spawn a command using a prompt widget"),
+    Key([mod, "control"], "1", lazy.window.keep_above(), desc="Keep current window above others"),
+    Key([mod], "z", float_to_front(), desc="Move floating windows to the top"),
+
+    # Volume & brightness controls
+    Key([], "XF86AudioRaiseVolume", lazy.spawn("volume up"), desc="Increase volume"),
+    Key([], "XF86AudioLowerVolume", lazy.spawn("volume down"), desc="Decrease volume"),
+    Key([], "XF86AudioMute", lazy.spawn("volume mute"), desc="Toggle mute"),
+    Key([], "XF86MonBrightnessUp", lazy.spawn("backlight up"), desc="Increase brightness"),
+    Key([], "XF86MonBrightnessDown", lazy.spawn("backlight down"), desc="Decrease brightness"),
 ]
 
 # Add key bindings to switch VTs in Wayland.
@@ -73,12 +139,13 @@ for vt in range(1, 8):
 
 groups = []
 group_names = [i for i in "12345"]
-# group_labels = [ "" ]
+group_labels = [ "" for i in range(len(group_names)) ]
 
 for i in range(len(group_names)):
     groups.append(
         Group(
             name=group_names[i],
+            label=group_labels[i],
             layout="monadtall",
         )
     )
@@ -236,30 +303,6 @@ def init_widgets_list():
             background='#292E42',
         ),
         widget.TextBox(
-            text="󰛀 ",
-            font="Symbols Nerd Font",
-            fontsize=20,
-            background='#292E42',
-            foreground='#FF9E64',
-            # mouse_callbacks = {
-            #     'Button1': lazy.function(run_paru_and_refresh)
-            # },
-        ),
-        widget.GenPollText(
-            name = 'updates',
-            # func = lambda: subprocess.check_output(['pacupdates']).decode('utf-8').strip(),
-            update_interval = 3600,
-            background='#292E42',
-            foreground='#7AA2F7',
-            padding = 2,
-            # mouse_callbacks = {
-            #     'Button1': lazy.function(run_paru_and_refresh)
-            # },
-        ),
-        widget.Image(
-            filename='~/.config/qtile/assets/slant_left.png',
-        ),
-        widget.TextBox(
             text="󰘚",
             font="Symbols Nerd Font",
             fontsize=20,
@@ -366,7 +409,7 @@ screens = [
     Screen(
         top=bar.Bar(
             init_widgets_screen(),
-            margin=[8, 12, 0, 12],
+            margin=[8, 12, 8, 12],
             size=24,
         ),
         background="#000000",

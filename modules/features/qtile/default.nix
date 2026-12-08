@@ -20,6 +20,9 @@
         # imports = [
         #   self.nixosModules.lightdm
         # ];
+        environment.systemPackages = [
+          pkgs.xev
+        ];
         ironman.qtile = true;
         services = {
           displayManager.ly.enable = true;

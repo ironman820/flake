@@ -38,6 +38,7 @@
           gns3-gui
           hplip
           poppler-utils
+          winboat
           wireguard-tools
         ])
         ++ (with self'.packages; [

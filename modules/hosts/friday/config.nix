@@ -12,7 +12,7 @@
     in
     {
       environment.systemPackages = with pkgs; [
-        self'.packages.calibre
+        calibre
         distrobox
         docker-compose
         easyaudiosync

@@ -27,6 +27,7 @@
             description = "Default browser to open with launchers";
             type = package;
           };
+          emacs = mkEnableOption "Install the home emacs module";
           irc = mkEnableOption "Install an IRC client";
           kineticwe = mkEnableOption "Using Kinetic Window Environment";
           laptop = mkOption {
@@ -133,6 +134,7 @@
       let
         inherit (lib) mkIf mkOption types;
         inherit (osConfig.ironman)
+          emacs
           irc
           laptop
           netbook
@@ -173,6 +175,14 @@
               xfce
               yubikey
             ])
+          else
+            [ ]
+        )
+        ++ (
+          if emacs then
+            [
+              self.homeModules.emacs
+            ]
           else
             [ ]
         )

@@ -7,12 +7,12 @@ from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen
 from libqtile.lazy import lazy
 
 mod = "mod4"
-terminal = "ghostty"
 browser = "zen"
 editor = "ghostty -e nvim"
 launcher = "rofi -show drun"
 myFiles = "thunar"
 rofiCalc = "rofi -show calc -modi calc -no-show-match -no-sort"
+terminal = "ghostty"
 
 # A function for toggling between MAX and MONADTALL layouts
 @lazy.function
@@ -85,6 +85,7 @@ keys = [
     Key([mod, "control"], "j", lazy.layout.grow_down(), desc="Grow window down"),
     Key([mod, "control"], "k", lazy.layout.grow_up(), desc="Grow window up"),
     Key([mod], "n", lazy.layout.normalize(), desc="Reset all window sizes"),
+    Key([mod], "b", lazy.hide_show_bar(position='all'), desc="Toggles the bar to show/hide"),
     # Toggle between split and unsplit sides of stack.
     # Split = all windows displayed
     # Unsplit = 1 window displayed, like Max layout, but still with

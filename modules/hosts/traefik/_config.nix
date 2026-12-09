@@ -53,12 +53,6 @@ in
               rule = "Host(`nas.home.niceastman.com`)";
               service = "nas";
             };
-            prowlarr = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`prowlarr.home.niceastman.com`)";
-              service = "prowlarr";
-            };
             pve = {
               inherit entryPoints tls;
               middlewares = "proxmox";
@@ -153,14 +147,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.200:8080";
-                }
-              ];
-            };
-            prowlarr.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.112:9696";
                 }
               ];
             };

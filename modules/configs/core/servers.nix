@@ -78,6 +78,14 @@
             port = config.services.navidrome.settings.Port;
           };
         };
+        prowlarr = {
+          inherit user;
+          ip = "192.168.248.112";
+          service = {
+            enable = true;
+            port = config.services.prowlarr.settings.server.port;
+          };
+        };
         radarr = {
           inherit user;
           ip = "192.168.248.123";

@@ -9,7 +9,7 @@
       ./_config.nix
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.vm
-      # lidarr
+      lidarr
       proxmox
       server
       smbShares

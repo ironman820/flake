@@ -7,10 +7,14 @@
   flake.nixosConfigurations.lidarr = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       ./_config.nix
-      lidarr
+      inputs.disko.nixosModules.disko
+      self.diskoConfigurations.vm
+      # lidarr
       proxmox
-      proxmoxLXC
       server
+      smbShares
+      staticIP
+      VM
     ];
   };
 }

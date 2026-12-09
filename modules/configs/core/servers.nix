@@ -48,6 +48,14 @@
             port = 5000;
           };
         };
+        lidarr = {
+          inherit user;
+          ip = "192.168.248.113";
+          service = {
+            enable = true;
+            port = config.services.lidarr.settings.server.port;
+          };
+        };
         musicsync = {
           inherit user;
           ip = "192.168.248.128";

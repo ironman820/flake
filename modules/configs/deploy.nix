@@ -64,7 +64,7 @@ in
       sshUser = "ironman";
     };
     lidarr = {
-      hostname = "lidarr";
+      hostname = "lidarr.home";
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.lidarr;

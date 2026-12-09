@@ -73,12 +73,6 @@ in
               rule = "Host(`pve2.home.niceastman.com`)";
               service = "pve2";
             };
-            rcm2 = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`rcm2.home.niceastman.com`)";
-              service = "rcm2";
-            };
             sonarr = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -203,14 +197,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.104:8081";
-                }
-              ];
-            };
-            rcm2.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.118:8000";
                 }
               ];
             };

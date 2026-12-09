@@ -87,6 +87,14 @@
             secure = true;
           };
         };
+        rcm2 = {
+          inherit user;
+          ip = "192.168.248.118";
+          service = {
+            enable = true;
+            port = 8000;
+          };
+        };
         rcm-work = {
           inherit user;
           hostName = "rcm";

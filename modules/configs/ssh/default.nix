@@ -423,11 +423,6 @@
               user = "ironman";
             }
             // deployIdentity;
-            "rcm2.home" = {
-              hostname = "192.168.248.118";
-              user = "ironman";
-            }
-            // deployIdentity;
             "rcm3" = {
               hostname = "rcm3.royell.org";
               user = "royell";

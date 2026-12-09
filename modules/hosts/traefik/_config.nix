@@ -7,7 +7,6 @@ in
   ironman = {
     lidarr.ip = "192.168.248.113";
     sonarqube.ip = "192.168.248.107";
-    sonobarr.ip = "192.168.248.117";
   };
   hardware.facter.reportPath = ./facter.json;
   networking = {

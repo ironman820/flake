@@ -158,11 +158,6 @@
               user = "ironman";
             }
             // deployIdentity;
-            "sonobarr" = {
-              hostname = "192.168.248.117";
-              user = "ironman";
-            }
-            // deployIdentity;
             "alerts" = {
               hostname = "alerts.royell.org";
               user = "royell";

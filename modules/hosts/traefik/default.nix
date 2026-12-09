@@ -11,7 +11,6 @@
       proxmox
       proxmoxLXC
       server
-      sonobarr
       sonarqube
       traefik
     ];

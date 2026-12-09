@@ -8,40 +8,34 @@
       ...
     }:
     let
-      inherit (lib)
-        mkEnableOption
-        mkIf
-        mkOption
-        types
-        ;
-      cfg = config.ironman;
-      sono = cfg.sonobarr;
+      inherit (lib) mkOption;
+      inherit (lib.types) listOf path;
+      cfg = config.ironman.sonobarr;
     in
     {
       options.ironman.sonobarr = {
-        enable = mkEnableOption "Enable Sonobarr services";
-        ip = mkOption {
-          default = "";
-          description = "Droppedneedle IP";
-          type = types.str;
+        configDir = mkOption {
+          default = "/var/lib/sonobarr";
+          description = "Sonobarr config folder";
+          type = path;
+        };
+        environmentFiles = mkOption {
+          default = [ ];
+          description = "Environment file list for the sonobarr docker container";
+          type = listOf path;
         };
       };
       config = {
-        virtualisation = mkIf sono.enable {
-          docker = {
-            enable = true;
-            autoPrune.enable = true;
-          };
+        virtualisation = {
+          docker.autoPrune.enable = true;
           oci-containers = {
             backend = "docker";
             containers."sonobarr" = {
+              inherit (cfg) environmentFiles;
               image = "ghcr.io/dodelidoo-labs/sonobarr:latest";
-              environmentFiles = [
-                config.sops.secrets.sonobarr_env.path
-              ];
               volumes = [
                 "/etc/localtime:/etc/localtime:ro"
-                "/data/docker/sonobarr:/sonobarr/config:rw"
+                "${cfg.configDir}:/sonobarr/config:rw"
               ];
               ports = [
                 "5000:5000/tcp"
@@ -54,30 +48,7 @@
             };
           };
         };
-        services.traefik.dynamicConfigOptions.http = {
-          routers.sonobarr = {
-            entryPoints = "https";
-            middlewares = "secured";
-            rule = "Host(`sonobarr.home.niceastman.com`)";
-            service = "sonobarr";
-            tls = { };
-          };
-          services.sonobarr.loadBalancer = {
-            passHostHeader = true;
-            servers = [
-              {
-                url = "http://${sono.ip}:5000";
-              }
-            ];
-            serversTransport = "insecure";
-          };
-        };
-        sops.secrets.sonobarr_env = {
-          sopsFile = "${self.outPath}/.secrets/sonobarr.yaml";
-          owner = cfg.user.name;
-          group = cfg.user.name;
-        };
-        systemd = mkIf sono.enable {
+        systemd = {
           services = {
             "docker-sonobarr" = {
               serviceConfig = {

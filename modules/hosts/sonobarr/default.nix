@@ -7,7 +7,7 @@
   flake.nixosConfigurations.sonobarr = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.sonobarr
+      self.diskoConfigurations.vm
       docker
       sonobarr
       sonobarrConfig

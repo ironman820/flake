@@ -8,7 +8,7 @@
     modules = with self.nixosModules; [
       thingportConfig
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.thingport
+      self.diskoConfigurations.vm
       proxmox
       server
       staticIP

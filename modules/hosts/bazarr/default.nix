@@ -9,7 +9,7 @@
       ./_config.nix
       bazarr
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.bazarr
+      self.diskoConfigurations.vm
       proxmox
       server
       smbShares

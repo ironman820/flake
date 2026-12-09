@@ -8,7 +8,7 @@
     modules = with self.nixosModules; [
       ./_config.nix
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.radarr
+      self.diskoConfigurations.vm
       proxmox
       radarr
       server

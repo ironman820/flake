@@ -1,5 +1,5 @@
 {
-  flake.diskoConfigurations.musicsync = {
+  flake.diskoConfigurations.vm = {
     disko.devices.disk.main = {
       device = "/dev/sda";
       type = "disk";

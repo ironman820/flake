@@ -8,7 +8,7 @@
     modules = with self.nixosModules; [
       bookorbit
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.mybooks
+      self.diskoConfigurations.vm
       mybooksConfig
       proxmox
       server

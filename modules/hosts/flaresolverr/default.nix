@@ -8,7 +8,7 @@
     modules = with self.nixosModules; [
       ./_config.nix
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.flaresolverr
+      self.diskoConfigurations.vm
       proxmox
       server
       staticIP

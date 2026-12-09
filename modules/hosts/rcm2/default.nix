@@ -8,7 +8,7 @@
     modules = with self.nixosModules; [
       ./_config.nix
       inputs.disko.nixosModules.disko
-      self.diskoConfigurations.rcm2
+      self.diskoConfigurations.vm
       proxmox
       rcm2
       server

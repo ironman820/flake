@@ -9,7 +9,6 @@
       ./_config.nix
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.rcm2
-      postgres
       proxmox
       rcm2
       server

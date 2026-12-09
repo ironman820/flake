@@ -14,6 +14,9 @@
           rofi-screenshot
           rofi-vpn
         ];
+        settings = {
+          modes = "window,drun,run,ssh,calc";
+        };
       };
     }
   );

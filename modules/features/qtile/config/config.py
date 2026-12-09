@@ -11,6 +11,7 @@ terminal = "ghostty"
 browser = "zen"
 editor = "ghostty -e nvim"
 launcher = "rofi -show drun"
+rofiCalc = "rofi -show calc -modi calc -no-show-match -no-sort"
 
 # A function for toggling between MAX and MONADTALL layouts
 @lazy.function
@@ -97,6 +98,7 @@ keys = [
 
     # Applications
     Key([mod], "Return", lazy.spawn(terminal), desc="Launch terminal"),
+    Key([mod], "semicolon", lazy.spawn(rofiCalc), desc="Rofi emoji menu"),
     Key([mod], "w", lazy.spawn(browser), desc="Launch browser"),
 
     # Toggle between different layouts as defined below

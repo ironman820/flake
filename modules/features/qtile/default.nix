@@ -17,9 +17,9 @@
         };
       in
       {
-        # imports = [
-        #   self.nixosModules.lightdm
-        # ];
+        imports = with self.nixosModules; [
+          picom
+        ];
         environment.systemPackages = [
           pkgs.xev
         ];

@@ -176,11 +176,11 @@ in
       };
       sshUser = "ironman";
     };
-    rcm2-home = {
+    rcm2 = {
       hostname = "rcm2.home";
       profiles.system = {
         user = "root";
-        path = activate.nixos nxc.rcm2-home;
+        path = activate.nixos nxc.rcm2;
       };
       sshUser = "ironman";
     };

@@ -22,7 +22,7 @@ in
       sshUser = "ironman";
     };
     flaresolverr = {
-      hostname = "flaresolverr";
+      hostname = "flaresolverr.home";
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.flaresolverr;

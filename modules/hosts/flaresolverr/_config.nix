@@ -1,10 +1,15 @@
+{ config, ... }:
+let
+  cfg = srv.flaresolverr;
+  srv = config.ironman.servers;
+in
 {
   hardware.facter.reportPath = ./facter.json;
+  ironman = {
+    staticIP.address = cfg.ip;
+  };
   networking = {
-    hostName = "flaresolverr";
-    nameservers = [
-      "192.168.248.2"
-    ];
+    inherit (cfg) hostName;
   };
   services.flaresolverr.enable = true;
 }

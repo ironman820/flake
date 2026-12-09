@@ -128,6 +128,14 @@ in
       };
       sshUser = "ironman";
     };
+    prowlarr = {
+      hostname = "prowlarr.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.prowlarr;
+      };
+      sshUser = "ironman";
+    };
     pve-work = {
       hostname = "pve.desk";
       profiles.system = {

@@ -9,5 +9,5 @@ in
   networking = {
     inherit (cfg) hostName;
   };
-  services.prowlarr.enable = false;
+  services.prowlarr.enable = true;
 }

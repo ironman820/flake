@@ -143,7 +143,10 @@
         hostName = "wednesday";
       };
       nix.settings.cores = 4;
-      services.displayManager.ly.enable = lib.mkForce false;
+      services = {
+        displayManager.ly.enable = lib.mkForce false;
+        picom.enable = lib.mkForce false;
+      };
       sops.secrets =
         let
           group = config.ironman.user.name;

@@ -5,7 +5,6 @@ let
 in
 {
   ironman = {
-    lidarr.ip = "192.168.248.113";
     sonarqube.ip = "192.168.248.107";
   };
   hardware.facter.reportPath = ./facter.json;

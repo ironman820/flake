@@ -15,12 +15,6 @@ from libqtile.lazy import lazy
 #---------------------- Define keybinds ----------------------#
 keys = [
     # The essentials
-    Key([mod], "e", lazy.spawn(myEditor), desc='Text editor'),
-    Key([mod], "b", lazy.hide_show_bar(position='all'), desc="Toggles the bar to show/hide"),
-    Key([mod], "Tab", lazy.next_layout(), desc="Toggle between layouts"),
-    Key([mod], "q", lazy.window.kill(), desc="Kill focused window"),
-    Key([mod, "shift"], "r", lazy.reload_config(), desc="Reload the config"),
-    Key([mod], "semicolon", lazy.spawn("rofiunicode"), desc="Rofi emoji menu"),
     Key([mod], "f1", lazy.spawn("mounter"), desc="Drive mounter menu"),
     Key([mod], "f2", lazy.spawn("unmounter"), desc="Drive umounter menu"),
     Key([mod], "f3", lazy.spawn("wallpapermenu"), desc="Rofi wallpaper menu"),

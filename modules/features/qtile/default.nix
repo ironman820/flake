@@ -18,6 +18,7 @@
       in
       {
         imports = with self.nixosModules; [
+          thunar
           picom
         ];
         environment.systemPackages = [

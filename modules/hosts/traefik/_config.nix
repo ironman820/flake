@@ -41,12 +41,6 @@ in
               rule = "Host(`huntarr.home.niceastman.com`)";
               service = "huntarr";
             };
-            jellyfin = {
-              inherit entryPoints tls;
-              middlewares = "default-headers";
-              rule = "Host(`mymedia.niceastman.com`)";
-              service = "jellyfin";
-            };
             nas = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -122,14 +116,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.116:9705";
-                }
-              ];
-            };
-            jellyfin.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.111:8096";
                 }
               ];
             };

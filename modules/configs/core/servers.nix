@@ -69,6 +69,15 @@
             port = config.services.bookorbit.environment.PORT;
           };
         };
+        mymedia = {
+          inherit user;
+          ip = "192.168.248.111";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = 8096;
+          };
+        };
         mymusic = {
           inherit user;
           ip = "192.168.248.126";

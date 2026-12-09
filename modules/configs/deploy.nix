@@ -96,6 +96,14 @@ in
       };
       sshUser = "ironman";
     };
+    mymedia = {
+      hostname = "mymedia";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.mymedia;
+      };
+      sshUser = "ironman";
+    };
     mymusic = {
       hostname = "mymusic";
       profiles.system = {

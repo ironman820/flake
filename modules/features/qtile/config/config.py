@@ -7,6 +7,7 @@ from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen
 from libqtile.lazy import lazy
 
 mod = "mod4"
+bmount = "ghostty -e bashmount"
 browser = "zen"
 editor = "ghostty -e nvim"
 launcher = "rofi -show drun"
@@ -100,6 +101,7 @@ keys = [
 
     # Applications
     Key([mod], "e", lazy.spawn(myFiles), desc="Launch file manager"),
+    Key([mod], "f1", lazy.spawn(bmount), desc="Launch bashmount"),
     Key([mod], "Return", lazy.spawn(terminal), desc="Launch terminal"),
     Key([mod], "semicolon", lazy.spawn(rofiCalc), desc="Rofi emoji menu"),
     Key([mod], "w", lazy.spawn(browser), desc="Launch browser"),

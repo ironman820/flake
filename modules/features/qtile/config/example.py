@@ -15,8 +15,6 @@ from libqtile.lazy import lazy
 #---------------------- Define keybinds ----------------------#
 keys = [
     # The essentials
-    Key([mod], "f1", lazy.spawn("mounter"), desc="Drive mounter menu"),
-    Key([mod], "f2", lazy.spawn("unmounter"), desc="Drive umounter menu"),
     Key([mod], "f3", lazy.spawn("wallpapermenu"), desc="Rofi wallpaper menu"),
     Key([mod], "f4", lazy.spawn("dunst_action_menu"), desc="Rofi dunst action menu applet"),
     Key([], "Print", lazy.spawn("maimshot"), desc="Screenshot menu"),

@@ -11,7 +11,7 @@
       { pkgs, ... }:
       let
         qtile-extras = pkgs.python314Packages.qtile-extras.overridePythonAttrs {
-          src = inputs.qtile-extras.outPath;
+          src = inputs.qtile-extras;
           doCheck = false;
           patches = [ ];
         };

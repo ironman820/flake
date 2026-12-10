@@ -791,6 +791,12 @@ in
       options.desc = "[S]earch by [G]rep";
     }
     {
+      key = "<leader>si";
+      action = "<cmd>Telescope nerdy<CR>";
+      mode = "n";
+      options.desc = "[S]earch Nerdy [I]cons";
+    }
+    {
       key = "<leader>sw";
       action.__raw = "function() return require('telescope.builtin').grep_string() end";
       mode = "n";
@@ -978,15 +984,11 @@ in
           {
             name = "buffer";
           }
-          {
-            name = "emoji";
-          }
         ];
       };
     };
     cmp-buffer.enable = true;
     cmp-cmdline.enable = true;
-    cmp-emoji.enable = true;
     cmp-nvim-lsp.enable = true;
     cmp-omni.enable = true;
     cmp-path.enable = true;
@@ -1146,6 +1148,11 @@ in
         tabline = { };
       };
     };
+    nerdy = {
+      enable = true;
+      # callSetup = true;
+      enableTelescope = true;
+    };
     noice = {
       enable = true;
       settings = {
@@ -1227,6 +1234,7 @@ in
         input.enabled = true;
         lazygit.enabled = !unattended;
         notifier.enabled = true;
+        picker.enabled = true;
         scope.enabled = true;
         scroll.enabled = true;
         statuscolumn.enabled = false;

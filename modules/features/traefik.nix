@@ -32,12 +32,6 @@
           dynamicConfigOptions = {
             http = {
               middlewares = {
-                guac-prefix.addprefix.prefix = "/guacamole";
-                guacamole.chain.middlewares = [
-                  "guac-prefix"
-                  "private-whitelist"
-                  "default-headers"
-                ];
                 webauthheader.plugin.htransformation.Rules = [
                   {
                     Name = "Auth header rename";
@@ -74,11 +68,6 @@
                   "private-whitelist"
                   "default-headers"
                 ];
-                notifiarr.chain.middlewares = [
-                  "private-whitelist"
-                  "default-headers"
-                  "webauthheader"
-                ];
                 sslheader.headers.customRequestHeaders.X-Forwarded-Proto = "https";
                 vaultwarden.headers.customRequestHeaders.X-Forwarded-Proto = "https";
               };
@@ -86,7 +75,7 @@
                 traefik = {
                   entryPoints = "https";
                   middlewares = "secured";
-                  rule = "Host(`proxy.${if cfg.workServer then "desk" else "home"}.niceastman.com`)";
+                  rule = "Host(`proxy.${if cfg.workServer then "desk" else "home"}.${cfg.baseDomain}`)";
                   service = "api@internal";
                   tls = {
                     certResolver = "cloudflare";

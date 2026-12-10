@@ -35,12 +35,6 @@ in
               rule = "Host(`myshare.niceastman.com`)";
               service = "zipline";
             };
-            huntarr = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`huntarr.home.niceastman.com`)";
-              service = "huntarr";
-            };
             nas = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -108,14 +102,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.2:5380";
-                }
-              ];
-            };
-            huntarr.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.116:9705";
                 }
               ];
             };
@@ -213,18 +199,6 @@ in
           };
           serversTransports.insecure.insecureSkipVerify = true;
         };
-        tcp = {
-          routers.ssh = {
-            entryPoints = "ssh";
-            rule = "HostSNI(`*`)";
-            service = "git-ssh";
-          };
-          services.git-ssh.loadBalancer.servers = [
-            {
-              address = "192.168.248.13:22";
-            }
-          ];
-        };
       };
       staticConfigOptions = {
         entryPoints = {
@@ -253,8 +227,6 @@ in
             transport.respondingTimeouts.readTimeout = "2m";
           };
           spice.address = ":3128";
-          ssh.address = ":22";
-          traefik.address = ":8080";
         };
         certificatesResolvers.cloudflare.acme = {
           email =

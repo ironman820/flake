@@ -15,7 +15,7 @@ in
   services.jellyfin = {
     enable = true;
     user = config.ironman.user.name;
-    group = config.ironman.user.group;
+    group = config.ironman.user.name;
     cacheDir = "/config/cache";
     configDir = "/config";
     dataDir = "/config/data";

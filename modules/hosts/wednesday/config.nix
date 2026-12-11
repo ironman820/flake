@@ -33,14 +33,6 @@
             inherit (config.ironman.user) name;
           in
           {
-            "/home/${name}/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer" = {
-              id = "eubqq-hp2qx";
-              devices = [
-                "nas"
-                "friday"
-              ];
-              label = "OrcaSlicer";
-            };
             "/home/${name}/.thunderbird" = {
               id = "upryn-vzhy9";
               devices = [

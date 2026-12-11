@@ -163,6 +163,40 @@
         "type": "github"
       }
     },
+    "material-black-colors-desktop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775623830,
+        "narHash": "sha256-BnXozOQs5rHB29z7pcYor7M5/34YoLslZiNj+qNqMME=",
+        "owner": "rtlewis1",
+        "repo": "GTK",
+        "rev": "7346c3127d8ee42465fad6a52335c4a17aa5572b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rtlewis1",
+        "ref": "Material-Black-Colors-Desktop",
+        "repo": "GTK",
+        "type": "github"
+      }
+    },
+    "material-black-colors-icons": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1608207978,
+        "narHash": "sha256-BUJMd6Ltq16/HqqDbB5VDGIRSzLivXxNYZPT9sd6oTI=",
+        "owner": "rtlewis88",
+        "repo": "rtl88-Themes",
+        "rev": "3864d851aac7f4e76cf23717aee104de234aef74",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rtlewis88",
+        "ref": "material-black-COLORS",
+        "repo": "rtl88-Themes",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -404,6 +438,8 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "material-black-colors-desktop": "material-black-colors-desktop",
+        "material-black-colors-icons": "material-black-colors-icons",
         "nix-flatpak": "nix-flatpak",
         "nix-topology": "nix-topology",
         "nixpkgs": "nixpkgs",

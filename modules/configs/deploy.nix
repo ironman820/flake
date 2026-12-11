@@ -224,6 +224,14 @@ in
       };
       sshUser = "ironman";
     };
+    sonarr = {
+      hostname = "sonarr.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.sonarr;
+      };
+      sshUser = "ironman";
+    };
     sonarr2 = {
       hostname = "sonarr2.home";
       profiles.system = {

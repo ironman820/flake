@@ -24,6 +24,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
+    material-black-colors-desktop = {
+      flake = false;
+      url = "github:rtlewis1/GTK/Material-Black-Colors-Desktop";
+    };
+    material-black-colors-icons = {
+      flake = false;
+      url = "github:/rtlewis88/rtl88-Themes/material-black-COLORS";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-topology = {
       url = "github:oddlama/nix-topology";

@@ -65,8 +65,8 @@
         recursive = true;
       };
       xresources.properties = {
-        "Xcursor.size" = 24;
-        "Xcursor.theme" = "ComixCursors-Opaque-Black";
+        "Xcursor.size" = 36;
+        "Xcursor.theme" = "ComixCursors-Opaque-Slim-Red";
       };
     };
   };

@@ -87,6 +87,15 @@
             port = config.services.navidrome.settings.Port;
           };
         };
+        pass = {
+          inherit user;
+          ip = "192.168.248.108";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = 8000;
+          };
+        };
         prowlarr = {
           inherit user;
           ip = "192.168.248.112";

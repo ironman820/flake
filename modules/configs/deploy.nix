@@ -124,7 +124,7 @@ in
       hostname = "pass";
       profiles.system = {
         user = "root";
-        path = activate.nixos nxc.vaultwarden;
+        path = activate.nixos nxc.pass;
       };
       sshUser = "ironman";
     };

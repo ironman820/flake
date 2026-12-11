@@ -77,12 +77,6 @@ in
               rule = "Host(`ups.home.niceastman.com`)";
               service = "peanut";
             };
-            vaultwarden = {
-              inherit entryPoints tls;
-              middlewares = "vaultwarden";
-              rule = "Host(`pass.niceastman.com`)";
-              service = "vaultwarden";
-            };
           };
           services = {
             dns.loadBalancer = {
@@ -149,14 +143,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.13:8384";
-                }
-              ];
-            };
-            vaultwarden.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.108:8000";
                 }
               ];
             };

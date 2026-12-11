@@ -1,63 +1,55 @@
 {
   inputs,
   moduleWithSystem,
-  self,
   ...
 }:
 {
-  flake = {
-    nixosModules.gtk = moduleWithSystem (
-      perSystem@{ ... }:
-      _: {
-      }
-    );
-    homeModules.gtk = moduleWithSystem (
-      perSystem@{ self', ... }:
-      { pkgs, ... }:
-      let
-        cursorTheme = {
-          name = "ComixCursors-Opaque-Black";
-          package = pkgs.comixcursors.Opaque_Black;
-          size = 24;
-        };
-        extraConfig.Settings = ''
-          gtk-application-prefer-dark-theme=1
-        '';
-        iconTheme = {
-          name = "Material-Black-Blueberry-3.36";
-          package = self'.packages.material-black-colors-icons;
-        };
-        theme = {
-          name = "Material-Black-Blueberry";
-          package = self'.packages.material-black-colors-desktop;
-        };
-      in
-      {
-        gtk = {
+  flake.homeModules.gtk = moduleWithSystem (
+    perSystem@{ self', ... }:
+    { pkgs, ... }:
+    let
+      cursorTheme = {
+        name = "ComixCursors-Opaque-Slim-Red";
+        package = pkgs.comixcursors.Opaque_Slim_Red;
+        size = 36;
+      };
+      extraConfig.Settings = ''
+        gtk-application-prefer-dark-theme=1
+      '';
+      iconTheme = {
+        name = "Material-Black-Cherry-Numix";
+        package = self'.packages.material-black-colors-icons;
+      };
+      theme = {
+        name = "Material-Black-Cherry";
+        package = self'.packages.material-black-colors-desktop;
+      };
+    in
+    {
+      gtk = {
+        enable = true;
+        colorScheme = "dark";
+        gtk3 = {
+          inherit
+            cursorTheme
+            extraConfig
+            iconTheme
+            theme
+            ;
           enable = true;
-          colorScheme = "dark";
-          gtk3 = {
-            inherit
-              cursorTheme
-              extraConfig
-              iconTheme
-              theme
-              ;
-            enable = true;
-          };
-          gtk4 = {
-            inherit
-              cursorTheme
-              extraConfig
-              iconTheme
-              theme
-              ;
-            enable = true;
-          };
         };
-      }
-    );
-  };
+        gtk4 = {
+          inherit
+            cursorTheme
+            extraConfig
+            iconTheme
+            theme
+            ;
+          enable = true;
+        };
+      };
+    }
+  );
   perSystem =
     {
       lib,

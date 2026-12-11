@@ -10,14 +10,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:9001/copyparty";
     };
-    # cosmic-manager = {
-    #   url = "github:HeitorAugustoLN/cosmic-manager";
-    #   inputs = {
-    #     flake-parts.follows = "flake-parts";
-    #     home-manager.follows = "home-manager";
-    #     nixpkgs.follows = "nixpkgs";
-    #   };
-    # };
     deploy-rs = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:serokell/deploy-rs";
@@ -32,20 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
-    # kineticwe = {
-    #   url = "gitlab:theblackdon/kineticwe";
-    #   inputs = {
-    #     nixpkgs.follows = "nixpkgs";
-    #     noctalia.follows = "noctalia";
-    #   };
-    # };
-    # niri = {
-    #   url = "github:epireyn/niri-flake";
-    #   inputs = {
-    #     nixpkgs.follows = "nixpkgs";
-    #     nixpkgs-stable.follows = "nixpkgs-stable";
-    #   };
-    # };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-topology = {
       url = "github:oddlama/nix-topology";
@@ -64,12 +42,6 @@
       url = "github:nix-community/nixvim";
       inputs.flake-parts.follows = "flake-parts";
     };
-    # Keep Noctalia using it's own nixpkgs. This allows cache usage.
-    # noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    # noctalia-greeter = {
-    #   url = "github:noctalia-dev/noctalia-greeter";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     plasma-manager = {
       inputs = {
         nixpkgs.follows = "nixpkgs";
@@ -89,10 +61,6 @@
       url = "github:elparaguayo/qtile-extras";
       flake = false;
     };
-    # snowfall-flake = {
-    #   url = "github:snowfallorg/flake";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:mic92/sops-nix";
@@ -103,13 +71,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-
-  # nixConfig = {
-  #   extra-substituters = [ "https://noctalia.cachix.org" ];
-  #   extra-trusted-public-keys = [
-  #     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-  #   ];
-  # };
 
   outputs =
     inputs@{

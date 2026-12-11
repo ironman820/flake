@@ -32,8 +32,8 @@
           inherit user;
           ip = "192.168.248.120";
           service = {
+            inherit (config.services.bazarr.settings.general) port;
             enable = true;
-            port = config.services.bazarr.settings.general.port;
           };
         };
         flaresolverr = {
@@ -52,8 +52,8 @@
           inherit user;
           ip = "192.168.248.113";
           service = {
+            inherit (config.services.lidarr.settings.server) port;
             enable = true;
-            port = config.services.lidarr.settings.server.port;
           };
         };
         musicsync = {
@@ -91,16 +91,16 @@
           inherit user;
           ip = "192.168.248.112";
           service = {
+            inherit (config.services.prowlarr.settings.server) port;
             enable = true;
-            port = config.services.prowlarr.settings.server.port;
           };
         };
         radarr = {
           inherit user;
           ip = "192.168.248.123";
           service = {
+            inherit (config.services.radarr.settings.server) port;
             enable = true;
-            port = config.services.radarr.settings.server.port;
           };
         };
         rcm = {
@@ -135,8 +135,8 @@
           inherit user;
           ip = "192.168.248.125";
           service = {
+            inherit (config.services.slskd.settings.web) port;
             enable = true;
-            port = config.services.slskd.settings.web.port;
           };
         };
         sonobarr = {
@@ -151,8 +151,8 @@
           inherit user;
           ip = "192.168.248.105";
           service = {
+            inherit (config.services.spoolman) port;
             enable = true;
-            port = config.services.spoolman.port;
           };
         };
         storage = {

@@ -49,8 +49,8 @@
     );
     homeModules.qtile = {
       imports = with self.homeModules; [
+        gtk
         rofi
-        thunar
       ];
       # home.sessionVariables = {
       #   WLR_NO_HARDWARE_CURSORS = 1;

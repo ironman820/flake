@@ -64,6 +64,10 @@
         source = ./config;
         recursive = true;
       };
+      xresources.properties = {
+        "Xcursor.size" = 24;
+        "Xcursor.theme" = "ComixCursors-Opaque-Black";
+      };
     };
   };
 }

@@ -16,6 +16,11 @@
         gtk = {
           enable = true;
           colorScheme = "dark";
+          cursorTheme = {
+            name = "ComixCursors-Opaque-Black";
+            package = pkgs.comixcursors.Opaque_Black;
+            size = 24;
+          };
           # gtk3.extraConfig.Settings = ''
           #   gtk-application-prefer-dark-theme=1
           # '';

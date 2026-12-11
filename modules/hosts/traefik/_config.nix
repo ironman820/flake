@@ -59,12 +59,6 @@ in
               rule = "Host(`sonarr.home.niceastman.com`)";
               service = "sonarr";
             };
-            sonarr2 = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`sonarr2.home.niceastman.com`)";
-              service = "sonarr2";
-            };
             sync = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -161,14 +155,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.109:8989";
-                }
-              ];
-            };
-            sonarr2.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.110:8989";
                 }
               ];
             };

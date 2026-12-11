@@ -27,6 +27,7 @@
     in
     {
       gtk = {
+        inherit cursorTheme iconTheme;
         enable = true;
         colorScheme = "dark";
         gtk3 = {

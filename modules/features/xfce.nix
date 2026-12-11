@@ -4,6 +4,9 @@
       perSystem@{ self', ... }:
       { pkgs, ... }:
       {
+        imports = [
+          self.nixosModules.thunar
+        ];
         environment = {
           systemPackages = (
             with pkgs;
@@ -51,18 +54,7 @@
             pkgs.xfce4-terminal
           ];
         };
-        programs = {
-          dconf.enable = true;
-          thunar = {
-            enable = true;
-            plugins = with pkgs; [
-              thunar-archive-plugin
-              thunar-media-tags-plugin
-              thunar-vcs-plugin
-              thunar-volman
-            ];
-          };
-        };
+        programs.dconf.enable = true;
         security.pam.services.gdm.enableGnomeKeyring = true;
         services = {
           blueman.enable = true;

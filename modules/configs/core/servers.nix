@@ -139,6 +139,14 @@
             enable = true;
           };
         };
+        sonarr2 = {
+          inherit user;
+          ip = "192.168.248.110";
+          service = {
+            inherit (config.services.sonarr.settings.server) port;
+            enable = true;
+          };
+        };
         sonobarr = {
           inherit user;
           ip = "192.168.248.117";

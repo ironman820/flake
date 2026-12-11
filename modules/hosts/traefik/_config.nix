@@ -53,12 +53,6 @@ in
               rule = "Host(`pve2.home.niceastman.com`)";
               service = "pve2";
             };
-            sonarr = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`sonarr.home.niceastman.com`)";
-              service = "sonarr";
-            };
             sync = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -147,14 +141,6 @@ in
               servers = [
                 {
                   url = "http://192.168.248.104:8081";
-                }
-              ];
-            };
-            sonarr.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.109:8989";
                 }
               ];
             };

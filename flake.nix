@@ -74,6 +74,14 @@
       url = "github:mic92/sops-nix";
     };
     tokyonight.url = "github:mrjones2014/tokyonight.nix";
+    web-greeter = {
+      flake = false;
+      url = "github:JezerM/web-greeter/4.0.0";
+    };
+    weirdlock = {
+      flake = false;
+      url = "github:ziad144/weirdlock";
+    };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

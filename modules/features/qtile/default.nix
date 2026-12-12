@@ -20,7 +20,6 @@
         imports = with self.nixosModules; [
           lightdm
           thunar
-          picom
         ];
         environment.systemPackages = [
           pkgs.xev
@@ -54,6 +53,7 @@
     homeModules.qtile = {
       imports = with self.homeModules; [
         gtk
+        picom
         rofi
       ];
       # home.sessionVariables = {

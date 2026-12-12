@@ -182,13 +182,13 @@ for i in groups:
     )
 
 layouts = [
-    layout.Columns(border_focus_stack=["#d75f5f", "#8f3d3d"], border_width=4),
+    layout.Columns(border_focus_stack=["#d75f5f", "#8f3d3d"], border_width=4, margin=2),
     layout.Max(),
     # Try more layouts by unleashing below layouts.
     # layout.Stack(num_stacks=2),
     # layout.Bsp(),
     # layout.Matrix(),
-    layout.MonadTall(),
+    layout.MonadTall(margin=5),
     # layout.MonadWide(),
     # layout.RatioTile(),
     # layout.Tile(),
@@ -217,7 +217,7 @@ def init_widgets_list():
             filename='~/.config/qtile/assets/launcher_icon.png',
             margin = 2,
             background='#1A1B26',
-            mouse_callbacks={'Button1': lambda: qtile.cmd_spawn('pmenu')},
+            mouse_callbacks={'Button1': lambda: qtile.cmd_spawn(launcher)},
         ),
         widget.Image(
             filename='~/.config/qtile/assets/curve_right.png',
@@ -416,8 +416,7 @@ screens = [
     Screen(
         top=bar.Bar(
             init_widgets_screen(),
-            margin=[8, 12, 8, 12],
-            size=24,
+            size=32,
         ),
         background="#000000",
         wallpaper=logo,

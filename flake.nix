@@ -61,6 +61,10 @@
       flake = false;
       url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6";
     };
+    plymouth-windozexp = {
+      flake = false;
+      url = "github:Liftu/WindozeXP-1080-Plymouth-theme";
+    };
     qtile = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:qtile/qtile";

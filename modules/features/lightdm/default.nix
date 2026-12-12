@@ -1,43 +1,122 @@
 {
   inputs,
   moduleWithSystem,
-  self,
   ...
 }:
 {
   flake.nixosModules.lightdm = moduleWithSystem (
     perSystem@{ self', ... }:
-    { lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      inherit (lib) mkDefault mkOption;
-      inherit (lib.types) bool;
+      inherit (lib)
+        mkDefault
+        mkEnableOption
+        mkIf
+        mkOption
+        ;
+      inherit (lib.types)
+        package
+        str
+        ;
+      cfg = config.services.xserver.displayManager.lightdm.greeters.web;
+      webGreeterToml = pkgs.writeText "web-greeter.toml" ''
+        layouts = [
+          "us", # "en_us" xkb layout
+          "latam", # "es_latam" xkb layout
+        ]
+
+        # [app]
+        [greeter]
+        debug-mode = false
+        detect-theme-errors = true
+        screensaver-timeout = 300
+        secure-mode = true
+        theme = "${cfg.theme.name}"
+        # icon_theme = "Adwaita"
+        # time_language = "en-us"
+
+        [features.battery]
+        enabled = ${if cfg.battery then "true" else "false"}
+
+        [features.backlight]
+        enabled = ${if cfg.backlight then "true" else "false"}
+        value = 10
+        steps = 0
+
+        # [branding]
+        # background-images-dir = "/usr/share/backgrounds"
+        # logo-image = "/usr/share/web-greeter/themes/default/img/antergos-logo-user.png"
+        # user-image = "/usr/share/web-greeter/themes/default/img/antergos.png"
+      '';
     in
     {
-      options.services.xserver.displayManager.ligtdm.greeters.web = {
-        enable = mkOption {
-          default = true;
-          description = "Enable web-greeter for lightdm";
-          type = bool;
+      options.services.xserver.displayManager.lightdm.greeters.web = {
+        enable = mkEnableOption "Enable web-greeter";
+        backlight = mkEnableOption "Enable Backlight control";
+        battery = mkEnableOption "Enable battery stats";
+        theme = {
+          name = mkOption {
+            default = "gruvbox";
+            description = "Name of the theme to use";
+            type = str;
+          };
+          package = mkOption {
+            default = self'.packages.web-greeter;
+            description = "Theme package to use";
+            type = package;
+          };
         };
       };
-      config.services.xserver = {
-        enable = true;
-        displayManager.lightdm = {
+      config = {
+        environment.etc = mkIf cfg.enable {
+          "lightdm/web-greeter.toml".source = webGreeterToml;
+          "lightdm/web-greeter/themes".source = "${cfg.theme.package.outPath}/share/web-greeter/themes";
+        };
+        services.xserver = {
           enable = true;
-          greeter = mkDefault {
-            name = "web-greeter";
-            package = self'.packages.web-greeter;
+          displayManager.lightdm = {
+            enable = true;
+            greeter = mkIf cfg.enable (mkDefault {
+              name = "web-greeter";
+              package = self'.packages.web-greeter.xgreeters;
+            });
+            greeters = {
+              gtk.enable = mkIf cfg.enable false;
+              web = {
+                enable = mkDefault true;
+                theme = {
+                  name = "WelcomeXP";
+                  package = self'.packages.web-greeter-welcomexp;
+                };
+              };
+            };
           };
-          greeters.gtk.enable = false;
         };
       };
     }
   );
-  perSystem = { lib, pkgs, ... }: {
+  perSystem = { lib, pkgs, system, ... }: {
     packages = {
       web-greeter =
         let
-          inherit (pkgs) acpid fetchPypi glib libx11 lightdm linkFarm makeWrapper python3Packages qt6 stdenv typescript;
+          inherit (pkgs)
+            acpid
+            fetchPypi
+            glib
+            libx11
+            lightdm
+            linkFarm
+            makeWrapper
+            python3Packages
+            qt6
+            stdenv
+            typescript
+            ;
           dataclass-binder = python3Packages.buildPythonPackage rec {
             pname = "dataclass-binder";
             version = "0.3.5";
@@ -58,12 +137,14 @@
             ps.inotify
             dataclass-binder
           ]);
+
+          src = lib.cleanSource inputs.web-greeter;
         in
         stdenv.mkDerivation (finalAttrs: {
           pname = "web-greeter";
           version = "4.0.0";
 
-          src = lib.cleanSource inputs.web-greeter;
+          inherit src;
 
           nativeBuildInputs = [
             makeWrapper
@@ -81,7 +162,7 @@
 
           postPatch = ''
             substituteInPlace src/cli.py src/config.py \
-                --replace-fail '/usr/share/web-greeter/themes' "$out/share/web-greeter/themes"
+                --replace-fail '/usr/share/web-greeter/themes' "/etc/lightdm/web-greeter/themes"
             substituteInPlace data/web-xgreeter.desktop \
                 --replace-fail 'Exec=web-greeter' "Exec=$out/bin/web-greeter"
           '';
@@ -155,6 +236,47 @@
             mainProgram = "web-greeter";
           };
         });
+      web-greeter-welcomexp =
+        let
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+          tahomabd = ./tahomabd.ttf;
+          fradmit = ./FRADMIT.TTF;
+        in
+        pkgs.stdenvNoCC.mkDerivation {
+          pname = "web-greeter-welcomexp";
+          version = "0-unstable-2026-09-21";
+
+          src = inputs.web-greeter-welcomexp;
+
+          buildInputs = [
+            pkgs.corefonts
+          ];
+
+          installPhase = ''
+            runHook preInstall
+            mkdir -p $out/share/web-greeter/themes/WelcomeXP
+            cp -r * $out/share/web-greeter/themes/WelcomeXP/
+            mkdir -p $out/share/web-greeter/themes/WelcomeXP/fonts
+            cp ${pkgs.corefonts.outPath}/share/fonts/truetype/Tahoma.ttf $out/share/web-greeter/themes/WelcomeXP/fonts/tahoma.ttf
+            cp ${tahomabd} $out/share/web-greeter/themes/WelcomeXP/fonts/tahomabd.ttf
+            cp ${fradmit} $out/share/web-greeter/themes/WelcomeXP/fonts/FRADMIT.TTF
+            runHook postInstall
+          '';
+
+          dontFixup = true;
+
+          meta = {
+            description = "WelcomeXP web-greeter theme";
+            homepage = "https://github.com/mshernandez5/WelcomeXP";
+            platforms = lib.platforms.all;
+            license = [
+              lib.licenses.mit
+            ];
+          };
+        };
       weirdlock = pkgs.stdenvNoCC.mkDerivation {
         pname = "weirdlock";
         version = "0-unstable-2026-11-20";
@@ -163,8 +285,8 @@
 
         installPhase = ''
           runHook preInstall
-          mkdir -p $out/share/web-greeter/themes
-          cp index.html index.yml config.js $out/share/web-greeter/themes/
+          mkdir -p $out/share/web-greeter/themes/weirdlock
+          cp index.html index.yml config.js $out/share/web-greeter/themes/weirdlock/
           runHook postInstall
         '';
 

@@ -76,7 +76,11 @@
     tokyonight.url = "github:mrjones2014/tokyonight.nix";
     web-greeter = {
       flake = false;
-      url = "github:JezerM/web-greeter/4.0.0";
+      url = "git+https://github.com/JezerM/web-greeter?submodules=1";
+    };
+    web-greeter-welcomexp = {
+      flake = false;
+      url = "github:mshernandez5/WelcomeXP";
     };
     weirdlock = {
       flake = false;

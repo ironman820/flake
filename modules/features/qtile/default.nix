@@ -27,8 +27,12 @@
         ];
         ironman.qtile = true;
         services = {
+          displayManager.defaultSession = "qtile";
           xserver = {
             enable = true;
+            displayManager.lightdm.extraSeatDefaults = ''
+              user-session=qtile
+            '';
             windowManager.qtile = {
               enable = true;
               extraPackages = p: [
@@ -40,9 +44,9 @@
         };
         xdg.portal = {
           config.common.default = "*";
-        #   extraPortals = with pkgs; [
-        #     xdg-desktop-portal-gtk
-        #     xdg-desktop-portal-wlr
+          #   extraPortals = with pkgs; [
+          #     xdg-desktop-portal-gtk
+          #     xdg-desktop-portal-wlr
           # ];
         };
       }

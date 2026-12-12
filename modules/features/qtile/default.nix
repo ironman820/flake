@@ -18,6 +18,7 @@
       in
       {
         imports = with self.nixosModules; [
+          lightdm
           thunar
           picom
         ];
@@ -26,7 +27,6 @@
         ];
         ironman.qtile = true;
         services = {
-          displayManager.ly.enable = true;
           xserver = {
             enable = true;
             windowManager.qtile = {

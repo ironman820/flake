@@ -453,6 +453,8 @@
         "qtile-extras": "qtile-extras",
         "sops-nix": "sops-nix",
         "tokyonight": "tokyonight",
+        "web-greeter": "web-greeter",
+        "weirdlock": "weirdlock",
         "zen-browser": "zen-browser"
       }
     },
@@ -574,6 +576,39 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "web-greeter": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778462680,
+        "narHash": "sha256-GIc8XIcK0s2svhAIPOK18eckMDlIZfmDmLhFMNwgFLU=",
+        "owner": "JezerM",
+        "repo": "web-greeter",
+        "rev": "fa111caa929cce4760cfda70a371cb18a7ade496",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JezerM",
+        "ref": "4.0.0",
+        "repo": "web-greeter",
+        "type": "github"
+      }
+    },
+    "weirdlock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794949208,
+        "narHash": "sha256-NtEgPbV2a31n4Z76GWaYrCFRDyn9izh6IGaK6rjXQeA=",
+        "owner": "ziad144",
+        "repo": "weirdlock",
+        "rev": "cc1df29518fe7c9ef3245c74c75fd7640302d2c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ziad144",
+        "repo": "weirdlock",
         "type": "github"
       }
     },

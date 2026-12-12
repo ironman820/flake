@@ -11,6 +11,7 @@ keys:
   - &server_mybooks age19d06hye42xyd0c9l82u9p9fj8e3x9l8etlhgwy0hzgngga4qf33s9v6lhn
   - &server_mymedia age14zac3js8lte5nptd09g6n8d8p3xxze9xxvu0m0r45guuf99y9eds8n6rhj
   - &server_mymusic age1areffwds9ahqd9m0xmgmuyj4ynmu0nmzwmzv4cvnn7pqthstr9dsfthmlw
+  - &server_pass age1r8vx6d652f7ppalmlc2kdzu6lfc366ttrsttx99r83c4f0cpcalsyk4qk8
   - &server_prowlarr age1ms3azzk5g0k2s3tf2fkakqkfkvxkx7zj776ww84zq9qa6ph35u3snl5d3e
   - &server_pve2 age1tj460ln353gy48end4dl0efqf28z2ntwxu5we7qkauw472dax9xsvmwmhq
   - &server_radarr age1c3cuv7etvhddy3xnycc3m5mwahntyryafn229wpemqxrtsx2qemqhyh6my
@@ -48,6 +49,7 @@ creation_rules:
         - *server_mybooks
         - *server_mymedia
         - *server_mymusic
+        - *server_pass
         - *server_prowlarr
         - *server_pve2
         - *server_radarr

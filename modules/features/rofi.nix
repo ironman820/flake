@@ -38,11 +38,13 @@
 
             # /* -- Light-- */
             "*" = {
-              background = mkLiteral "#F5F5F5";
+              background = mkLiteral "#FFFFFF";
               background-alt = mkLiteral "#FFFFFF";
-              background-bar = mkLiteral "#D7D7D7";
+              # background-bar = mkLiteral "#D7D7D7";
+              background-bar = mkLiteral "#1665CA";
               foreground = mkLiteral "#000000";
-              accent = mkLiteral "#808080";
+              # accent = mkLiteral "#808080";
+              accent = mkLiteral "#2678DC";
             };
             #
             # /* -- Dark -- */
@@ -60,7 +62,7 @@
               background-color = mkLiteral "@background";
               text-color = mkLiteral "@foreground";
               border = mkLiteral "0px";
-              # border-color = mkLiteral "@border";
+              border-color = mkLiteral "@accent";
               border-radius = mkLiteral "4px";
               width = mkLiteral "32%";
               location = mkLiteral "northwest";

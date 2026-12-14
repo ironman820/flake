@@ -93,9 +93,9 @@
           installPhase = ''
             runHook preInstall
             mkdir -p $out/share/icons
-            cp -r * $out/share/icons/
-            rm $out/share/icons/README.md
-            rm $out/share/icons/MB-*.jpg
+            cp -r Material-Black-Cherry-Numix $out/share/icons/
+            # rm $out/share/icons/README.md
+            # rm $out/share/icons/MB-*.jpg
             runHook postInstall
           '';
 

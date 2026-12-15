@@ -69,6 +69,7 @@
           btop
           eza
           git
+          just
           nix
           nixvim
           tmux

@@ -2,34 +2,38 @@
   description = "Description for the project";
 
   inputs = {
+    disko = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/disko";
+    };
     flake-parts.url = "github:hercules-ci/flake-parts";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    import-tree.url = "github:vic/import-tree";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # openssh v9
+    nixpkgs-openssh.url = "github:nixos/nixpkgs/0858160";
+    # PHP 7.2.29
+    nixpkgs-php.url = "github:nixos/nixpkgs/53951c0";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
   };
 
-  outputs = inputs@{ flake-parts, ... }:
+  outputs =
+    inputs@{
+      disko,
+      flake-parts,
+      home-manager,
+      import-tree,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        # To import an internal flake module: ./other.nix
-        # To import an external flake module:
-        #   1. Add foo to inputs
-        #   2. Add foo as a parameter to the outputs function
-        #   3. Add here: foo.flakeModule
-
+        disko.flakeModules.default
+        home-manager.flakeModules.home-manager
+        (import-tree ./modules)
       ];
       systems = [ "x86_64-linux" ];
-      perSystem = { config, self', inputs', pkgs, system, ... }: {
-        # Per-system attributes can be defined here. The self' and inputs'
-        # module parameters provide easy access to attributes of the same
-        # system.
-
-        # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
-        packages.default = pkgs.hello;
-      };
-      flake = {
-        # The usual flake attributes can be defined here, including system-
-        # agnostic ones like nixosModule and system-enumerating ones, although
-        # those are more easily expressed in perSystem.
-
-      };
     };
 }

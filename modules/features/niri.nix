@@ -155,6 +155,7 @@
       {
         imports = with self.homeModules; [
           noctalia
+          ghostty
         ];
         home.packages = (
           with pkgs;

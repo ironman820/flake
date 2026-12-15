@@ -16,6 +16,8 @@
           homeManager
           localisation
           nix
+          userIronman
+          userRoot
         ];
         environment.systemPackages = with pkgs; [
           cifs-utils

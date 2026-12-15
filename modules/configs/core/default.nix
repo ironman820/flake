@@ -16,6 +16,7 @@
           homeManager
           localisation
           nix
+          sops
           userIronman
           userRoot
         ];
@@ -72,6 +73,7 @@
           just
           nix
           nixvim
+          sops
           tmux
         ]
       );

@@ -27,6 +27,21 @@
       url = "github:nix-community/nixvim";
       inputs.flake-parts.follows = "flake-parts";
     };
+    plasma-manager = {
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+      url = "github:nix-community/plasma-manager";
+    };
+    plasma-tokyo-night = {
+      flake = false;
+      url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6";
+    };
+    sops-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:mic92/sops-nix";
+    };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

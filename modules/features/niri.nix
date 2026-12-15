@@ -15,6 +15,9 @@
       {
         imports = [
           inputs.niri.nixosModules.niri
+        ]
+        ++ (with self.nixosModules; [
+          noctalia
         ]);
         options.ironman.niri =
           let
@@ -149,6 +152,9 @@
         inherit (osConfig.ironman) browser niri terminal;
       in
       {
+        imports = with self.homeModules; [
+          noctalia
+        ];
         home.packages = (
           with pkgs;
           [

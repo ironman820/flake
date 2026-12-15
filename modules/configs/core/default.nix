@@ -65,6 +65,7 @@
         [
           bash
           btop
+          eza
           git
           nix
           nixvim

@@ -18,6 +18,7 @@
         ]
         ++ (with self.nixosModules; [
           noctalia
+          noctaliaGreeter
         ]);
         options.ironman.niri =
           let

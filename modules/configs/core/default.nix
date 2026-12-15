@@ -64,6 +64,7 @@
         with self.homeModules;
         [
           bash
+          btop
           git
           nix
           nixvim

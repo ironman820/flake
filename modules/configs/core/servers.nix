@@ -38,6 +38,14 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        rcm2 = {
+          inherit user;
+          ip = "192.168.248.118";
+          service = {
+            enable = true;
+            port = 8000;
+          };
+        };
         thingport = {
           inherit user;
           ip = "192.168.248.127";

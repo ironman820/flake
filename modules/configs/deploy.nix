@@ -13,6 +13,22 @@ in
       };
       sshUser = "ironman";
     };
+    rcm2 = {
+      hostname = "rcm2.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.rcm2;
+      };
+      sshUser = "ironman";
+    };
+    rcm2-work = {
+      hostname = "rcm2.desk";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.rcm2-work;
+      };
+      sshUser = "ironman";
+    };
     thingport = {
       hostname = "thingport.home";
       profiles.system = {

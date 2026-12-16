@@ -14,6 +14,7 @@ keys:
   - &server_sonobarr age19h2evgrdat85ahmgram4fyeleftq6kfw0ejd5whmzhuh9p6v6feqysv6q9
   - &server_soulseek age1vh92ltwt6xctqusl5uzxsqxm39cht7c0dyh8na47dpm8gj4nje2q6tgkry
   - &server_spoolman age1knpmhuk46u9ejjecn3eg7qgzxtf9fedlfrsayg5vk4qtmh0wc9cqnh2f64
+  - &server_storage age19fwep37ruj6x7l86dfa74hxh3l8rqclghuzy6uegcummdl07juxq56au72
   - &server_thingport age1grmg8eu4ld44kgra2r6xxxhx2ag5dms6573jmnzwfcl29nrt99yswllcum
   - &server_traefik age1wc99wq9lztk2j8qcnej5v6gp8gfz4f0dnmzey6ncfy7yaxplr4zspnhzcs
   - &server_work_rcm age1snynqqye7zsryzn4mc2cndlw89v93z35naazps8anga64j8n0efshuvyz7
@@ -38,6 +39,7 @@ creation_rules:
         - *server_sonobarr
         - *server_soulseek
         - *server_spoolman
+        - *server_storage
         - *server_thingport
         - *server_traefik
         - *server_work_rcm

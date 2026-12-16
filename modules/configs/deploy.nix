@@ -125,6 +125,14 @@ in
       };
       sshUser = "ironman";
     };
+    storage = {
+      hostname = "storage.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.storage;
+      };
+      sshUser = "ironman";
+    };
     thingport = {
       hostname = "thingport.home";
       profiles.system = {

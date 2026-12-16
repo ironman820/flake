@@ -153,6 +153,14 @@
             enable = true;
           };
         };
+        storage = {
+          inherit user;
+          ip = "192.168.248.100";
+          service = {
+            enable = true;
+            port = 3923;
+          };
+        };
         thingport = {
           inherit user;
           ip = "192.168.248.127";

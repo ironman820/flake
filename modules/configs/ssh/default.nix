@@ -477,15 +477,19 @@
         sops.secrets = {
           deploy_ed25519 = {
             inherit mode sopsFile;
+            path = "${sshPath}/deploy_ed25519";
           };
           github = {
             inherit mode sopsFile;
+            path = "${sshPath}/github";
           };
           gitlab = {
             inherit mode sopsFile;
+            path = "${sshPath}/gitlab";
           };
           royell_git = {
             inherit mode sopsFile;
+            path = "${sshPath}/royell_git";
           };
         };
       }

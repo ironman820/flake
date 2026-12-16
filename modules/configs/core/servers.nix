@@ -38,6 +38,26 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        rcm = {
+          inherit user;
+          ip = "192.168.248.121";
+          service = {
+            enable = true;
+            port = 443;
+            secure = true;
+          };
+        };
+        rcm-work = {
+          inherit user;
+          hostName = "rcm";
+          ip = "192.168.20.102";
+          service = {
+            enable = true;
+            port = 443;
+            secure = true;
+          };
+          workServer = true;
+        };
         rcm2 = {
           inherit user;
           ip = "192.168.248.118";
@@ -45,6 +65,16 @@
             enable = true;
             port = 8000;
           };
+        };
+        rcm2-work = {
+          inherit user;
+          hostName = "rcm2";
+          ip = "192.168.20.104";
+          service = {
+            enable = true;
+            port = 8000;
+          };
+          workServer = true;
         };
         thingport = {
           inherit user;

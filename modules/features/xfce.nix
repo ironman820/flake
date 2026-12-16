@@ -4,8 +4,9 @@
       perSystem@{ self', ... }:
       { pkgs, ... }:
       {
-        imports = [
-          self.nixosModules.thunar
+        imports = with self.nixosModules; [
+          lightdm
+          thunar
         ];
         environment = {
           systemPackages = (
@@ -68,9 +69,6 @@
                 enableScreensaver = false;
               };
               xterm.enable = false;
-            };
-            displayManager.lightdm = {
-              enable = true;
             };
             excludePackages = [ pkgs.xterm ];
           };

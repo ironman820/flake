@@ -19,11 +19,11 @@
           guiApps
           networkManager
           networkProfiles
-          plasma
           sound
           syncthing
           virtualHost
           winbox
+          xfce
           yubikey
         ]
       );

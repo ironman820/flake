@@ -97,6 +97,15 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        pass = {
+          inherit user;
+          ip = "192.168.248.108";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = 8000;
+          };
+        };
         radarr = {
           inherit user;
           ip = "192.168.248.123";

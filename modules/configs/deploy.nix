@@ -77,6 +77,14 @@ in
       };
       sshUser = "ironman";
     };
+    pass = {
+      hostname = "pass";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.pass;
+      };
+      sshUser = "ironman";
+    };
     radarr = {
       hostname = "radarr.home";
       profiles.system = {

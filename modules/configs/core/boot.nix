@@ -1,5 +1,8 @@
-{
+{ self, ... }: {
   flake.nixosModules.boot = { config, lib, ... }: {
+    imports = [
+      self.nixosModules.plymouth
+    ];
     options.ironman.grub = lib.mkOption {
       default = true;
       description = "Enable Grub for this machine?";
@@ -29,7 +32,6 @@
               configurationLimit = 5;
             };
           };
-          plymouth.enable = mkDefault ironman.grub;
         };
       };
   };

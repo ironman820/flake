@@ -53,6 +53,10 @@
       flake = false;
       url = "github:Jayy-Dev/Plasma-Tokyo-Night/plasma-6";
     };
+    plymouth-windozexp = {
+      flake = false;
+      url = "github:Liftu/WindozeXP-1080-Plymouth-theme";
+    };
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:mic92/sops-nix";

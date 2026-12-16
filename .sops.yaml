@@ -29,6 +29,7 @@ keys:
   - &server_work_rcm age1snynqqye7zsryzn4mc2cndlw89v93z35naazps8anga64j8n0efshuvyz7
   - &server_work_rcm2 age1dgfxsejray5n08d9mlg65k4w0wl2kay36mfy473ha56j3v9zja4q4u2j5x
   - &server_work_traefik age1crchh6h2xt6ry7p0j5pke6xcfyyfnah096dzyg7t7s48zl0hp4zqnncwd6
+  - &system_friday age1qa4krynn2zmkpmygznmk5hllvn7g00n8lsnjjhfys09exa7sysxq7tflaw
 creation_rules:
   - path: "*"
     key_groups:
@@ -63,3 +64,4 @@ creation_rules:
         - *server_work_rcm
         - *server_work_rcm2
         - *server_work_traefik
+        - *system_friday

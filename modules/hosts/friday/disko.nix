@@ -3,7 +3,7 @@
     disko.devices = {
       disk = {
         main = {
-          device = "/dev/nvme1n1";
+          device = "/dev/nvme0n1";
           type = "disk";
           content = {
             type = "gpt";
@@ -20,10 +20,10 @@
                 };
               };
               swap = {
-                size = "8G";
+                size = "26G";
                 content = {
                   type = "swap";
-                  resumeDevice = true;
+                  # resumeDevice = true;
                 };
               };
               root = {
@@ -37,7 +37,7 @@
           };
         };
         secondary = {
-          device = "/dev/nvme0n1";
+          device = "/dev/nvme1n1";
           type = "disk";
           content = {
             type = "gpt";

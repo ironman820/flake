@@ -11,6 +11,7 @@ keys:
   - &server_mymusic age1areffwds9ahqd9m0xmgmuyj4ynmu0nmzwmzv4cvnn7pqthstr9dsfthmlw
   - &server_myshare age1mwgu99rzjp9cn22t2ty0udk5jpp2z4j9vhqluqs08yugsaxu9uus9rc2qu
   - &server_pass age1r8vx6d652f7ppalmlc2kdzu6lfc366ttrsttx99r83c4f0cpcalsyk4qk8
+  - &server_prowlarr age1ms3azzk5g0k2s3tf2fkakqkfkvxkx7zj776ww84zq9qa6ph35u3snl5d3e
   - &server_radarr age1c3cuv7etvhddy3xnycc3m5mwahntyryafn229wpemqxrtsx2qemqhyh6my
   - &server_rcm age16jux8c6l46y68gtvqjskc5phpa2ny7uav2ykqdgfut7c9tcr54nsg9gs5e
   - &server_rcm2 age19rvz8aelgp6fpdz2zj4v5dhehvcwwrkqp098gr7f5wdl9pwwffls0wvw90
@@ -42,6 +43,7 @@ creation_rules:
         - *server_mymusic
         - *server_myshare
         - *server_pass
+        - *server_prowlarr
         - *server_radarr
         - *server_rcm
         - *server_rcm2

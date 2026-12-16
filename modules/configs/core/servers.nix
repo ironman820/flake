@@ -106,6 +106,14 @@
             port = 8000;
           };
         };
+        prowlarr = {
+          inherit user;
+          ip = "192.168.248.112";
+          service = {
+            inherit (config.services.prowlarr.settings.server) port;
+            enable = true;
+          };
+        };
         radarr = {
           inherit user;
           ip = "192.168.248.123";

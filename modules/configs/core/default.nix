@@ -74,6 +74,7 @@
           btop
           eza
           git
+          gpg
           just
           nix
           nixvim

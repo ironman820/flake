@@ -15,6 +15,7 @@
           firmware
           flatpak
           ghostty
+          gpg
           guiApps
           networkManager
           networkProfiles

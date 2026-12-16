@@ -239,6 +239,12 @@
           ip = "192.168.248.127";
           service.enable = true;
         };
+        ##### WORK SERVERS #####
+        cbrs = {
+          user = "royell";
+          ip = "208.80.144.45";
+          service.name = "cbrs.royell.org";
+        };
       };
     };
 }

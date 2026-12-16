@@ -36,6 +36,10 @@
             enable = true;
           };
         };
+        flaresolverr = {
+          inherit user;
+          ip = "192.168.248.119";
+        };
         kcc = {
           inherit user;
           ip = "192.168.248.124";

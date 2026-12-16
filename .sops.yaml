@@ -2,6 +2,7 @@ keys:
   - &ironman age1nny857q3ujh77zved353ufzte5clv444783m6jc4xthmn43r75wqcputn0
   - &royell age1et3rsqjzt2z70vt0p8p4jcm47ms8e22um57vj5nvfpss58zwlcfsmcddrt
   - &server_bazarr age1d4kykrq6934v6l4penv3kdyxdfh0446jt4yj0gf237t03j23nyxshz72a8
+  - &server_flaresolverr age1gaaenhfn2hhzu74829sawspnq6nu4d9jym9zlcl7qvkhcssvcp9qfpmft7
   - &server_kcc age1l7483s84h9g66q452gs93w2upqngmnpnea69nnktsxlyz6n273ps9emtpg
   - &server_lidarr age174vcuam2uq78pwh7ae348ut6ayf9klz8hpurdm4ar8ut2pra3cjq4n53r0
   - &server_musicsync age1hm0fy0ngccv6gvhzxwr80mr04fzvms8mslfruq7s0khn3gpvjg2qt89uw8
@@ -30,6 +31,7 @@ creation_rules:
         - *ironman
         - *royell
         - *server_bazarr
+        - *server_flaresolverr
         - *server_kcc
         - *server_lidarr
         - *server_musicsync

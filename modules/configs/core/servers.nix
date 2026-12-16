@@ -28,6 +28,16 @@
         );
       };
       config.ironman.servers = {
+        myshare = {
+          inherit user;
+          ip = "192.168.248.103";
+          publicFacing = true;
+          service = {
+            enable = true;
+            largeFiles = true;
+            port = config.services.zipline.settings.CORE_PORT;
+          };
+        };
       };
     };
 }

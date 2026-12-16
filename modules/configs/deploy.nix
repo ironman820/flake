@@ -5,5 +5,13 @@ let
 in
 {
   flake.deploy.nodes = {
+    myshare = {
+      hostname = "myshare";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.myshare;
+      };
+      sshUser = "ironman";
+    };
   };
 }

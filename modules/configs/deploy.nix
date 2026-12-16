@@ -45,6 +45,15 @@ in
       };
       sshUser = "ironman";
     };
+    monday = {
+      hostname = "monday";
+      interactiveSudo = true;
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.monday;
+      };
+      sshUser = "ironman";
+    };
     musicsync = {
       hostname = "musicsync.home";
       profiles.system = {

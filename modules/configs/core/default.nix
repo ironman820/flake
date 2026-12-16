@@ -18,6 +18,7 @@
           nix
           python
           sops
+          ssh
           topology
           userIronman
           userRoot
@@ -77,6 +78,7 @@
           nixvim
           python
           sops
+          ssh
           tmux
         ]
       );

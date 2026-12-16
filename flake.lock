@@ -163,6 +163,40 @@
         "type": "github"
       }
     },
+    "material-black-colors-desktop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775623830,
+        "narHash": "sha256-BnXozOQs5rHB29z7pcYor7M5/34YoLslZiNj+qNqMME=",
+        "owner": "rtlewis1",
+        "repo": "GTK",
+        "rev": "7346c3127d8ee42465fad6a52335c4a17aa5572b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rtlewis1",
+        "ref": "Material-Black-Colors-Desktop",
+        "repo": "GTK",
+        "type": "github"
+      }
+    },
+    "material-black-colors-icons": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1608207978,
+        "narHash": "sha256-BUJMd6Ltq16/HqqDbB5VDGIRSzLivXxNYZPT9sd6oTI=",
+        "owner": "rtlewis88",
+        "repo": "rtl88-Themes",
+        "rev": "3864d851aac7f4e76cf23717aee104de234aef74",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rtlewis88",
+        "ref": "material-black-COLORS",
+        "repo": "rtl88-Themes",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -359,6 +393,22 @@
         "type": "github"
       }
     },
+    "plymouth-windozexp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1621892196,
+        "narHash": "sha256-3qCIB2mTlTCLHMQ6u9/3xN9Hgz+L5MrdVMcyUy5HDVs=",
+        "owner": "Liftu",
+        "repo": "WindozeXP-1080-Plymouth-theme",
+        "rev": "dd18620524e64f82e84a98bd465de5246ae126cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Liftu",
+        "repo": "WindozeXP-1080-Plymouth-theme",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bonafides-themes": "bonafides-themes",
@@ -368,6 +418,8 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "material-black-colors-desktop": "material-black-colors-desktop",
+        "material-black-colors-icons": "material-black-colors-icons",
         "nix-flatpak": "nix-flatpak",
         "nix-topology": "nix-topology",
         "nixpkgs": "nixpkgs",
@@ -377,8 +429,12 @@
         "nixvim": "nixvim",
         "plasma-manager": "plasma-manager",
         "plasma-tokyo-night": "plasma-tokyo-night",
+        "plymouth-windozexp": "plymouth-windozexp",
         "sops-nix": "sops-nix",
         "tokyonight": "tokyonight",
+        "web-greeter": "web-greeter",
+        "web-greeter-welcomexp": "web-greeter-welcomexp",
+        "weirdlock": "weirdlock",
         "zen-browser": "zen-browser"
       }
     },
@@ -500,6 +556,56 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "web-greeter": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788666992,
+        "narHash": "sha256-sZH0JY+JJKBv6M7AudOnrTENJCMZJ4iCU9UZQfKVruQ=",
+        "ref": "refs/heads/master",
+        "rev": "29c0e6b8fcefaf9be94fddf44e9f8b690cc37430",
+        "revCount": 895,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/JezerM/web-greeter"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/JezerM/web-greeter"
+      }
+    },
+    "web-greeter-welcomexp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789967103,
+        "narHash": "sha256-yvdsCrNtWPyedPzYwQF/Ub19NTMAUz0ikiRwIHL6kZ8=",
+        "owner": "mshernandez5",
+        "repo": "WelcomeXP",
+        "rev": "7036451df7964a013edb0f186b315557d48c375e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mshernandez5",
+        "repo": "WelcomeXP",
+        "type": "github"
+      }
+    },
+    "weirdlock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794949208,
+        "narHash": "sha256-NtEgPbV2a31n4Z76GWaYrCFRDyn9izh6IGaK6rjXQeA=",
+        "owner": "ziad144",
+        "repo": "weirdlock",
+        "rev": "cc1df29518fe7c9ef3245c74c75fd7640302d2c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ziad144",
+        "repo": "weirdlock",
         "type": "github"
       }
     },

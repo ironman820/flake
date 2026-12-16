@@ -13,5 +13,21 @@ in
       };
       sshUser = "ironman";
     };
+    traefik = {
+      hostname = "traefik.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.traefik;
+      };
+      sshUser = "ironman";
+    };
+    traefik-work = {
+      hostname = "traefik.desk";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.traefik-work;
+      };
+      sshUser = "ironman";
+    };
   };
 }

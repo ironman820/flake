@@ -1,0 +1,219 @@
+{ config, ... }:
+let
+  entryPoints = "https";
+  tls = { };
+in
+{
+  hardware.facter.reportPath = ./facter.json;
+  networking = {
+    hostName = "traefik";
+    nameservers = [
+      "208.80.144.50"
+      "208.80.144.51"
+    ];
+  };
+  services = {
+    openssh.ports = [
+      2222
+    ];
+    traefik = {
+      dynamicConfigOptions = {
+        http = {
+          routers = {
+            dns = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`pdns.home.niceastman.com`)";
+              service = "dns";
+            };
+            nas = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`nas.home.niceastman.com`)";
+              service = "nas";
+            };
+            pve = {
+              inherit entryPoints tls;
+              middlewares = "proxmox";
+              rule = "Host(`pve.home.niceastman.com`)";
+              service = "pve";
+            };
+            pve2 = {
+              inherit entryPoints tls;
+              middlewares = "proxmox";
+              rule = "Host(`pve2.home.niceastman.com`)";
+              service = "pve2";
+            };
+            sync = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`sync.home.niceastman.com`)";
+              service = "syncthing";
+            };
+            torrent = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`torrent.home.niceastman.com`)";
+              service = "qbittorrent";
+            };
+            torrent2 = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`torrent2.home.niceastman.com`)";
+              service = "qbittorrent2";
+            };
+            ups = {
+              inherit entryPoints tls;
+              middlewares = "secured";
+              rule = "Host(`ups.home.niceastman.com`)";
+              service = "peanut";
+            };
+          };
+          services = {
+            dns.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "http://192.168.248.2:5380";
+                }
+              ];
+            };
+            nas.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "https://192.168.248.13:5001";
+                }
+              ];
+              serversTransport = "insecure";
+            };
+            peanut.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "http://192.168.248.200:8080";
+                }
+              ];
+            };
+            pve.loadBalancer = {
+              passhostheader = true;
+              servers = [
+                {
+                  url = "https://192.168.248.11:8006";
+                }
+              ];
+              serversTransport = "insecure";
+            };
+            pve2.loadBalancer = {
+              passhostheader = true;
+              servers = [
+                {
+                  url = "https://192.168.248.12:8006";
+                }
+              ];
+              serversTransport = "insecure";
+            };
+            qbittorrent.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "http://192.168.248.104:8080";
+                }
+              ];
+            };
+            qbittorrent2.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "http://192.168.248.104:8081";
+                }
+              ];
+            };
+            syncthing.loadBalancer = {
+              passHostHeader = true;
+              servers = [
+                {
+                  url = "http://192.168.248.13:8384";
+                }
+              ];
+            };
+          };
+          serversTransports.insecure.insecureSkipVerify = true;
+        };
+      };
+      staticConfigOptions = {
+        entryPoints = {
+          http = {
+            address = ":80";
+            forwardedHeaders.trustedIPs = [
+              "127.0.0.1/32"
+              "10.0.0.0/8"
+              "192.168.0.0/16"
+              "172.16.0.0/12"
+            ];
+            http.redirections.entryPoint = {
+              to = "https";
+              scheme = "https";
+            };
+          };
+          https = {
+            address = ":443";
+            http.tls.certResolver = "letsencrypt";
+            forwardedHeaders.trustedIPs = [
+              "127.0.0.1/32"
+              "10.0.0.0/8"
+              "192.168.0.0/16"
+              "172.16.0.0/12"
+            ];
+            transport.respondingTimeouts.readTimeout = "2m";
+          };
+          spice.address = ":3128";
+        };
+        certificatesResolvers.cloudflare.acme = {
+          email =
+            let
+              inherit (config.ironman.user.email) bob site;
+            in
+            "${bob}@${site}";
+          dnsChallenge = {
+            provider = "cloudflare";
+            resolvers = [
+              "1.1.1.1:53"
+              "1.0.0.1:53"
+            ];
+          };
+        };
+        api = {
+          dashboard = true;
+          insecure = true;
+        };
+        experimental.plugins.htransformation = {
+          moduleName = "github.com/tomMoulard/htransformation";
+          version = "v0.3.3";
+        };
+      };
+    };
+  };
+  topology =
+    let
+      inherit (config.lib.topology) mkConnection;
+    in
+    {
+      id = "traefik";
+      self = {
+        interfaces.eth0 = {
+          addresses = [
+            "192.168.248.10"
+          ];
+          network = "home";
+          physicalConnections = [
+            (mkConnection "pve" "vmbr0")
+          ];
+        };
+        deviceType = "nixos";
+        guestType = "nixos-container";
+        name = "Traefik";
+        parent = "pve";
+      };
+    };
+}

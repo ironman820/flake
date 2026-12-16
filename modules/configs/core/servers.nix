@@ -42,6 +42,14 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        radarr = {
+          inherit user;
+          ip = "192.168.248.123";
+          service = {
+            inherit (config.services.radarr.settings.server) port;
+            enable = true;
+          };
+        };
         rcm = {
           inherit user;
           ip = "192.168.248.121";

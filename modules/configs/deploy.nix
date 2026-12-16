@@ -21,6 +21,14 @@ in
       };
       sshUser = "ironman";
     };
+    radarr = {
+      hostname = "radarr.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.radarr;
+      };
+      sshUser = "ironman";
+    };
     rcm = {
       hostname = "rcm.home";
       profiles.system = {

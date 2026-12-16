@@ -89,6 +89,7 @@
           starship
           tealdeer
           tmux
+          inputs.tokyonight.homeManagerModules.default
         ]
       );
       home = {

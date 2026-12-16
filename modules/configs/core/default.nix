@@ -15,6 +15,7 @@
           fonts
           git
           homeManager
+          java
           localisation
           nix
           python

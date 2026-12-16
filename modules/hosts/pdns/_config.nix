@@ -7,14 +7,16 @@ in
   hardware.facter.reportPath = ./facter.json;
   ironman = {
     grub = lib.mkForce true;
-    staticIP.address = cfg.ip;
+    staticIP = {
+      address = cfg.ip;
+      nameservers = lib.mkForce [
+        "208.80.144.50"
+        "208.80.144.51"
+      ];
+    };
   };
   networking = {
     inherit (cfg) hostName;
-    nameservers = lib.mkForce [
-      "208.80.144.50"
-      "208.80.144.51"
-    ];
   };
   services.technitium-dns-server.enable = true;
 }

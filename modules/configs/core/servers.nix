@@ -38,6 +38,11 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        thingport = {
+          inherit user;
+          ip = "192.168.248.127";
+          service.enable = true;
+        };
       };
     };
 }

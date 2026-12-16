@@ -13,6 +13,14 @@ in
       };
       sshUser = "ironman";
     };
+    thingport = {
+      hostname = "thingport.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.thingport;
+      };
+      sshUser = "ironman";
+    };
     traefik = {
       hostname = "traefik.home";
       profiles.system = {

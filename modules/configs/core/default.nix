@@ -72,6 +72,7 @@
       imports = (
         with self.homeModules;
         [
+          atuin
           bash
           btop
           eza

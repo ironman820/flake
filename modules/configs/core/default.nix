@@ -74,6 +74,7 @@
         [
           atuin
           bash
+          bat
           btop
           eza
           git

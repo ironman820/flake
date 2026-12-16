@@ -138,16 +138,6 @@
               user = "royell";
             }
             // deployIdentity;
-            "pdns" = {
-              hostname = "192.168.248.2";
-              user = "ironman";
-            }
-            // deployIdentity;
-            "pdns.desk" = {
-              hostname = "192.168.20.2";
-              user = "ironman";
-            }
-            // deployIdentity;
             "preseem" = {
               hostname = "208.80.144.36";
               user = "royell";

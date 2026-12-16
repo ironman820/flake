@@ -97,6 +97,24 @@
             port = config.services.zipline.settings.CORE_PORT;
           };
         };
+        pdns = {
+          inherit user;
+          ip = "192.168.248.2";
+          service = {
+            enable = true;
+            port = 5380;
+          };
+        };
+        pdns-work = {
+          inherit user;
+          hostName = "pdns";
+          ip = "192.168.20.2";
+          service = {
+            enable = true;
+            port = 5380;
+          };
+          workServer = true;
+        };
         pass = {
           inherit user;
           ip = "192.168.248.108";
@@ -171,7 +189,7 @@
         sonarqube = {
           inherit user;
           ip = "192.168.248.107";
-          service ={
+          service = {
             enable = true;
             port = 9000;
           };

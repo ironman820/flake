@@ -20,12 +20,6 @@ in
       dynamicConfigOptions = {
         http = {
           routers = {
-            dns = {
-              inherit entryPoints tls;
-              middlewares = "secured";
-              rule = "Host(`pdns.home.niceastman.com`)";
-              service = "dns";
-            };
             nas = {
               inherit entryPoints tls;
               middlewares = "secured";
@@ -70,14 +64,6 @@ in
             };
           };
           services = {
-            dns.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.248.2:5380";
-                }
-              ];
-            };
             nas.loadBalancer = {
               passHostHeader = true;
               servers = [

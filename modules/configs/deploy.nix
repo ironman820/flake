@@ -93,6 +93,22 @@ in
       };
       sshUser = "ironman";
     };
+    pdns = {
+      hostname = "pdns.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.pdns;
+      };
+      sshUser = "ironman";
+    };
+    pdns-work = {
+      hostname = "pdns.desk";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.pdns-work;
+      };
+      sshUser = "ironman";
+    };
     prowlarr = {
       hostname = "prowlarr.home";
       profiles.system = {

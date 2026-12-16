@@ -2,6 +2,7 @@ keys:
   - &ironman age1nny857q3ujh77zved353ufzte5clv444783m6jc4xthmn43r75wqcputn0
   - &royell age1et3rsqjzt2z70vt0p8p4jcm47ms8e22um57vj5nvfpss58zwlcfsmcddrt
   - &server_bazarr age1d4kykrq6934v6l4penv3kdyxdfh0446jt4yj0gf237t03j23nyxshz72a8
+  - &server_dns age1mcssf7calvchkh8l3kv6mjd69c46znaanlmd5dqf2e3guxv0fq6s8wm27z
   - &server_flaresolverr age1gaaenhfn2hhzu74829sawspnq6nu4d9jym9zlcl7qvkhcssvcp9qfpmft7
   - &server_kcc age1l7483s84h9g66q452gs93w2upqngmnpnea69nnktsxlyz6n273ps9emtpg
   - &server_lidarr age174vcuam2uq78pwh7ae348ut6ayf9klz8hpurdm4ar8ut2pra3cjq4n53r0
@@ -24,6 +25,7 @@ keys:
   - &server_storage age19fwep37ruj6x7l86dfa74hxh3l8rqclghuzy6uegcummdl07juxq56au72
   - &server_thingport age1grmg8eu4ld44kgra2r6xxxhx2ag5dms6573jmnzwfcl29nrt99yswllcum
   - &server_traefik age1wc99wq9lztk2j8qcnej5v6gp8gfz4f0dnmzey6ncfy7yaxplr4zspnhzcs
+  - &server_work_dns age14lru46n84vakjj2mjah3ewftjt33fwr2km9g75a3lcpw8af4yawq6n6uag
   - &server_work_rcm age1snynqqye7zsryzn4mc2cndlw89v93z35naazps8anga64j8n0efshuvyz7
   - &server_work_rcm2 age1dgfxsejray5n08d9mlg65k4w0wl2kay36mfy473ha56j3v9zja4q4u2j5x
   - &server_work_traefik age1crchh6h2xt6ry7p0j5pke6xcfyyfnah096dzyg7t7s48zl0hp4zqnncwd6
@@ -34,6 +36,7 @@ creation_rules:
         - *ironman
         - *royell
         - *server_bazarr
+        - *server_dns
         - *server_flaresolverr
         - *server_kcc
         - *server_lidarr
@@ -56,6 +59,7 @@ creation_rules:
         - *server_storage
         - *server_thingport
         - *server_traefik
+        - *server_work_dns
         - *server_work_rcm
         - *server_work_rcm2
         - *server_work_traefik

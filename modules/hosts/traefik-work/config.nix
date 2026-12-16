@@ -8,13 +8,6 @@
       dynamicConfigOptions = {
         http = {
           routers = {
-            dns = {
-              entryPoints = "https";
-              middlewares = "secured";
-              rule = "Host(`pdns.desk.niceastman.com`)";
-              service = "dns";
-              tls = { };
-            };
             llama = {
               entryPoints = "https";
               middlewares = "secured";
@@ -31,15 +24,6 @@
             };
           };
           services = {
-            dns.loadBalancer = {
-              passHostHeader = true;
-              servers = [
-                {
-                  url = "http://192.168.20.2:5380";
-                }
-              ];
-              serversTransport = "insecure";
-            };
             llama.loadBalancer = {
               passHostHeader = true;
               servers = [

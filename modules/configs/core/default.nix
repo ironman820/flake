@@ -76,6 +76,7 @@
           bash
           bat
           btop
+          direnv
           eza
           git
           gpg

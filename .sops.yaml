@@ -3,6 +3,7 @@ keys:
   - &royell age1et3rsqjzt2z70vt0p8p4jcm47ms8e22um57vj5nvfpss58zwlcfsmcddrt
   - &server_lidarr age174vcuam2uq78pwh7ae348ut6ayf9klz8hpurdm4ar8ut2pra3cjq4n53r0
   - &server_musicsync age1hm0fy0ngccv6gvhzxwr80mr04fzvms8mslfruq7s0khn3gpvjg2qt89uw8
+  - &server_mybooks age19d06hye42xyd0c9l82u9p9fj8e3x9l8etlhgwy0hzgngga4qf33s9v6lhn
   - &server_mymusic age1areffwds9ahqd9m0xmgmuyj4ynmu0nmzwmzv4cvnn7pqthstr9dsfthmlw
   - &server_myshare age1mwgu99rzjp9cn22t2ty0udk5jpp2z4j9vhqluqs08yugsaxu9uus9rc2qu
   - &server_radarr age1c3cuv7etvhddy3xnycc3m5mwahntyryafn229wpemqxrtsx2qemqhyh6my
@@ -28,6 +29,7 @@ creation_rules:
         - *royell
         - *server_lidarr
         - *server_musicsync
+        - *server_mybooks
         - *server_mymusic
         - *server_myshare
         - *server_radarr

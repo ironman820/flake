@@ -21,6 +21,14 @@ in
       };
       sshUser = "ironman";
     };
+    mybooks = {
+      hostname = "mybooks";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.mybooks;
+      };
+      sshUser = "ironman";
+    };
     mymusic = {
       hostname = "mymusic";
       profiles.system = {

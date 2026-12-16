@@ -40,6 +40,15 @@
           inherit user;
           ip = "192.168.248.128";
         };
+        mybooks = {
+          inherit user;
+          ip = "192.168.248.101";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = config.services.bookorbit.environment.PORT;
+          };
+        };
         mymusic = {
           inherit user;
           ip = "192.168.248.126";

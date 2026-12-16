@@ -9,6 +9,7 @@ keys:
   - &server_sonarr age1zhumkwwdl4nkyfvnlu42xgw5m5390p2aqxsv89kx00s4hsvz4ams33zyrv
   - &server_sonarr2 age1pxvwykf6ndsz5lmlgkfwcqz9qylwhjd2vn0sagyfe32uvqkf3vzsev90lu
   - &server_sonobarr age19h2evgrdat85ahmgram4fyeleftq6kfw0ejd5whmzhuh9p6v6feqysv6q9
+  - &server_soulseek age1vh92ltwt6xctqusl5uzxsqxm39cht7c0dyh8na47dpm8gj4nje2q6tgkry
   - &server_spoolman age1knpmhuk46u9ejjecn3eg7qgzxtf9fedlfrsayg5vk4qtmh0wc9cqnh2f64
   - &server_thingport age1grmg8eu4ld44kgra2r6xxxhx2ag5dms6573jmnzwfcl29nrt99yswllcum
   - &server_traefik age1wc99wq9lztk2j8qcnej5v6gp8gfz4f0dnmzey6ncfy7yaxplr4zspnhzcs
@@ -29,6 +30,7 @@ creation_rules:
         - *server_sonarr
         - *server_sonarr2
         - *server_sonobarr
+        - *server_soulseek
         - *server_spoolman
         - *server_thingport
         - *server_traefik

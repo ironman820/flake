@@ -80,6 +80,14 @@
           };
           workServer = true;
         };
+        slsk = {
+          inherit user;
+          ip = "192.168.248.125";
+          service = {
+            inherit (config.services.slskd.settings.web) port;
+            enable = true;
+          };
+        };
         sonarqube = {
           inherit user;
           ip = "192.168.248.107";

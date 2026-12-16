@@ -48,7 +48,6 @@
               xfdashboard
               xsel
               xtitle
-              xwinmosaic
             ]
           );
           xfce.excludePackages = [

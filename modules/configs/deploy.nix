@@ -85,6 +85,14 @@ in
       };
       sshUser = "ironman";
     };
+    netbox-work = {
+      hostname = "netbox.desk";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.netbox-work;
+      };
+      sshUser = "ironman";
+    };
     pass = {
       hostname = "pass";
       profiles.system = {

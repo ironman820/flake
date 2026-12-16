@@ -80,6 +80,7 @@
           python
           sops
           ssh
+          starship
           tealdeer
           tmux
         ]

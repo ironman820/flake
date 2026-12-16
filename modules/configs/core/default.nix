@@ -11,6 +11,7 @@
         imports = with self.nixosModules; [
           bash
           boot
+          emacs
           fonts
           git
           homeManager

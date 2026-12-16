@@ -28,6 +28,14 @@
         );
       };
       config.ironman.servers = {
+        lidarr = {
+          inherit user;
+          ip = "192.168.248.113";
+          service = {
+            inherit (config.services.lidarr.settings.server) port;
+            enable = true;
+          };
+        };
         musicsync = {
           inherit user;
           ip = "192.168.248.128";

@@ -17,6 +17,7 @@
           localisation
           nix
           python
+          servers
           sops
           ssh
           topology

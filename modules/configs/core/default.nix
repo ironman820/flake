@@ -18,6 +18,7 @@
           nix
           python
           sops
+          topology
           userIronman
           userRoot
         ];

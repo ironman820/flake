@@ -38,6 +38,7 @@
       {
         imports = [
           inputs.plasma-manager.homeModules.plasma-manager
+          self.homeModules.qt
         ];
         programs = {
           kate = {

@@ -76,6 +76,14 @@
           };
           workServer = true;
         };
+        spoolman = {
+          inherit user;
+          ip = "192.168.248.105";
+          service = {
+            inherit (config.services.spoolman) port;
+            enable = true;
+          };
+        };
         thingport = {
           inherit user;
           ip = "192.168.248.127";

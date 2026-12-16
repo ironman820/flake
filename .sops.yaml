@@ -4,6 +4,7 @@ keys:
   - &server_myshare age1mwgu99rzjp9cn22t2ty0udk5jpp2z4j9vhqluqs08yugsaxu9uus9rc2qu
   - &server_rcm age16jux8c6l46y68gtvqjskc5phpa2ny7uav2ykqdgfut7c9tcr54nsg9gs5e
   - &server_rcm2 age19rvz8aelgp6fpdz2zj4v5dhehvcwwrkqp098gr7f5wdl9pwwffls0wvw90
+  - &server_spoolman age1knpmhuk46u9ejjecn3eg7qgzxtf9fedlfrsayg5vk4qtmh0wc9cqnh2f64
   - &server_thingport age1grmg8eu4ld44kgra2r6xxxhx2ag5dms6573jmnzwfcl29nrt99yswllcum
   - &server_traefik age1wc99wq9lztk2j8qcnej5v6gp8gfz4f0dnmzey6ncfy7yaxplr4zspnhzcs
   - &server_work_rcm age1snynqqye7zsryzn4mc2cndlw89v93z35naazps8anga64j8n0efshuvyz7
@@ -18,6 +19,7 @@ creation_rules:
         - *server_myshare
         - *server_rcm
         - *server_rcm2
+        - *server_spoolman
         - *server_thingport
         - *server_traefik
         - *server_work_rcm

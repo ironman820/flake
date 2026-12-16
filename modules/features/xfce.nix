@@ -54,6 +54,7 @@
             pkgs.xfce4-terminal
           ];
         };
+        ironman.xfce = true;
         programs.dconf.enable = true;
         security.pam.services.gdm.enableGnomeKeyring = true;
         services = {
@@ -69,6 +70,9 @@
               };
               xterm.enable = false;
             };
+            displayManager.lightdm.extraSeatDefaults = ''
+              user-session=xfce
+            '';
             excludePackages = [ pkgs.xterm ];
           };
         };

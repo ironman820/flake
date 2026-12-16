@@ -69,6 +69,7 @@
           };
           workstation = mkEnableOption "Is this system a workstation?";
           workWorkstation = mkEnableOption "If this machine is a work workstation.";
+          xfce = mkEnableOption "Load XFCE home module?";
         };
         config =
           let
@@ -123,6 +124,7 @@
           sync
           workstation
           workWorkstation
+          xfce
           ;
       in
       {
@@ -179,6 +181,14 @@
           if sync then
             [
               self.homeModules.syncthing
+            ]
+          else
+            [ ]
+        )
+        ++ (
+          if xfce then
+            [
+              self.homeModules.xfce
             ]
           else
             [ ]

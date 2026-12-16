@@ -5,6 +5,14 @@ let
 in
 {
   flake.deploy.nodes = {
+    musicsync = {
+      hostname = "musicsync.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.musicsync;
+      };
+      sshUser = "ironman";
+    };
     myshare = {
       hostname = "myshare";
       profiles.system = {

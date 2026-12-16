@@ -28,6 +28,10 @@
         );
       };
       config.ironman.servers = {
+        musicsync = {
+          inherit user;
+          ip = "192.168.248.128";
+        };
         myshare = {
           inherit user;
           ip = "192.168.248.103";

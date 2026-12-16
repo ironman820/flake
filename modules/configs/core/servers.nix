@@ -76,6 +76,14 @@
           };
           workServer = true;
         };
+        sonarqube = {
+          inherit user;
+          ip = "192.168.248.107";
+          service ={
+            enable = true;
+            port = 9000;
+          };
+        };
         sonarr = {
           inherit user;
           ip = "192.168.248.109";

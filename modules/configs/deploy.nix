@@ -45,6 +45,14 @@ in
       };
       sshUser = "ironman";
     };
+    sonarqube = {
+      hostname = "sonarqube.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.sonarqube;
+      };
+      sshUser = "ironman";
+    };
     sonarr = {
       hostname = "sonarr.home";
       profiles.system = {

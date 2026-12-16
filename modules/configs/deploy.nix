@@ -29,6 +29,14 @@ in
       };
       sshUser = "ironman";
     };
+    llama-work = {
+      hostname = "llama-work";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.llama-work;
+      };
+      sshUser = "ironman";
+    };
     lidarr = {
       hostname = "lidarr.home";
       profiles.system = {

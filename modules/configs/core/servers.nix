@@ -76,6 +76,14 @@
           };
           workServer = true;
         };
+        sonobarr = {
+          inherit user;
+          ip = "192.168.248.117";
+          service = {
+            enable = true;
+            port = 5000;
+          };
+        };
         spoolman = {
           inherit user;
           ip = "192.168.248.105";

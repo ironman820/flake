@@ -45,6 +45,14 @@ in
       };
       sshUser = "ironman";
     };
+    sonobarr = {
+      hostname = "sonobarr.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.sonobarr;
+      };
+      sshUser = "ironman";
+    };
     spoolman = {
       hostname = "spoolman.home";
       profiles.system = {

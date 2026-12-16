@@ -32,6 +32,15 @@
           inherit user;
           ip = "192.168.248.128";
         };
+        mymusic = {
+          inherit user;
+          ip = "192.168.248.126";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = config.services.navidrome.settings.Port;
+          };
+        };
         myshare = {
           inherit user;
           ip = "192.168.248.103";

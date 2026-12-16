@@ -13,6 +13,14 @@ in
       };
       sshUser = "ironman";
     };
+    mymusic = {
+      hostname = "mymusic";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.mymusic;
+      };
+      sshUser = "ironman";
+    };
     myshare = {
       hostname = "myshare";
       profiles.system = {

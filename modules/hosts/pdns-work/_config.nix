@@ -11,6 +11,10 @@ in
   };
   networking = {
     inherit (cfg) hostName;
+    nameservers = lib.mkForce [
+      "208.80.144.50"
+      "208.80.144.51"
+    ];
   };
   services.technitium-dns-server.enable = true;
 }

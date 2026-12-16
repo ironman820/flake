@@ -28,6 +28,14 @@
         );
       };
       config.ironman.servers = {
+        bazarr = {
+          inherit user;
+          ip = "192.168.248.120";
+          service = {
+            inherit (config.services.bazarr.settings.general) port;
+            enable = true;
+          };
+        };
         kcc = {
           inherit user;
           ip = "192.168.248.124";

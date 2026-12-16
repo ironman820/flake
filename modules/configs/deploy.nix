@@ -5,6 +5,14 @@ let
 in
 {
   flake.deploy.nodes = {
+    bazarr = {
+      hostname = "bazarr.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.bazarr;
+      };
+      sshUser = "ironman";
+    };
     kcc = {
       hostname = "kcc.home";
       profiles.system = {

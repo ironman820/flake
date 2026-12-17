@@ -31,6 +31,12 @@
           config = {
             bars = [ ];
             keybindings = lib.mkOptionDefault {
+              "${mod}+0" = null;
+              "${mod}+6" = null;
+              "${mod}+7" = null;
+              "${mod}+8" = null;
+              "${mod}+9" = null;
+              "${mod}+e" = "exec thunar";
               "${mod}+h" = "focus left";
               "${mod}+i" = "mode resize";
               "${mod}+j" = "focus down";
@@ -43,6 +49,11 @@
               "${mod}+Left" = null;
               "${mod}+Right" = null;
               "${mod}+Up" = null;
+              "${mod}+Shift+0" = null;
+              "${mod}+Shift+6" = null;
+              "${mod}+Shift+7" = null;
+              "${mod}+Shift+8" = null;
+              "${mod}+Shift+9" = null;
               "${mod}+Shift+e" = null;
               "${mod}+Shift+h" = "move left";
               "${mod}+Shift+j" = "move down";

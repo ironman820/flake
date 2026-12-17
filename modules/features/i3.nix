@@ -38,7 +38,7 @@
               "${mod}+Shift+j" = "move down";
               "${mod}+Shift+k" = "move up";
               "${mod}+Shift+l" = "move right";
-              "${mod}+Shift+q" = "exec xfce4-session-logout";
+              "${mod}+Shift+q" = "exec rpowermenu";
               "${mod}+Shift+Down" = null;
               "${mod}+Shift+Left" = null;
               "${mod}+Shift+Right" = null;

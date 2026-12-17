@@ -5,8 +5,7 @@
 }:
 {
   flake.nixosModules.plymouth = moduleWithSystem (
-    perSystem@{ self', ... }:
-    { config, lib, ... }: {
+    perSystem@{ self', ... }: { config, lib, ... }: {
       boot.plymouth = {
         enable = lib.mkDefault config.ironman.grub;
         theme = "WindozeXP";
@@ -34,6 +33,10 @@
           mkdir -p $out/share/plymouth/themes
           cp -r WindozeXP $out/share/plymouth/themes/
           runHook postInstall
+        '';
+
+        postInstall = ''
+          substituteInPlace $out/share/plymouth/themes/WindozeXP/WindozeXP.plymouth --replace-fail "/usr" "$out"
         '';
 
         dontFixup = true;

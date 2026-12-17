@@ -1,4 +1,6 @@
 {
+  inputs,
+  moduleWithSystem,
   self,
   ...
 }:
@@ -8,8 +10,14 @@
       ironman.i3 = true;
       services.xserver.windowManager.i3.enable = true;
     };
-    homeModules.i3 =
-      { config, lib, osConfig, ... }:
+    homeModules.i3 = moduleWithSystem (
+      perSystem@{ self', ... }:
+      {
+        config,
+        lib,
+        osConfig,
+        ...
+      }:
       let
         cfg = osConfig.ironman;
         mod = config.xsession.windowManager.i3.config.modifier;
@@ -30,6 +38,13 @@
           enable = true;
           config = {
             bars = [ ];
+            focus.followMouse = false;
+            gaps = {
+              inner = 10;
+              outer = 5;
+              smartBorders = "on";
+              smartGaps = "on";
+            };
             keybindings = lib.mkOptionDefault {
               "${mod}+0" = null;
               "${mod}+6" = null;
@@ -48,6 +63,7 @@
               "${mod}+Down" = null;
               "${mod}+Left" = null;
               "${mod}+Right" = null;
+              "${mod}+Tab" = "exec --no-startup-id ${self'.packages.i3-master-stack}/bin/swapper";
               "${mod}+Up" = null;
               "${mod}+Shift+0" = null;
               "${mod}+Shift+6" = null;
@@ -67,14 +83,62 @@
             };
             modifier = "Mod4";
             startup = [
-              # {
-              #   command = "xfce4-panel";
-              #   notification = false;
-              # }
+              {
+                command = "${self'.packages.i3-master-stack}/bin/master-stack";
+                notification = false;
+              }
             ];
-            terminal = "ghostty";
+            terminal = "ghostty --gtk-single-instance=true";
+            window = {
+              border = 2;
+              titlebar = false;
+            };
           };
         };
-      };
+      }
+    );
   };
+  perSystem =
+    {
+      # config,
+      # inputs',
+      pkgs,
+      # system,
+      ...
+    }:
+    {
+      packages.i3-master-stack =
+        with pkgs.python3Packages;
+        buildPythonPackage rec {
+          name = "i3-master-stack";
+          src = inputs.i3-master-stack;
+          build-system = [
+            setuptools
+          ];
+          preBuild = ''
+            cat > setup.py << EOF
+            from setuptools import setup
+
+            install_requires = [ "i3ipc" ]
+
+            setup(
+              name='i3-master-stack',
+              #packages=['someprogram'],
+              version='0.1.0',
+              #author='...',
+              #description='...',
+              install_requires=install_requires,
+              scripts=[
+                'master-stack',
+                'swapper',
+              ],
+            )
+            EOF
+          '';
+          propagatedBuildInputs = [
+            i3ipc
+          ];
+          pyproject = true;
+        };
+    };
 }

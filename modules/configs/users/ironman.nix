@@ -15,7 +15,12 @@
       }:
       let
         inherit (lib) mkEnableOption mkOption;
-        inherit (lib.types) bool package str;
+        inherit (lib.types)
+          nullOr
+          package
+          str
+          submodule
+          ;
       in
       {
         imports = with self.nixosModules; [
@@ -23,9 +28,23 @@
         ];
         options.ironman = {
           browser = mkOption {
-            default = inputs'.zen-browser.packages.default;
-            description = "Default browser to open with launchers";
-            type = package;
+            default = {
+              executable = "zen";
+              package = inputs'.zen-browser.packages.default;
+            };
+            description = "Default browser";
+            type = nullOr (submodule {
+              options = {
+                executable = mkOption {
+                  description = "Name of the program to run";
+                  type = str;
+                };
+                package = mkOption {
+                  description = "Package for the browser";
+                  type = package;
+                };
+              };
+            });
           };
           emacs = mkEnableOption "Install the home emacs module";
           i3 = mkEnableOption "Enable i3 home config";

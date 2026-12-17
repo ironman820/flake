@@ -1,6 +1,5 @@
-{ moduleWithSystem, ... }: {
-  flake.nixosModules.guiApps = moduleWithSystem (
-    perSystem@{ inputs', ... }:
+{
+  flake.nixosModules.guiApps =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
@@ -11,8 +10,6 @@
         remmina
         udiskie
         vlc
-        # Zen Browser
-        inputs'.zen-browser.packages.default
       ];
       programs = {
         appimage = {
@@ -25,6 +22,5 @@
         enable = true;
         xdgOpenUsePortal = true;
       };
-    }
-  );
+    };
 }

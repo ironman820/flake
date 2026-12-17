@@ -197,6 +197,22 @@
         "type": "github"
       }
     },
+    "mintxp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760815918,
+        "narHash": "sha256-nUVrIDMqKmlp8fmxQgn8QlrkH1r6UbO2A5kgrHRlENU=",
+        "owner": "Kubays120",
+        "repo": "MintXP",
+        "rev": "6d5022ce0a61c24d2c6f27ed127e07f74a5a54a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kubays120",
+        "repo": "MintXP",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -420,6 +436,7 @@
         "import-tree": "import-tree",
         "material-black-colors-desktop": "material-black-colors-desktop",
         "material-black-colors-icons": "material-black-colors-icons",
+        "mintxp": "mintxp",
         "nix-flatpak": "nix-flatpak",
         "nix-topology": "nix-topology",
         "nixpkgs": "nixpkgs",

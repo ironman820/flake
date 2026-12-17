@@ -89,10 +89,10 @@
               gtk.enable = mkIf cfg.enable false;
               web = {
                 enable = mkDefault true;
-                theme = {
-                  name = "WelcomeXP";
-                  package = self'.packages.web-greeter-welcomexp;
-                };
+                # theme = {
+                #   name = "WelcomeXP";
+                #   package = self'.packages.web-greeter-welcomexp;
+                # };
               };
             };
           };

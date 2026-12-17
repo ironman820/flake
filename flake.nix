@@ -32,6 +32,10 @@
       flake = false;
       url = "github:/rtlewis88/rtl88-Themes/material-black-COLORS";
     };
+    mintxp = {
+      flake = false;
+      url = "github:Kubays120/MintXP";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-topology = {
       url = "github:oddlama/nix-topology";

@@ -21,8 +21,8 @@
         package = self'.packages.material-black-colors-icons;
       };
       theme = {
-        name = "Material-Black-Cherry";
-        package = self'.packages.material-black-colors-desktop;
+        name = "Windows XP Royale Dark";
+        package = self'.packages.mintxp-themes;
       };
     in
     {
@@ -76,7 +76,7 @@
 
           meta = {
             description = "Material Black Colors Desktop";
-            homepage = "https://github.com/rtlewis1/tree/GTK/Material-Black-Colors-Desktop";
+            homepage = "https://github.com/rtlewis1/GTK/tree/Material-Black-Colors-Desktop";
             maintainers = [ ];
             platforms = lib.platforms.all;
             license = with lib.licenses; [
@@ -104,6 +104,31 @@
           meta = {
             description = "Material Black Colors Icons";
             homepage = "https://github.com/rtlewis1/tree/rtl88-Themes/material-black-COLORS";
+            maintainers = [ ];
+            platforms = lib.platforms.all;
+            license = with lib.licenses; [
+              gpl3Plus
+              mit
+            ];
+          };
+        };
+        mintxp-themes = pkgs.stdenvNoCC.mkDerivation {
+          pname = "mintxp-themes";
+          version = "0-unstable-2025-10-18";
+
+          src = inputs.mintxp;
+          installPhase = ''
+            runHook preInstall
+            mkdir -p $out/share/themes
+            cp -r Theme/.themes/* $out/share/themes/
+            runHook postInstall
+          '';
+
+          dontFixup = true;
+
+          meta = {
+            description = "MintXP Themes";
+            homepage = "https://github.com/Kubays120/MintXP/";
             maintainers = [ ];
             platforms = lib.platforms.all;
             license = with lib.licenses; [

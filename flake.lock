@@ -148,6 +148,22 @@
         "type": "github"
       }
     },
+    "i3-master-stack": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1654607924,
+        "narHash": "sha256-5G5VVsYxrG/M2W6nBYSAPHB6o4VetxVleKr56LZS3WY=",
+        "owner": "Julynx",
+        "repo": "i3-master-stack",
+        "rev": "62c328e5b7ca01e4a4c8e72bd4f7e8a7213eafd0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Julynx",
+        "repo": "i3-master-stack",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -433,6 +449,7 @@
         "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "i3-master-stack": "i3-master-stack",
         "import-tree": "import-tree",
         "material-black-colors-desktop": "material-black-colors-desktop",
         "material-black-colors-icons": "material-black-colors-icons",

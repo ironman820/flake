@@ -242,8 +242,13 @@
         ##### WORK SERVERS #####
         cbrs = {
           user = "royell";
-          ip = "208.80.144.45";
+          ip = "cbrs.royell.org";
           service.name = "cbrs.royell.org";
+        };
+        pay = {
+          user = "royell";
+          ip = "pay.royell.net";
+          service.name = "pay.royell.net";
         };
       };
     };

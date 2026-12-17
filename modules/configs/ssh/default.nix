@@ -133,11 +133,6 @@
               user = "royell";
             }
             // deployIdentity;
-            "pay" = {
-              hostname = "pay.royell.net";
-              user = "royell";
-            }
-            // deployIdentity;
             "preseem" = {
               hostname = "208.80.144.36";
               user = "royell";

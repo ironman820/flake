@@ -14,39 +14,27 @@
         size = 36;
       };
       extraConfig.Settings = ''
-        gtk-application-prefer-dark-theme=1
+        gtk-application-prefer-dark-theme=0
       '';
       iconTheme = {
         name = "Material-Black-Cherry-Numix";
         package = self'.packages.material-black-colors-icons;
       };
       theme = {
-        name = "Windows XP Royale Dark";
+        name = "Windows XP Royale";
         package = self'.packages.mintxp-themes;
       };
     in
     {
       gtk = {
-        inherit cursorTheme iconTheme;
+        inherit cursorTheme iconTheme theme;
         enable = true;
-        colorScheme = "dark";
+        colorScheme = "light";
         gtk3 = {
-          inherit
-            cursorTheme
-            extraConfig
-            iconTheme
-            theme
-            ;
-          enable = true;
+          inherit extraConfig;
         };
         gtk4 = {
-          inherit
-            cursorTheme
-            extraConfig
-            iconTheme
-            theme
-            ;
-          enable = true;
+          inherit extraConfig theme;
         };
       };
     }

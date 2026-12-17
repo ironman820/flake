@@ -30,6 +30,7 @@
               "${mod}+l" = "focus right";
               "${mod}+q" = "kill";
               "${mod}+r" = "exec rofi -show drun";
+              "${mod}+w" = "exec zen";
               "${mod}+Down" = null;
               "${mod}+Left" = null;
               "${mod}+Right" = null;

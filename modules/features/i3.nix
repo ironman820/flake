@@ -9,8 +9,9 @@
       services.xserver.windowManager.i3.enable = true;
     };
     homeModules.i3 =
-      { config, lib, ... }:
+      { config, lib, osConfig, ... }:
       let
+        cfg = osConfig.ironman;
         mod = config.xsession.windowManager.i3.config.modifier;
       in
       {
@@ -18,6 +19,13 @@
           picom
           rofi
         ];
+        home.packages =
+          if (isNull cfg.browser) then
+            [ ]
+          else
+            [
+              cfg.browser.package
+            ];
         xsession.windowManager.i3 = {
           enable = true;
           config = {
@@ -30,7 +38,7 @@
               "${mod}+l" = "focus right";
               "${mod}+q" = "kill";
               "${mod}+r" = "exec rofi -show drun";
-              "${mod}+w" = "exec zen";
+              "${mod}+w" = if (isNull cfg.browser) then null else "exec ${cfg.browser.executable}";
               "${mod}+Down" = null;
               "${mod}+Left" = null;
               "${mod}+Right" = null;

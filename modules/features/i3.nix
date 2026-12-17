@@ -14,8 +14,9 @@
         mod = config.xsession.windowManager.i3.config.modifier;
       in
       {
-        imports = [
-          self.homeModules.rofi
+        imports = with self.homeModules; [
+          picom
+          rofi
         ];
         xsession.windowManager.i3 = {
           enable = true;

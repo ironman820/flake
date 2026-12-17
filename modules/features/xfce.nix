@@ -5,6 +5,7 @@
       { pkgs, ... }:
       {
         imports = with self.nixosModules; [
+          i3
           lightdm
           thunar
         ];
@@ -59,7 +60,7 @@
         security.pam.services.gdm.enableGnomeKeyring = true;
         services = {
           blueman.enable = true;
-          displayManager.defaultSession = "xfce";
+          displayManager.defaultSession = "xfce+i3";
           gnome.gnome-keyring.enable = true;
           xserver = {
             enable = true;
@@ -67,12 +68,11 @@
               xfce = {
                 enable = true;
                 enableScreensaver = false;
+                enableXfwm = false;
+                noDesktop = true;
               };
               xterm.enable = false;
             };
-            displayManager.lightdm.extraSeatDefaults = ''
-              user-session=xfce
-            '';
             excludePackages = [ pkgs.xterm ];
           };
         };
@@ -81,25 +81,19 @@
         ];
       }
     );
-    homeModules.xfce =
-      { config, ... }:
-      {
-        imports = [
-          self.homeModules.gtk
-        ];
-        xfconf = {
-          enable = true;
-          settings = {
-            keyboards."Default/Numlock" = false;
-            xfce4-desktop = {
-              "backdrop/screen0/monitoreDP-1/workspace0/backdrop-cycle-enable" = true;
-              "backdrop/screen0/monitoreDP-1/workspace0/backdrop-cycle-random-order" = true;
-              "backdrop/screen0/monitoreDP-1/workspace0/backdrop-cycle-timer" = 5;
-              "backdrop/screen0/monitoreDP-1/workspace0/last-image" =
-                "${config.home.homeDirectory}/Wallpapers/voidbringer.png";
-            };
+    homeModules.xfce = {
+      imports = [
+        self.homeModules.gtk
+      ];
+      xfconf = {
+        enable = true;
+        settings = {
+          keyboards."Default/Numlock" = false;
+          xfce4-keyboard-shortcuts = {
+            "commands/custom/override" = true;
           };
         };
       };
+    };
   };
 }

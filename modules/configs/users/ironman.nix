@@ -28,6 +28,7 @@
             type = package;
           };
           emacs = mkEnableOption "Install the home emacs module";
+          i3 = mkEnableOption "Enable i3 home config";
           irc = mkEnableOption "Install an IRC client";
           kineticwe = mkEnableOption "Using Kinetic Window Environment";
           laptop = mkEnableOption "Is this system a laptop?";
@@ -118,6 +119,7 @@
         inherit (lib) mkIf mkOption types;
         inherit (osConfig.ironman)
           emacs
+          i3
           irc
           netbook
           plasma
@@ -165,6 +167,14 @@
           if emacs then
             [
               self.homeModules.emacs
+            ]
+          else
+            [ ]
+        )
+        ++ (
+          if i3 then
+            [
+              self.homeModules.i3
             ]
           else
             [ ]

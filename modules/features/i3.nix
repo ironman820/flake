@@ -1,0 +1,59 @@
+{
+  self,
+  ...
+}:
+{
+  flake = {
+    nixosModules.i3 = {
+      ironman.i3 = true;
+      services.xserver.windowManager.i3.enable = true;
+    };
+    homeModules.i3 =
+      { config, lib, ... }:
+      let
+        mod = config.xsession.windowManager.i3.config.modifier;
+      in
+      {
+        imports = [
+          self.homeModules.rofi
+        ];
+        xsession.windowManager.i3 = {
+          enable = true;
+          config = {
+            bars = [ ];
+            keybindings = lib.mkOptionDefault {
+              "${mod}+h" = "focus left";
+              "${mod}+i" = "mode resize";
+              "${mod}+j" = "focus down";
+              "${mod}+k" = "focus up";
+              "${mod}+l" = "focus right";
+              "${mod}+q" = "kill";
+              "${mod}+r" = "exec rofi -show drun";
+              "${mod}+Down" = null;
+              "${mod}+Left" = null;
+              "${mod}+Right" = null;
+              "${mod}+Up" = null;
+              "${mod}+Shift+e" = null;
+              "${mod}+Shift+h" = "move left";
+              "${mod}+Shift+j" = "move down";
+              "${mod}+Shift+k" = "move up";
+              "${mod}+Shift+l" = "move right";
+              "${mod}+Shift+q" = "exec xfce4-session-logout";
+              "${mod}+Shift+Down" = null;
+              "${mod}+Shift+Left" = null;
+              "${mod}+Shift+Right" = null;
+              "${mod}+Shift+Up" = null;
+            };
+            modifier = "Mod4";
+            startup = [
+              # {
+              #   command = "xfce4-panel";
+              #   notification = false;
+              # }
+            ];
+            terminal = "ghostty";
+          };
+        };
+      };
+  };
+}

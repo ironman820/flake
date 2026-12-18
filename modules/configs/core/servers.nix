@@ -250,6 +250,11 @@
           ip = "pay.royell.net";
           service.name = "pay.royell.net";
         };
+        stalwart = {
+          user = "royell";
+          ip = "mail.rcifiber.com";
+          service.name = "mail.rcifiber.com";
+        };
       };
     };
 }

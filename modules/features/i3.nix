@@ -80,6 +80,7 @@
               "${mod}+Shift+Left" = null;
               "${mod}+Shift+Right" = null;
               "${mod}+Shift+Up" = null;
+              "Print" = "exec xfce4-screenshooter";
             };
             modifier = "Mod4";
             startup = [

@@ -24,6 +24,7 @@
       in
       {
         imports = with self.homeModules; [
+          lf
           picom
           rofi
         ];

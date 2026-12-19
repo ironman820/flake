@@ -16,6 +16,7 @@
         config,
         lib,
         osConfig,
+        pkgs,
         ...
       }:
       let
@@ -35,6 +36,22 @@
             [
               cfg.browser.package
             ];
+        systemd.user = {
+          services.fehwalls = {
+            Unit.Description = "Rotate the wallpaper background";
+            Service = {
+              Type = "oneshot";
+              ExecStart = "${lib.getExe pkgs.feh} ${config.home.homeDirectory}/Wallpapers --recursive --randomize --bg-fill";
+            };
+          };
+          timers.fehwalls = {
+            Unit.Description = "Automatically rotate wallpapers";
+            Timer = {
+              OnUnitActiveSec = "1min";
+            };
+            Install.WantedBy = [ "timers.target" ];
+          };
+        };
         xsession.windowManager.i3 = {
           enable = true;
           config = {
@@ -87,6 +104,11 @@
             startup = [
               {
                 command = "${self'.packages.i3-master-stack}/bin/master-stack";
+                notification = false;
+              }
+              {
+                always = true;
+                command = "~/.fehbg";
                 notification = false;
               }
             ];

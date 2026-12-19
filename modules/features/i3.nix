@@ -29,13 +29,17 @@
           picom
           rofi
         ];
-        home.packages =
+        home.packages = [
+          self'.packages.i3-layouts
+        ]
+        ++ (
           if (isNull cfg.browser) then
             [ ]
           else
             [
               cfg.browser.package
-            ];
+            ]
+        );
         systemd.user = {
           services.fehwalls = {
             Unit.Description = "Rotate the wallpaper background";
@@ -69,19 +73,22 @@
               "${mod}+7" = null;
               "${mod}+8" = null;
               "${mod}+9" = null;
+              "${mod}+c" = "exec rofi -show calc";
               "${mod}+e" = "exec thunar";
               "${mod}+h" = "focus left";
               "${mod}+i" = "mode resize";
               "${mod}+j" = "focus down";
               "${mod}+k" = "focus up";
               "${mod}+l" = "focus right";
+              "${mod}+o" = "mode layout";
               "${mod}+q" = "kill";
               "${mod}+r" = "exec rofi -show drun";
+              "${mod}+s" = null;
+              "${mod}+v" = null;
               "${mod}+w" = if (isNull cfg.browser) then null else "exec ${cfg.browser.executable}";
               "${mod}+Down" = null;
               "${mod}+Left" = null;
               "${mod}+Right" = null;
-              "${mod}+Tab" = "exec --no-startup-id ${self'.packages.i3-master-stack}/bin/swapper";
               "${mod}+Up" = null;
               "${mod}+Shift+0" = null;
               "${mod}+Shift+6" = null;
@@ -89,10 +96,10 @@
               "${mod}+Shift+8" = null;
               "${mod}+Shift+9" = null;
               "${mod}+Shift+e" = null;
-              "${mod}+Shift+h" = "move left";
-              "${mod}+Shift+j" = "move down";
-              "${mod}+Shift+k" = "move up";
-              "${mod}+Shift+l" = "move right";
+              "${mod}+Shift+h" = "exec i3l move left";
+              "${mod}+Shift+j" = "exec i3l move down";
+              "${mod}+Shift+k" = "exec i3l move up";
+              "${mod}+Shift+l" = "exec i3l move right";
               "${mod}+Shift+q" = "exec rpowermenu";
               "${mod}+Shift+Down" = null;
               "${mod}+Shift+Left" = null;
@@ -100,10 +107,19 @@
               "${mod}+Shift+Up" = null;
               "Print" = "exec xfce4-screenshooter";
             };
+            modes = lib.mkOptionDefault {
+              layout = {
+                Escape = "mode default";
+                Return = "mode default";
+                a = "exec i3l autosplit; mode default";
+                m = "exec i3l vstack 0.5; mode default";
+                s = "exec i3l none; layout stacked; mode default";
+              };
+            };
             modifier = "Mod4";
             startup = [
               {
-                command = "${self'.packages.i3-master-stack}/bin/master-stack";
+                command = "i3-layouts";
                 notification = false;
               }
               {
@@ -131,38 +147,63 @@
       ...
     }:
     {
-      packages.i3-master-stack =
-        with pkgs.python3Packages;
-        buildPythonPackage rec {
-          name = "i3-master-stack";
-          src = inputs.i3-master-stack;
-          build-system = [
-            setuptools
-          ];
-          preBuild = ''
-            cat > setup.py << EOF
-            from setuptools import setup
+      packages = {
+        i3-layouts =
+          with pkgs.python3Packages;
+          buildPythonPackage (finalAttrs: {
+            pname = "i3-layouts-fixed";
+            version = "0.13.3";
+            pyproject = true;
 
-            install_requires = [ "i3ipc" ]
+            src = fetchPypi {
+              inherit (finalAttrs) pname version;
+              hash = "sha256-GGjLocAR9a75aXCQu+0zONyrg+CDhlX8sYF9VQkwrBM=";
+            };
 
-            setup(
-              name='i3-master-stack',
-              #packages=['someprogram'],
-              version='0.1.0',
-              #author='...',
-              #description='...',
-              install_requires=install_requires,
-              scripts=[
-                'master-stack',
-                'swapper',
-              ],
-            )
-            EOF
-          '';
-          propagatedBuildInputs = [
-            i3ipc
-          ];
-          pyproject = true;
-        };
+            build-system = [
+              setuptools
+            ];
+
+            dependencies = [
+              i3ipc
+              pkgs.xdotool
+            ];
+
+            doCheck = false;
+          });
+        i3-master-stack =
+          with pkgs.python3Packages;
+          buildPythonPackage rec {
+            name = "i3-master-stack";
+            src = inputs.i3-master-stack;
+            build-system = [
+              setuptools
+            ];
+            preBuild = ''
+              cat > setup.py << EOF
+              from setuptools import setup
+
+              install_requires = [ "i3ipc" ]
+
+              setup(
+                name='i3-master-stack',
+                #packages=['someprogram'],
+                version='0.1.0',
+                #author='...',
+                #description='...',
+                install_requires=install_requires,
+                scripts=[
+                  'master-stack',
+                  'swapper',
+                ],
+              )
+              EOF
+            '';
+            propagatedBuildInputs = [
+              i3ipc
+            ];
+            pyproject = true;
+          };
+      };
     };
 }

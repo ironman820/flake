@@ -16,6 +16,7 @@
           environmentFile = config.sops.secrets.slskd_env.path;
           incomplete = "${dlFolder}/incomplete";
           shares = [
+            "/data/books"
             "/data/music"
           ];
         };

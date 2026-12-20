@@ -9,7 +9,6 @@
         str
         ;
       cfg = config.ironman.slsk;
-      srv = config.ironman.servers.slsk;
       userName = config.ironman.user.name;
     in
     {
@@ -44,7 +43,6 @@
               };
               flags.force_share_scan = true;
               shares.directories = cfg.shares;
-              soulseek.listen_port = srv.service.port;
             };
             user = userName;
           };

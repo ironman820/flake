@@ -207,7 +207,7 @@ in
       sshUser = "ironman";
     };
     soulseek = {
-      hostname = "soulseek.home";
+      hostname = "slsk.home";
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.soulseek;

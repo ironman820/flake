@@ -54,6 +54,7 @@
                 };
                 order = "alphabetic";
                 paused = true;
+                type = "receiveonly";
               };
               "/home/${name}/Deck Sync" = {
                 id = "oz0sn-2p90q";

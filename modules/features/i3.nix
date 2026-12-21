@@ -49,8 +49,14 @@
             };
           };
           timers.fehwalls = {
-            Unit.Description = "Automatically rotate wallpapers";
+            Unit = {
+              After = [
+                "picom.service"
+              ];
+              Description = "Automatically rotate wallpapers";
+            };
             Timer = {
+              OnBootSec = "30";
               OnUnitActiveSec = "1min";
             };
             Install.WantedBy = [ "timers.target" ];

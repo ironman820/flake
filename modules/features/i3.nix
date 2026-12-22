@@ -25,11 +25,13 @@
       in
       {
         imports = with self.homeModules; [
+          betterlockscreen
           lf
           picom
           rofi
         ];
         home.packages = [
+          (pkgs.betterlockscreen.overrideAttrs { withDunst = false; })
           self'.packages.i3-layouts
         ]
         ++ (
@@ -107,6 +109,7 @@
               "${mod}+Shift+k" = "exec i3l move up";
               "${mod}+Shift+l" = "exec i3l move right";
               "${mod}+Shift+q" = "exec rpowermenu";
+              "${mod}+Shift+x" = "exec betterlockscreen -l --off 30";
               "${mod}+Shift+Down" = null;
               "${mod}+Shift+Left" = null;
               "${mod}+Shift+Right" = null;
@@ -130,7 +133,7 @@
               }
               {
                 always = true;
-                command = "~/.fehbg";
+                command = "betterlockscreen -u ~/Wallpapers";
                 notification = false;
               }
             ];

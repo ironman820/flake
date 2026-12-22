@@ -32,7 +32,6 @@
         ];
         home.packages = [
           (pkgs.betterlockscreen.overrideAttrs { withDunst = false; })
-          self'.packages.i3-layouts
         ]
         ++ (
           if (isNull cfg.browser) then
@@ -88,6 +87,7 @@
               "${mod}+j" = "focus down";
               "${mod}+k" = "focus up";
               "${mod}+l" = "focus right";
+              "${mod}+m" = "fullscreen toggle";
               "${mod}+o" = "mode layout";
               "${mod}+q" = "kill";
               "${mod}+r" = "exec rofi -show drun";
@@ -104,15 +104,17 @@
               "${mod}+Shift+8" = null;
               "${mod}+Shift+9" = null;
               "${mod}+Shift+e" = null;
-              "${mod}+Shift+h" = "exec i3l move left";
-              "${mod}+Shift+j" = "exec i3l move down";
-              "${mod}+Shift+k" = "exec i3l move up";
-              "${mod}+Shift+l" = "exec i3l move right";
+              "${mod}+Shift+f" = "floating toggle";
+              "${mod}+Shift+h" = "move left";
+              "${mod}+Shift+j" = "move down";
+              "${mod}+Shift+k" = "move up";
+              "${mod}+Shift+l" = "move right";
               "${mod}+Shift+q" = "exec rpowermenu";
               "${mod}+Shift+x" = "exec betterlockscreen -l --off 30";
               "${mod}+Shift+Down" = null;
               "${mod}+Shift+Left" = null;
               "${mod}+Shift+Right" = null;
+              "${mod}+Shift+Space" = null;
               "${mod}+Shift+Up" = null;
               "Print" = "exec xfce4-screenshooter";
             };
@@ -120,17 +122,12 @@
               layout = {
                 Escape = "mode default";
                 Return = "mode default";
-                a = "exec i3l autosplit; mode default";
-                m = "exec i3l vstack 0.5; mode default";
-                s = "exec i3l none; layout stacked; mode default";
+                m = "layout toggle split; mode default";
+                s = "layout tabbed; mode default";
               };
             };
             modifier = "Mod4";
             startup = [
-              {
-                command = "i3-layouts";
-                notification = false;
-              }
               {
                 always = true;
                 command = "betterlockscreen -u ~/Wallpapers";
@@ -157,62 +154,6 @@
     }:
     {
       packages = {
-        i3-layouts =
-          with pkgs.python3Packages;
-          buildPythonPackage (finalAttrs: {
-            pname = "i3-layouts-fixed";
-            version = "0.13.3";
-            pyproject = true;
-
-            src = fetchPypi {
-              inherit (finalAttrs) pname version;
-              hash = "sha256-GGjLocAR9a75aXCQu+0zONyrg+CDhlX8sYF9VQkwrBM=";
-            };
-
-            build-system = [
-              setuptools
-            ];
-
-            dependencies = [
-              i3ipc
-              pkgs.xdotool
-            ];
-
-            doCheck = false;
-          });
-        i3-master-stack =
-          with pkgs.python3Packages;
-          buildPythonPackage rec {
-            name = "i3-master-stack";
-            src = inputs.i3-master-stack;
-            build-system = [
-              setuptools
-            ];
-            preBuild = ''
-              cat > setup.py << EOF
-              from setuptools import setup
-
-              install_requires = [ "i3ipc" ]
-
-              setup(
-                name='i3-master-stack',
-                #packages=['someprogram'],
-                version='0.1.0',
-                #author='...',
-                #description='...',
-                install_requires=install_requires,
-                scripts=[
-                  'master-stack',
-                  'swapper',
-                ],
-              )
-              EOF
-            '';
-            propagatedBuildInputs = [
-              i3ipc
-            ];
-            pyproject = true;
-          };
       };
     };
 }

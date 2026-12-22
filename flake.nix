@@ -23,10 +23,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    i3-master-stack = {
-      flake = false;
-      url = "github:Julynx/i3-master-stack";
-    };
     import-tree.url = "github:vic/import-tree";
     material-black-colors-desktop = {
       flake = false;

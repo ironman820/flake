@@ -99,6 +99,7 @@
           };
           Install.WantedBy = [ "default.target" ];
         };
+      xdg.configFile."ironman/starticon.png".source = ./starticon.png;
       xfconf = {
         enable = true;
         settings = {

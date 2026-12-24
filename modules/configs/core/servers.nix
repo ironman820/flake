@@ -245,6 +245,11 @@
           ip = "cbrs.royell.org";
           service.name = "cbrs.royell.org";
         };
+        databasement = {
+          user = "royell";
+          ip = "databasement.royell.org";
+          service.name = "databasement.royell.org";
+        };
         pay = {
           user = "royell";
           ip = "pay.royell.net";

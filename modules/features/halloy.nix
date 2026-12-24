@@ -1,13 +1,6 @@
 {
-  inputs,
-  moduleWithSystem,
-  self,
-  ...
-}:
-{
   flake = {
-    nixosModules.halloy = moduleWithSystem (
-      perSystem@{ ... }:
+    nixosModules.halloy =
       { config, lib, ... }:
       let
         inherit (lib) mkEnableOption mkOption;
@@ -28,10 +21,8 @@
           };
         };
         config.ironman.irc = true;
-      }
-    );
-    homeModules.halloy = moduleWithSystem (
-      perSystem@{ ... }:
+      };
+    homeModules.halloy =
       { lib, osConfig, ... }:
       let
         inherit (lib) mkIf;
@@ -70,7 +61,6 @@
             };
           };
         };
-      }
-    );
+      };
   };
 }

@@ -24,10 +24,6 @@
       extraConfig.Settings = ''
         gtk-application-prefer-dark-theme=0
       '';
-      theme = {
-        name = "Windows XP Royale";
-        package = self'.packages.mintxp-themes;
-      };
     in
     {
       options.ironman.gtk = {
@@ -72,17 +68,35 @@
             };
           };
         };
+        theme = mkOption {
+          default = { };
+          description = "Theme";
+          type = submodule {
+            options = {
+              name = mkOption {
+                default = "Windows XP Royale";
+                description = "Name of the Icon Pack";
+                type = str;
+              };
+              package = mkOption {
+                default = self'.packages.mintxp-themes;
+                description = "Package definition of the icons";
+                type = package;
+              };
+            };
+          };
+        };
       };
       config.gtk = {
-        inherit theme;
-        inherit (cfg) cursorTheme iconTheme;
+        inherit (cfg) cursorTheme iconTheme theme;
         enable = true;
         colorScheme = "light";
         gtk3 = {
           inherit extraConfig;
         };
         gtk4 = {
-          inherit extraConfig theme;
+          inherit extraConfig;
+          inherit (cfg) theme;
         };
       };
     }

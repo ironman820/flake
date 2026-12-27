@@ -86,6 +86,10 @@
       flake = false;
       url = "github:ziad144/weirdlock";
     };
+    windows-xp-themes = {
+      flake = false;
+      url = "github:B00merang-Project/Windows-XP";
+    };
     xfce-winxp-tc = {
       flake = false;
       url = "github:rozniak/xfce-winxp-tc";

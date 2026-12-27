@@ -63,6 +63,10 @@
             name = "Luna";
             package = self'.packages.wintc-icon-theme-luna;
           };
+          theme = {
+            name = "Windows XP Metallic";
+            package = self'.packages.windows-xp-theme-metallic;
+          };
         };
         xdg.dataFile."icons/starticon.png".source = ./starticon.png;
       }
@@ -428,6 +432,25 @@
             cmakeFlags = _defaultCmakeFlags ++ [
               (lib.strings.cmakeFeature "WINTC_SKU" sku)
             ];
+          };
+          windows-xp-theme-metallic = stdenvNoCC.mkDerivation {
+            pname = "windows-xp-theme-metallic";
+            version = inputs.windows-xp-themes.shortRev;
+            src = inputs.windows-xp-themes;
+            installPhase = ''
+              runHook preInstall
+              mkdir -p $out/share/themes
+              cp -r $src/Windows\ XP\ Metallic $out/share/themes/
+              runHook postInstall
+            '';
+            dontFixup = true;
+            meta = {
+              description = "Windows XP themes for Linux";
+              homepage = "https://github.com/B00merang-Project/Windows-XP";
+              license = [
+                lib.licenses.cc0
+              ];
+            };
           };
 
           # wallpapers/

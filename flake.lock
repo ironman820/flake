@@ -452,6 +452,7 @@
         "web-greeter": "web-greeter",
         "web-greeter-welcomexp": "web-greeter-welcomexp",
         "weirdlock": "weirdlock",
+        "xfce-winxp-tc": "xfce-winxp-tc",
         "zen-browser": "zen-browser"
       }
     },
@@ -623,6 +624,22 @@
       "original": {
         "owner": "ziad144",
         "repo": "weirdlock",
+        "type": "github"
+      }
+    },
+    "xfce-winxp-tc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796842179,
+        "narHash": "sha256-h4MEizbkzlJEm/eT9L5dYpLzcLO2kHMeYqaiF8hX5XE=",
+        "owner": "rozniak",
+        "repo": "xfce-winxp-tc",
+        "rev": "cac82ae0fd2fbe99ffff3196f158c860f4c6f0c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rozniak",
+        "repo": "xfce-winxp-tc",
         "type": "github"
       }
     },

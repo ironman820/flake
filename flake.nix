@@ -86,6 +86,10 @@
       flake = false;
       url = "github:ziad144/weirdlock";
     };
+    xfce-winxp-tc = {
+      flake = false;
+      url = "github:rozniak/xfce-winxp-tc";
+    };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

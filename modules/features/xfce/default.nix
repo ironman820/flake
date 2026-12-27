@@ -6,8 +6,8 @@
       {
         imports = with self.nixosModules; [
           i3
-          lightdm
           thunar
+          wintc
         ];
         environment = {
           systemPackages = (
@@ -74,6 +74,9 @@
               };
               xterm.enable = false;
             };
+            displayManager.lightdm.extraSeatDefaults = ''
+              usre-session=xfce+i3
+            '';
             excludePackages = [ pkgs.xterm ];
           };
         };

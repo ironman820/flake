@@ -452,6 +452,7 @@
         "web-greeter": "web-greeter",
         "web-greeter-welcomexp": "web-greeter-welcomexp",
         "weirdlock": "weirdlock",
+        "windows-xp-themes": "windows-xp-themes",
         "xfce-winxp-tc": "xfce-winxp-tc",
         "zen-browser": "zen-browser"
       }
@@ -624,6 +625,22 @@
       "original": {
         "owner": "ziad144",
         "repo": "weirdlock",
+        "type": "github"
+      }
+    },
+    "windows-xp-themes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1737591245,
+        "narHash": "sha256-6fWionYwQidx6VnXPcehQRNG4M71c2VxcVpZgCdBzQc=",
+        "owner": "B00merang-Project",
+        "repo": "Windows-XP",
+        "rev": "7637830906823af40a3cd7e7079be753d8b7d679",
+        "type": "github"
+      },
+      "original": {
+        "owner": "B00merang-Project",
+        "repo": "Windows-XP",
         "type": "github"
       }
     },

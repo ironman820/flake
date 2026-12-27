@@ -4,7 +4,7 @@ let
   nxc = self.nixosConfigurations;
 in
 {
-  flake.deploy.nodes = {
+  flake.deploy.nodes = rec {
     bazarr = {
       hostname = "bazarr.home";
       profiles.system = {
@@ -174,6 +174,7 @@ in
       };
       sshUser = "ironman";
     };
+    slsk = soulseek;
     sonarqube = {
       hostname = "sonarqube.home";
       profiles.system = {

@@ -17,6 +17,7 @@
           incomplete = "${dlFolder}/incomplete";
           shares = [
             "/data/books"
+            "/data/comics"
             "/data/music"
           ];
         };

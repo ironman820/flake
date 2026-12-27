@@ -6,13 +6,21 @@
 {
   flake.homeModules.gtk = moduleWithSystem (
     perSystem@{ self', ... }:
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      cursorTheme = {
-        name = "ComixCursors-Opaque-Slim-Red";
-        package = pkgs.comixcursors.Opaque_Slim_Red;
-        size = 36;
-      };
+      inherit (lib) mkOption;
+      inherit (lib.types)
+        int
+        package
+        str
+        submodule
+        ;
+      cfg = config.ironman.gtk;
       extraConfig.Settings = ''
         gtk-application-prefer-dark-theme=0
       '';
@@ -26,8 +34,35 @@
       };
     in
     {
-      gtk = {
-        inherit cursorTheme iconTheme theme;
+      options.ironman.gtk = {
+        cursorTheme = mkOption {
+          default = {
+            name = "ComixCursors-Opaque-Slim-Red";
+            package = pkgs.comixcursors.Opaque_Slim_Red;
+          };
+          description = "Set the cursor theme";
+          type = submodule {
+            options = {
+              name = mkOption {
+                description = "Name od the theme";
+                type = str;
+              };
+              package = mkOption {
+                description = "Package containing the theme";
+                type = package;
+              };
+              size = mkOption {
+                default = 36;
+                description = "Size of the cursor in px";
+                type = int;
+              };
+            };
+          };
+        };
+      };
+      config.gtk = {
+        inherit iconTheme theme;
+        inherit (cfg) cursorTheme;
         enable = true;
         colorScheme = "light";
         gtk3 = {

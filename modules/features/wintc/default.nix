@@ -5,44 +5,65 @@
   ...
 }:
 {
-  flake.nixosModules.wintc = moduleWithSystem (
-    perSystem@{ self', ... }:
-    { pkgs, ... }:
-    let
-      logonuiIni = pkgs.writeText "logonui.ini" ''
-        [LogonUI]
-        session=xfce+i3
-      '';
-    in
-    {
-      imports = with self.nixosModules; [
-        lightdm
-      ];
-      environment.etc."wintc/logonui.ini".source = logonuiIni;
-      services.xserver.displayManager.lightdm = {
-        greeter =
-          let
-            inherit (self'.packages) wintc-logonui-base;
-          in
-          {
-            name = "wintc-logonui";
-            package = pkgs.stdenvNoCC.mkDerivation {
-              pname = "wintc-logonui-greeter";
-              version = wintc-logonui-base.version;
-              src = "${wintc-logonui-base}/share/xgreeters";
-              installPhase = ''
-                mkdir -p $out
-                cp -R $src/* $out/
-              '';
-            };
-          };
-        greeters = {
-          gtk.enable = false;
-          web.enable = false;
+  flake = {
+    nixosModules.wintc = moduleWithSystem (
+      perSystem@{ self', ... }:
+      { pkgs, ... }:
+      let
+        logonuiIni = pkgs.writeText "logonui.ini" ''
+          [LogonUI]
+          session=xfce+i3
+        '';
+      in
+      {
+        imports = with self.nixosModules; [
+          lightdm
+        ];
+        environment = {
+          etc."wintc/logonui.ini".source = logonuiIni;
+          systemPackages = with self'.packages; [
+            wintc-icon-theme-luna
+            wintc-theme-luna-blue
+            wintc-cursor-theme-standard-no-shadow
+
+            # for user usage
+            wintc-sound-theme-xp
+          ];
         };
-      };
-    }
-  );
+        services.xserver.displayManager.lightdm = {
+          greeter =
+            let
+              inherit (self'.packages) wintc-logonui-base;
+            in
+            {
+              name = "wintc-logonui";
+              package = pkgs.stdenvNoCC.mkDerivation {
+                pname = "wintc-logonui-greeter";
+                version = wintc-logonui-base.version;
+                src = "${wintc-logonui-base}/share/xgreeters";
+                installPhase = ''
+                  mkdir -p $out
+                  cp -R $src/* $out/
+                '';
+              };
+            };
+          greeters = {
+            gtk.enable = false;
+            web.enable = false;
+          };
+        };
+      }
+    );
+    homeModules.wintc = moduleWithSystem (
+      perSystem@{ self', ... }:
+      _: {
+        ironman.gtk.cursorTheme = {
+          name = "standard-with-shadow";
+          package = self'.packages.wintc-cursor-theme-standard-with-shadow;
+        };
+      }
+    );
+  };
   perSystem =
     {
       lib,
@@ -109,10 +130,50 @@
           # smss = self.callPackage ./pkgs/base/smss.nix {};
 
           # cursors/
-          # cursor-theme-standard-no-shadow = self.callPackage
-          #   ./pkgs/cursors/no-shadow/standard.nix {};
-          # cursor-theme-standard-with-shadow = self.callPackage
-          #   ./pkgs/cursors/with-shadow/standard.nix {};
+          wintc-cursor-theme-standard-no-shadow = stdenv.mkDerivation {
+            pname = "wintc-cursor-theme-standard-no-shadow";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+
+            buildInputs = with pkgs; [
+              python3
+              xcursorgen
+            ];
+
+            preConfigure = "cd cursors/no-shadow/standard";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
+          wintc-cursor-theme-standard-with-shadow = stdenv.mkDerivation {
+            pname = "wintc-cursor-theme-standard-with-shadow";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+
+            buildInputs = with pkgs; [
+              python3
+              xcursorgen
+            ];
+
+            preConfigure = "cd cursors/with-shadow/standard";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
 
           # enduser/
           # user-pictures = self.callPackage ./pkgs/enduser/userpics.nix {};
@@ -121,7 +182,31 @@
           # fonts-xp = self.callPackage ./pkgs/fonts.nix {};
 
           # icons/
-          # icon-theme-luna = self.callPackage ./pkgs/icons/luna.nix {};
+          wintc-icon-theme-luna = stdenv.mkDerivation {
+            pname = "wintc-icon-theme-luna";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+            buildInputs = [
+              pkgs.python3
+            ];
+
+            preConfigure = "cd icons/luna";
+
+            # Dangerously remove all broken symlinks
+            postInstall = ''
+              find $out/share/icons -xtype l -delete
+            '';
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
 
           # shared/
           comctl = stdenv.mkDerivation {
@@ -290,10 +375,53 @@
           # taskband = self.callPackage ./pkgs/shell/taskband.nix {};
 
           # sounds/
-          # sound-theme-xp = self.callPackage ./pkgs/sounds.nix {};
+          wintc-sound-theme-xp = stdenv.mkDerivation {
+            pname = "wintc-sound-theme-xp";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+            buildInputs = [
+              pkgs.python3
+            ];
+
+            preConfigure = "cd sounds";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
 
           # themes/
-          # theme-luna-blue = self.callPackage ./pkgs/themes/luna/blue.nix {};
+          wintc-theme-luna-blue = stdenv.mkDerivation {
+            pname = "wintc-theme-luna-blue";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+            buildInputs = with pkgs; [
+              (python3.withPackages (
+                pps: with pps; [
+                  pillow
+                ]
+              ))
+              sassc
+            ];
+
+            preConfigure = "cd themes/luna/blue";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
 
           # wallpapers/
           # wallpapers = self.callPackage ./pkgs/wallpapers.nix {};

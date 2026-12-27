@@ -87,8 +87,9 @@
       }
     );
     homeModules.xfce = { lib, pkgs, ... }: {
-      imports = [
-        self.homeModules.gtk
+      imports = with self.homeModules; [
+        gtk
+        wintc
       ];
       systemd.user.services.ironmanPanel =
         let
@@ -110,6 +111,10 @@
           keyboards."Default/Numlock" = false;
           xfce4-keyboard-shortcuts = {
             "commands/custom/override" = true;
+          };
+          xsettings = {
+            "Gtk/CursorThemeName" = "standard-with-shadow";
+            "Gtk/CursorThemeSize" = 36;
           };
         };
       };

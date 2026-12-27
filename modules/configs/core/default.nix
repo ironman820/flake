@@ -11,7 +11,7 @@
         imports = with self.nixosModules; [
           bash
           boot
-          emacs
+          # emacs
           fonts
           git
           homeManager
@@ -39,6 +39,7 @@
           gnumake
           inetutils
           jq
+          lz4
           fastfetch
           nix-ld
           nix-output-monitor

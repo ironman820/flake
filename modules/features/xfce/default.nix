@@ -1,7 +1,7 @@
 { moduleWithSystem, self, ... }: {
   flake = {
     nixosModules.xfce = moduleWithSystem (
-      perSystem@{ self', ... }:
+      perSystem@{ inputs', self', ... }:
       { pkgs, ... }:
       {
         imports = with self.nixosModules; [
@@ -27,7 +27,8 @@
               unzip
               wmctrl
               orage
-              xarchiver
+              # xarchiver
+              inputs'.nixpkgs-stable.legacyPackages.xarchiver
               xclip
               xcolor
               xdo

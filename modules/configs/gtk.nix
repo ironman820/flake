@@ -24,10 +24,6 @@
       extraConfig.Settings = ''
         gtk-application-prefer-dark-theme=0
       '';
-      iconTheme = {
-        name = "Material-Black-Cherry-Numix";
-        package = self'.packages.material-black-colors-icons;
-      };
       theme = {
         name = "Windows XP Royale";
         package = self'.packages.mintxp-themes;
@@ -36,18 +32,17 @@
     {
       options.ironman.gtk = {
         cursorTheme = mkOption {
-          default = {
-            name = "ComixCursors-Opaque-Slim-Red";
-            package = pkgs.comixcursors.Opaque_Slim_Red;
-          };
+          default = { };
           description = "Set the cursor theme";
           type = submodule {
             options = {
               name = mkOption {
+                default = "ComixCursors-Opaque-Slim-Red";
                 description = "Name od the theme";
                 type = str;
               };
               package = mkOption {
+                default = pkgs.comixcursors.Opaque_Slim_Red;
                 description = "Package containing the theme";
                 type = package;
               };
@@ -59,10 +54,28 @@
             };
           };
         };
+        iconTheme = mkOption {
+          default = { };
+          description = "Icon Theme";
+          type = submodule {
+            options = {
+              name = mkOption {
+                default = "Material-Black-Cherry-Numix";
+                description = "Name of the Icon Pack";
+                type = str;
+              };
+              package = mkOption {
+                default = self'.packages.material-black-colors-icons;
+                description = "Package definition of the icons";
+                type = package;
+              };
+            };
+          };
+        };
       };
       config.gtk = {
-        inherit iconTheme theme;
-        inherit (cfg) cursorTheme;
+        inherit theme;
+        inherit (cfg) cursorTheme iconTheme;
         enable = true;
         colorScheme = "light";
         gtk3 = {

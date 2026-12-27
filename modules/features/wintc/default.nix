@@ -9,18 +9,15 @@
     nixosModules.wintc = moduleWithSystem (
       perSystem@{ self', ... }:
       { pkgs, ... }:
-      let
-        logonuiIni = pkgs.writeText "logonui.ini" ''
-          [LogonUI]
-          session=xfce+i3
-        '';
-      in
       {
         imports = with self.nixosModules; [
           lightdm
         ];
         environment = {
-          etc."wintc/logonui.ini".source = logonuiIni;
+          etc."wintc/logonui.ini".source = pkgs.writeText "logonui.ini" ''
+            [LogonUI]
+            session=xfce+i3
+          '';
           systemPackages = with self'.packages; [
             wintc-icon-theme-luna
             wintc-theme-luna-blue
@@ -57,10 +54,17 @@
     homeModules.wintc = moduleWithSystem (
       perSystem@{ self', ... }:
       _: {
-        ironman.gtk.cursorTheme = {
-          name = "standard-with-shadow";
-          package = self'.packages.wintc-cursor-theme-standard-with-shadow;
+        ironman.gtk = {
+          cursorTheme = {
+            name = "standard-with-shadow";
+            package = self'.packages.wintc-cursor-theme-standard-with-shadow;
+          };
+          iconTheme = {
+            name = "Luna";
+            package = self'.packages.wintc-icon-theme-luna;
+          };
         };
+        xdg.dataFile."icons/starticon.png".source = ./starticon.png;
       }
     );
   };
@@ -73,7 +77,7 @@
     {
       packages =
         let
-          inherit (pkgs) stdenv;
+          inherit (pkgs) stdenv stdenvNoCC;
           _defaultCmakeFlags = with pkgs.lib.strings; [
             (cmakeBool "BUILD_SHARED_LIBS" true)
             (cmakeBool "WINTC_USE_LOCAL_LIBS" false)
@@ -187,6 +191,9 @@
             version = xfce-winxp-tc-repo.rev;
             src = xfce-winxp-tc-repo;
 
+            patches = [
+              ./patches/luna-icon-theme.patch
+            ];
             nativeBuildInputs = with pkgs; [
               cmake
               pkg-config

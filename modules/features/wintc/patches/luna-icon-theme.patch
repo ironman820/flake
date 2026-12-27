@@ -1,0 +1,22 @@
+diff --git a/icons/luna/CMakeLists.txt b/icons/luna/CMakeLists.txt
+index 36ae323e..d736cfbc 100644
+--- a/icons/luna/CMakeLists.txt
++++ b/icons/luna/CMakeLists.txt
+@@ -13,7 +13,7 @@ set(PROJECT_MAINTAINER "Rory Fewell <roryf@oddmatics.uk>")
+
+ set(PROJECT_ROOT ${CMAKE_CURRENT_LIST_DIR})
+
+-set(ICON_THEME_SHORTNAME luna)
++set(ICON_THEME_SHORTNAME Luna)
+
+ include(../../packaging/cmake-inc/common/CMakeLists.txt)
+ include(../../packaging/cmake-inc/icons/CMakeLists.txt)
+diff --git a/icons/luna/postinstall.sh b/icons/luna/postinstall.sh
+index 0f896549..a54c8158 100644
+--- a/icons/luna/postinstall.sh
++++ b/icons/luna/postinstall.sh
+@@ -1,3 +1,3 @@
+ #!/bin/bash
+
+-gtk-update-icon-cache @CMAKE_INSTALL_PREFIX@/share/icons/luna
++gtk-update-icon-cache @CMAKE_INSTALL_PREFIX@/share/icons/Luna

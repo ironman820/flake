@@ -10,7 +10,6 @@
       hardware.facter.reportPath = ./facter.json;
       ironman = {
         navidrome = {
-          DataFolder = "/shares/data/docker/navidrome";
           environmentFile = config.sops.secrets.navidrome_env.path;
           MusicFolder = "/shares/data/music";
         };

@@ -10,7 +10,7 @@
     {
       options.ironman.navidrome = {
         DataFolder = mkOption {
-          default = "/data/navidrome";
+          default = "/var/lib/navidrome";
           description = "The data folder for configuration of Navidrome";
           type = path;
         };
@@ -38,6 +38,10 @@
               EnableInsightsCollector = false;
               EnforceNonRootUser = true;
             };
+            withPlugins = p: with p; [
+              listenbrainz-sync
+              lyrics-plugin
+            ];
           };
         };
       };

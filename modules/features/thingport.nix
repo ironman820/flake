@@ -13,7 +13,7 @@
       }:
       let
         inherit (lib) mkOption;
-        inherit (lib.types) nullOr str;
+        inherit (lib.types) int nullOr str;
         cfg = config.ironman.thingport;
       in
       {
@@ -22,6 +22,11 @@
         ];
         options.ironman.thingport =
           {
+            domain = mkOption {
+              default = "thingport";
+              description = "Subdomain name of the server";
+              type = str;
+            };
             envFile = mkOption {
               default = null;
               description = "Location of an envFile for the containers";
@@ -31,6 +36,11 @@
               default = "";
               description = "IP of the flaresolverr server";
               type = str;
+            };
+            port = mkOption {
+              default = 8080;
+              description = "Public port for the webserver";
+              type = int;
             };
             version = mkOption {
               default = "1";
@@ -155,7 +165,7 @@
                 "thingport-frontend" = {
                   image = "ghcr.io/tautvydasderzinskas/thingport-frontend:${cfg.version}";
                   ports = [
-                    "${cfg.port}:80/tcp"
+                    "${toString cfg.port}:80/tcp"
                   ];
                   dependsOn = [
                     "thingport-backend"

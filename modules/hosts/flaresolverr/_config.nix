@@ -6,6 +6,7 @@ in
 {
   hardware.facter.reportPath = ./facter.json;
   ironman = {
+    server.unattended = false;
     staticIP.address = cfg.ip;
   };
   networking = {

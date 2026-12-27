@@ -26,6 +26,7 @@
               qalculate-gtk
               unzip
               wmctrl
+              kdePackages.okular
               orage
               # xarchiver
               inputs'.nixpkgs-stable.legacyPackages.xarchiver

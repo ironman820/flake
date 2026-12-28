@@ -36,6 +36,10 @@
             enable = true;
           };
         };
+        crosspoint = {
+          inherit user;
+          ip = "192.168.248.106";
+        };
         flaresolverr = {
           inherit user;
           ip = "192.168.248.119";

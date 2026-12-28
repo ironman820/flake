@@ -13,6 +13,14 @@ in
       };
       sshUser = "ironman";
     };
+    crosspoint = {
+      hostname = "crosspoint.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.crosspoint;
+      };
+      sshUser = "ironman";
+    };
     flaresolverr = {
       hostname = "flaresolverr.home";
       profiles.system = {

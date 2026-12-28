@@ -8,7 +8,10 @@
   flake = {
     nixosModules.wintc = moduleWithSystem (
       perSystem@{ self', ... }:
-      { pkgs, ... }:
+      { config, pkgs, ... }:
+      let
+        userName = config.ironman.user.name;
+      in
       {
         imports = with self.nixosModules; [
           lightdm
@@ -49,6 +52,12 @@
             web.enable = false;
           };
         };
+        systemd.tmpfiles.settings."90-starticon"."/var/lib/icons/starticon.png".L = {
+          argument = toString ./starticon.png;
+          group = userName;
+          mode = "0444";
+          user = userName;
+        };
       }
     );
     homeModules.wintc = moduleWithSystem (
@@ -68,7 +77,6 @@
             package = self'.packages.windows-xp-theme-metallic;
           };
         };
-        xdg.dataFile."icons/starticon.png".source = ./starticon.png;
       }
     );
   };

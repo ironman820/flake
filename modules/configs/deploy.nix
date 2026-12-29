@@ -14,7 +14,7 @@ in
       sshUser = "ironman";
     };
     crosspoint = {
-      hostname = "crosspoint.home";
+      hostname = "crosspoint";
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.crosspoint;

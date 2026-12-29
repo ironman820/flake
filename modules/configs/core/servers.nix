@@ -39,6 +39,11 @@
         crosspoint = {
           inherit user;
           ip = "192.168.248.106";
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = 8080;
+          };
         };
         flaresolverr = {
           inherit user;

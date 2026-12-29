@@ -10,10 +10,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:9001/copyparty";
     };
-    crosspoint-sync = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:crosspoint-reader/crosspoint-sync";
-    };
     deploy-rs = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:serokell/deploy-rs";

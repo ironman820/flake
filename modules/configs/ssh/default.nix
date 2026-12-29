@@ -446,10 +446,6 @@
               user = "ironman";
             }
             // deployIdentity;
-            "zabbix" = {
-              hostname = "zabbix.royell.org";
-              user = "royell";
-            };
           }
           // mapAttrs' (
             _: value:

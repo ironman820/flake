@@ -274,6 +274,11 @@
           ip = "mail.rcifiber.com";
           service.name = "mail.rcifiber.com";
         };
+        zabbix = {
+          user = "root";
+          ip = "zabbix.royell.org";
+          service.name = "zabbix.royell.org";
+        };
       };
     };
 }

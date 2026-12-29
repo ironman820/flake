@@ -272,11 +272,6 @@
               user = "ironman";
             }
             // deployIdentity;
-            "mail" = {
-              hostname = "webmail.royell.org";
-              user = "royell";
-            }
-            // deployIdentity;
             "massmail" = {
               hostname = "208.80.144.64";
               user = "royell";

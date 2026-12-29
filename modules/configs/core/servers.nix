@@ -259,6 +259,11 @@
           ip = "databasement.royell.org";
           service.name = "databasement.royell.org";
         };
+        mail = {
+          user = "royell";
+          ip = "webmail.royell.org";
+          service.name = "mail.royell.org";
+        };
         pay = {
           user = "royell";
           ip = "pay.royell.net";

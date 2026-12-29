@@ -39,6 +39,7 @@
               xfce4-cpugraph-plugin
               xfce4-fsguard-plugin
               xfce4-genmon-plugin
+              xfce4-i3-workspaces-plugin
               xfce4-netload-plugin
               xfce4-panel
               xfce4-panel-profiles

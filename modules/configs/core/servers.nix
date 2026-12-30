@@ -249,6 +249,11 @@
           service.enable = true;
         };
         ##### WORK SERVERS #####
+        bulwark = {
+          user = "royell";
+          ip = "webmail2.royell.org";
+          service.name = "webmail2.royell.org";
+        };
         cbrs = {
           user = "royell";
           ip = "cbrs.royell.org";
@@ -268,11 +273,6 @@
           user = "royell";
           ip = "pay.royell.net";
           service.name = "pay.royell.net";
-        };
-        stalwart = {
-          user = "royell";
-          ip = "mail.rcifiber.com";
-          service.name = "mail.rcifiber.com";
         };
         zabbix = {
           user = "root";

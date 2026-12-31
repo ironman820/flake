@@ -30,6 +30,9 @@
             wintc-sound-theme-xp
           ];
         };
+        fonts.packages = [
+          self'.packages.wintc-fonts-xp
+        ];
         services.xserver.displayManager.lightdm = {
           greeter =
             let
@@ -104,7 +107,23 @@
           # patchAssetDirHook = self.callPackage ./hooks/patchAssetDirHook.nix {};
 
           # base/
-          # bldtag = self.callPackage ./pkgs/base/bldtag.nix {};
+          bldtag = stdenv.mkDerivation {
+            pname = "wintc-bldtag";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+
+            preConfigure = "cd base/bldtag";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
           # bootvid = self.callPackage ./pkgs/base/bootvid.nix {};
           wintc-logonui-base = stdenv.mkDerivation {
             pname = "wintc-logonui";
@@ -195,7 +214,23 @@
           # user-pictures = self.callPackage ./pkgs/enduser/userpics.nix {};
 
           # fonts/
-          # fonts-xp = self.callPackage ./pkgs/fonts.nix {};
+          wintc-fonts-xp = stdenv.mkDerivation {
+            pname = "wintc-fonts-xp";
+            version = xfce-winxp-tc-repo.rev;
+            src = xfce-winxp-tc-repo;
+
+            nativeBuildInputs = with pkgs; [
+              cmake
+              pkg-config
+              ninja
+            ];
+
+            preConfigure = "cd fonts";
+
+            cmakeFlags = _defaultCmakeFlags ++ [
+              (lib.strings.cmakeFeature "WINTC_SKU" sku)
+            ];
+          };
 
           # icons/
           wintc-icon-theme-luna = stdenv.mkDerivation {

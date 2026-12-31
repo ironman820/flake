@@ -14,7 +14,7 @@
         "100:class_g = 'i3lock'"
         "0:_NET_WM_STATE@:32a *= '_NET_WM_STATE_HIDDEN'"
       ];
-      shadow = true;
+      shadow = false;
       wintypes = {
         # Fixes firefox menus
         utility = { opacity = 1.0; };

@@ -152,6 +152,10 @@
             xsettings = {
               "Gtk/CursorThemeName" = "standard-with-shadow";
               "Gtk/CursorThemeSize" = 36;
+              "Gtk/FontName" = "Tahoma 10";
+              "Net/EnableEventSounds" = "true";
+              "Net/EnableInputFeedbackSounds" = "true";
+              "Net/SoundThemeName" = "Windows XP Default";
             };
           };
         };

@@ -41,6 +41,7 @@
             withPlugins = p: with p; [
               listenbrainz-sync
               lyrics-plugin
+              oidc-plugin
             ];
           };
         };

@@ -5,6 +5,14 @@ let
 in
 {
   flake.deploy.nodes = rec {
+    auth = {
+      hostname = "auth.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.auth;
+      };
+      sshUser = "ironman";
+    };
     bazarr = {
       hostname = "bazarr.home";
       profiles.system = {
@@ -115,14 +123,6 @@ in
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.netbox-work;
-      };
-      sshUser = "ironman";
-    };
-    pass = {
-      hostname = "pass";
-      profiles.system = {
-        user = "root";
-        path = activate.nixos nxc.pass;
       };
       sshUser = "ironman";
     };

@@ -6,8 +6,7 @@
 {
   flake = {
     nixosModules.ssh = moduleWithSystem (
-      perSystem@{ self', ... }:
-      _: {
+      perSystem@{ self', ... }: { config, ... }: {
         environment.systemPackages = [
           self'.packages.switchssh
         ];
@@ -15,6 +14,53 @@
           enable = true;
           settings.PermitRootLogin = "no";
         };
+        sops.secrets =
+          let
+            inherit (config.ironman.user) name;
+            group = name;
+            mode = "0400";
+            owner = name;
+            sshPath = "/home/${name}/.ssh";
+            sopsFile = "${self.outPath}/.secrets/ssh-keys.yaml";
+          in
+          {
+            deploy_ed25519 = {
+              inherit
+                group
+                mode
+                owner
+                sopsFile
+                ;
+              path = "${sshPath}/deploy_ed25519";
+            };
+            github = {
+              inherit
+                group
+                mode
+                owner
+                sopsFile
+                ;
+              path = "${sshPath}/github";
+            };
+            gitlab = {
+              inherit
+                group
+                mode
+                owner
+                sopsFile
+                ;
+              path = "${sshPath}/gitlab";
+            };
+            royell_git = {
+              inherit
+                group
+                mode
+                owner
+                sopsFile
+                ;
+              path = "${sshPath}/royell_git";
+            };
+          };
       }
     );
     homeModules.ssh = moduleWithSystem (
@@ -28,12 +74,10 @@
       let
         inherit (lib) mapAttrs' mkIf nameValuePair;
         configFiles = ./files;
-        sopsFile = "${self.outPath}/.secrets/ssh-keys.yaml";
-        mode = "0400";
         sshPath = "${config.home.homeDirectory}/.ssh";
         deployIdentity = {
           identitiesOnly = true;
-          identityFile = config.sops.secrets.deploy_ed25519.path;
+          identityFile = "${sshPath}/deploy_ed25519";
         };
         switchSSH = {
           user = "royell";
@@ -243,15 +287,15 @@
               user = "git";
               hostname = "git.royell.org";
               identitiesOnly = true;
-              identityFile = config.sops.secrets.royell_git.path;
+              identityFile = "${sshPath}/royell_git";
             };
             "github.com" = {
               identitiesOnly = true;
-              identityFile = config.sops.secrets.github.path;
+              identityFile = "${sshPath}/github";
             };
             "gitlab.com" = {
               identitiesOnly = true;
-              identityFile = config.sops.secrets.gitlab.path;
+              identityFile = "${sshPath}/gitlab";
             };
             "gns3-work" = {
               hostname = "192.168.21.199";
@@ -459,24 +503,6 @@
               )
             )
           ) osConfig.ironman.servers;
-        };
-        sops.secrets = {
-          deploy_ed25519 = {
-            inherit mode sopsFile;
-            path = "${sshPath}/deploy_ed25519";
-          };
-          github = {
-            inherit mode sopsFile;
-            path = "${sshPath}/github";
-          };
-          gitlab = {
-            inherit mode sopsFile;
-            path = "${sshPath}/gitlab";
-          };
-          royell_git = {
-            inherit mode sopsFile;
-            path = "${sshPath}/royell_git";
-          };
         };
       }
     );

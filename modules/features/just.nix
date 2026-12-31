@@ -69,7 +69,6 @@
 
               switch:
                 nh os switch
-                systemctl --user restart sops-nix.service
 
               update:
                 #!/usr/bin/env bash

@@ -4,20 +4,36 @@
 }:
 {
   flake = {
-    nixosModules.git = { lib, pkgs, ... }: {
-      environment.systemPackages = with pkgs; [
-        git-extras
-        git-filter-repo
-        github-cli
-      ];
-      programs.git = {
-        enable = true;
-        prompt.enable = lib.mkDefault true;
-      };
-    };
-    homeModules.git =
+    nixosModules.git =
       {
         config,
+        lib,
+        pkgs,
+        ...
+      }:
+      {
+        environment.systemPackages = with pkgs; [
+          git-extras
+          git-filter-repo
+          github-cli
+        ];
+        programs.git = {
+          enable = true;
+          prompt.enable = lib.mkDefault true;
+        };
+        sops.secrets.github_token =
+          let
+            inherit (config.ironman.user) name;
+          in
+          {
+            group = name;
+            mode = "0440";
+            owner = name;
+            sopsFile = "${self.outPath}/.secrets/git.yaml";
+          };
+      };
+    homeModules.git =
+      {
         osConfig,
         lib,
         pkgs,
@@ -28,7 +44,7 @@
       in
       {
         home = {
-          sessionVariables.GH_TOKEN = "$(${lib.getExe' pkgs.coreutils "cat"} ${config.sops.secrets.github_token.path})";
+          sessionVariables.GH_TOKEN = "$(${lib.getExe' pkgs.coreutils "cat"} ${osConfig.sops.secrets.github_token.path})";
           shellAliases = {
             lg = "lazygit";
           };
@@ -65,7 +81,7 @@
               user = {
                 email = "29488820+ironman820@users.noreply.github.com";
                 name = os.fullName;
-                signingKey = config.sops.secrets.github.path;
+                signingKey = osConfig.sops.secrets.github.path;
               };
             };
           };
@@ -124,7 +140,6 @@
             };
           };
         };
-        sops.secrets.github_token.sopsFile = "${self.outPath}/.secrets/git.yaml";
       };
   };
 }

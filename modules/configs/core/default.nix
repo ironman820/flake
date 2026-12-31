@@ -85,7 +85,6 @@
           nix
           nixvim
           python
-          sops
           ssh
           starship
           tealdeer

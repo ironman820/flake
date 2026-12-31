@@ -27,7 +27,11 @@
           )
         );
       };
-      config.ironman.servers = {
+      config.ironman.servers = rec {
+        auth = {
+          inherit user;
+          ip = "192.168.248.108";
+        };
         bazarr = {
           inherit user;
           ip = "192.168.248.120";
@@ -56,6 +60,16 @@
         flaresolverr = {
           inherit user;
           ip = "192.168.248.119";
+        };
+        id = {
+          inherit user;
+          inherit (auth) ip;
+          publicFacing = true;
+          service = {
+            enable = true;
+            port = 1411;
+          };
+          sshEnable = false;
         };
         kcc = {
           inherit user;
@@ -134,12 +148,13 @@
         };
         pass = {
           inherit user;
-          ip = "192.168.248.108";
+          inherit (auth) ip;
           publicFacing = true;
           service = {
             enable = true;
             port = 8000;
           };
+          sshEnable = false;
         };
         prowlarr = {
           inherit user;

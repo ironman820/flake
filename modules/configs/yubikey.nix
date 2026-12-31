@@ -6,6 +6,7 @@
   flake = {
     nixosModules.yubikey =
       {
+        config,
         pkgs,
         ...
       }:
@@ -45,24 +46,25 @@
           ];
           yubikey-agent.enable = true;
         };
+        sops.secrets.yb_keys =
+          let
+            inherit (config.ironman.user) name;
+          in
+          {
+            format = "binary";
+            group = name;
+            mode = "0400";
+            owner = name;
+            path = "/home/${name}/.config/Yubico/u2f_keys";
+            sopsFile = "${self.outPath}/.secrets/yb_keys.sops";
+          };
       };
-    homeModules.yubikey =
-      {
-        config,
-        ...
-      }:
-      {
-        programs.gpg.scdaemonSettings = {
-          reader-port = "Yubico";
-          disable-ccid = true;
-          pcsc-shared = true;
-        };
-        sops.secrets.yb_keys = {
-          mode = "0400";
-          format = "binary";
-          sopsFile = "${self.outPath}/.secrets/yb_keys.sops";
-          path = "${config.xdg.configHome}/Yubico/u2f_keys";
-        };
+    homeModules.yubikey = {
+      programs.gpg.scdaemonSettings = {
+        reader-port = "Yubico";
+        disable-ccid = true;
+        pcsc-shared = true;
       };
+    };
   };
 }

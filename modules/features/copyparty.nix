@@ -20,7 +20,6 @@
         xff-src = "lan";
         z = true;
       };
-      accounts.ironman.passwordFile = config.sops.secrets.ironman_password.path;
       volumes = {
         "/" = {
           path = "/shares";
@@ -37,11 +36,6 @@
           };
         };
       };
-    };
-    sops.secrets.ironman_password = {
-      sopsFile = "${self.outPath}/.secrets/ironman.yaml";
-      owner = config.ironman.user.name;
-      group = config.ironman.user.name;
     };
   };
 }

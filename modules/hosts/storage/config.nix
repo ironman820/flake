@@ -59,6 +59,7 @@
         ];
       };
       services = {
+        copyparty.accounts.ironman.passwordFile = config.sops.secrets.ironman_password.path;
         samba = {
           enable = true;
           settings = {
@@ -112,6 +113,12 @@
           restartUnits = [ "syncthing.service" ];
         in
         {
+          ironman_password = {
+            inherit group owner sopsFile;
+            restartUnits = [
+              "copyparty.service"
+            ];
+          };
           syncthing_cert = {
             inherit
               group

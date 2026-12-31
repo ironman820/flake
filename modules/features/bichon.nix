@@ -1,10 +1,20 @@
 {
   flake.nixosModules.bichon =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       inherit (lib) mkOption;
-      inherit (lib.types) int path;
-      cfg = config.ironmn.bichon;
+      inherit (lib.types)
+        int
+        listOf
+        path
+        str
+        ;
+      cfg = config.ironman.bichon;
     in
     {
       options.ironman.bichon = {
@@ -16,6 +26,11 @@
         encryptedPasswordFile = mkOption {
           description = "Encrypted password file for securing configuration";
           type = path;
+        };
+        extraVolumes = mkOption {
+          default = [ ];
+          description = "Extra docker style volumes to mount";
+          type = listOf str;
         };
         user = mkOption {
           default = 1000;
@@ -84,26 +99,32 @@
           backend = "docker";
 
           # Containers
-          containers."bichon" = {
-            image = "rustmailer/bichon:latest";
-            environment = {
-              "BICHON_ENCRYPT_PASSWORD_FILE" = "${toString cfg.encryptedPasswordFile}";
-              "BICHON_LOG_LEVEL" = "info";
-              "BICHON_ROOT_DIR" = "/data";
+          containers."bichon" =
+            let
+              passFile = toString cfg.encryptedPasswordFile;
+            in
+            {
+              image = "rustmailer/bichon:latest";
+              environment = {
+                "BICHON_ENCRYPT_PASSWORD_FILE" = "${passFile}";
+                "BICHON_LOG_LEVEL" = "info";
+                "BICHON_ROOT_DIR" = "/data";
+              };
+              volumes = [
+                "${passFile}:${passFile}:ro"
+                "${toString cfg.dataFolder}:/data:rw"
+              ]
+              ++ cfg.extraVolumes;
+              ports = [
+                "15630:15630/tcp"
+              ];
+              user = "${toString cfg.user}:${toString cfg.user}";
+              log-driver = "journald";
+              extraOptions = [
+                "--network-alias=bichon"
+                "--network=bichon_default"
+              ];
             };
-            volumes = [
-              "${toString cfg.dataFolder}:/data:rw"
-            ];
-            ports = [
-              "15630:15630/tcp"
-            ];
-            user = "${toString cfg.user}:${toString cfg.user}";
-            log-driver = "journald";
-            extraOptions = [
-              "--network-alias=bichon"
-              "--network=bichon_default"
-            ];
-          };
         };
       };
     };

@@ -13,6 +13,14 @@ in
       };
       sshUser = "ironman";
     };
+    bichon = {
+      hostname = "bichon.home";
+      profiles.system = {
+        user = "root";
+        path = activate.nixos nxc.bichon;
+      };
+      sshUser = "ironman";
+    };
     crosspoint = {
       hostname = "crosspoint";
       profiles.system = {

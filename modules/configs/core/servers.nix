@@ -36,6 +36,14 @@
             enable = true;
           };
         };
+        bichon = {
+          inherit user;
+          ip = "192.168.248.114";
+          service = {
+            enable = true;
+            port = 15630;
+          };
+        };
         crosspoint = {
           inherit user;
           ip = "192.168.248.106";

@@ -57,6 +57,7 @@
                 ];
                 dangerously_accept_invalid_certs = true;
                 server = "irc.irchighway.net";
+                use_tls = false;
               };
             };
           };

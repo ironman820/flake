@@ -40,6 +40,7 @@
           };
         };
         services = {
+          gnome.gcr-ssh-agent.enable = false;
           pcscd.enable = true;
           udev.packages = [
             pkgs.yubikey-personalization

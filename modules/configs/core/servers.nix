@@ -48,14 +48,19 @@
             port = 15630;
           };
         };
+        books = {
+          inherit user;
+          ip = "192.168.248.101";
+        };
         crosspoint = {
           inherit user;
-          ip = "192.168.248.106";
+          ip = "192.168.248.101";
           publicFacing = true;
           service = {
             enable = true;
             port = 8080;
           };
+          sshEnable = false;
         };
         flaresolverr = {
           inherit user;
@@ -73,11 +78,12 @@
         };
         kcc = {
           inherit user;
-          ip = "192.168.248.124";
+          ip = "192.168.248.101";
           service = {
             enable = true;
             port = 5000;
           };
+          sshEnable = false;
         };
         lidarr = {
           inherit user;
@@ -99,6 +105,7 @@
             enable = true;
             port = config.services.bookorbit.environment.PORT;
           };
+          sshEnable = false;
         };
         mymedia = {
           inherit user;

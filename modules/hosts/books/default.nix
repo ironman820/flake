@@ -4,12 +4,14 @@
   ...
 }:
 {
-  flake.nixosConfigurations.mybooks = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.books = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      bookorbit
+      booksConfig
       inputs.disko.nixosModules.disko
       self.diskoConfigurations.vm
-      mybooksConfig
+      bindery
+      bookorbit
+      crosspoint
       proxmox
       server
       smbShares

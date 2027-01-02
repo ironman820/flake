@@ -29,11 +29,11 @@ in
       };
       sshUser = "ironman";
     };
-    crosspoint = {
-      hostname = "crosspoint";
+    books = {
+      hostname = "books.home";
       profiles.system = {
         user = "root";
-        path = activate.nixos nxc.crosspoint;
+        path = activate.nixos nxc.books;
       };
       sshUser = "ironman";
     };
@@ -42,14 +42,6 @@ in
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.flaresolverr;
-      };
-      sshUser = "ironman";
-    };
-    kcc = {
-      hostname = "kcc.home";
-      profiles.system = {
-        user = "root";
-        path = activate.nixos nxc.kcc;
       };
       sshUser = "ironman";
     };
@@ -83,14 +75,6 @@ in
       profiles.system = {
         user = "root";
         path = activate.nixos nxc.musicsync;
-      };
-      sshUser = "ironman";
-    };
-    mybooks = {
-      hostname = "mybooks";
-      profiles.system = {
-        user = "root";
-        path = activate.nixos nxc.mybooks;
       };
       sshUser = "ironman";
     };

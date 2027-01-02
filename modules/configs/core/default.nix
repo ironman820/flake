@@ -53,6 +53,7 @@
           qrencode
           rclone
           ripgrep
+          rsync
           steam-run
           unrar
           unzip

@@ -126,6 +126,19 @@ in
           };
           serversTransports.insecure.insecureSkipVerify = true;
         };
+        tcp = {
+          routers.spice = {
+            entryPoints = "spice";
+            rule = "HostSNI(`*`)";
+            service = "spice";
+            tls = false;
+          };
+          services.spice.loadBalancer.servers = [
+            {
+              address = "192.168.248.11:3128";
+            }
+          ];
+        };
       };
       staticConfigOptions = {
         entryPoints = {

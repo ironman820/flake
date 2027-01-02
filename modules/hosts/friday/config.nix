@@ -34,6 +34,11 @@
         sync = true;
         syncthing = {
           cert = config.sops.secrets.syncthing-friday-cert.path;
+          devices = {
+            M500_MIKU.paused = true;
+            monday.paused = true;
+            tuesday.paused = true;
+          };
           key = config.sops.secrets.syncthing-friday-key.path;
           folders =
             let
@@ -74,6 +79,7 @@
                 id = "zuqju-kwzbp";
                 devices = [
                   "nas"
+                  "thursday"
                   "wednesday"
                   "work-desktop"
                 ];

@@ -14,6 +14,7 @@
           monday.paused = true;
           phone.paused = true;
           saturday.paused = true;
+          thursday.paused = true;
           tuesday.paused = true;
           wednesday.paused = true;
           work-desktop.paused = true;
@@ -62,6 +63,7 @@
         copyparty.accounts.ironman.passwordFile = config.sops.secrets.ironman_password.path;
         samba = {
           enable = true;
+          securityType = "user";
           settings = {
             global = {
               "guest account" = "nobody";
